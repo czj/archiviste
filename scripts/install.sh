@@ -3,7 +3,7 @@
 #
 #   curl -fsSL https://raw.githubusercontent.com/czj/archiviste/main/scripts/install.sh | zsh
 #
-# A given version: ARCHIVISTE_VERSION=1.1.0 (default: the latest release). Running it again updates.
+# A given version: ARCHIVISTE_VERSION=1.2.0 (default: the latest release). Running it again updates.
 # The app is signed ad hoc, not notarized: a file fetched by curl carries no quarantine, so macOS
 # opens it without the "unidentified developer" block a browser download would get.
 set -euo pipefail
