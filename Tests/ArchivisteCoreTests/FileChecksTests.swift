@@ -127,6 +127,14 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
     try write("y", renamed)
     #expect(FileIdentity(renamed) != kept)
     #expect(FileIdentity(dir.appendingPathComponent("absent.pdf")) == nil)
+
+    // A FAT disk gives a deleted file's inode to the next one: the creation date tells them apart,
+    // and an identity kept without it (older entry) still compares by volume and inode.
+    let same = FileIdentity(volume: kept.volume, inode: kept.inode, created: kept.created)
+    #expect(same == kept)
+    #expect(FileIdentity(volume: kept.volume, inode: kept.inode, created: (kept.created ?? 0) + 3600) != kept)
+    #expect(FileIdentity(volume: kept.volume, inode: kept.inode, created: nil) == kept)
+    #expect(FileIdentity(volume: "autre", inode: kept.inode, created: kept.created) != kept)
 }
 
 // MARK: Disks and shares
@@ -178,6 +186,10 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
     try setWhereFroms(["blob:https://espaceclient.axa.fr/61c41bb9-32ca-43af-a817-87625f257590"], on: echeancier)
     #expect(DownloadOrigin.matches(echeancier, site: "axa.fr"))
     #expect(!DownloadOrigin.matches(echeancier, site: "impots.gouv.fr"))
+    // Only the blob's origin: its random UUID holds "a817", "bb", "ca"… which are no site.
+    for hex in ["a817", "61c41bb9", "ca"] { #expect(!DownloadOrigin.matches(echeancier, site: hex), "\(hex)") }
+    // A site copied with its blob: prefix, as the tester prints the address.
+    #expect(DownloadOrigin.matches(echeancier, site: "blob:https://espaceclient.axa.fr"))
 }
 
 @Test func `rules.json : provenance et étiquettes écrites seulement si présentes`() throws {

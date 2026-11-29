@@ -9,13 +9,19 @@ import Foundation
 /// it changes when a disk or a share is plugged in again, or after a restart, and the history
 /// keeps entries for weeks. Some network shares have no UUID: then the inode alone, at the same
 /// path, says it.
-public struct FileIdentity: Codable, Equatable, Hashable, Sendable {
+///
+/// FAT disks (USB sticks) give a deleted file's inode to the next file written: the creation
+/// date (whole seconds) tells them apart. Compared only when both sides have it.
+public struct FileIdentity: Codable, Hashable, Sendable {
     public let volume: String?
     public let inode: UInt64
+    /// Seconds since 1970 of the file's creation; nil in identities kept before it was.
+    public let created: Int64?
 
-    public init(volume: String?, inode: UInt64) {
+    public init(volume: String?, inode: UInt64, created: Int64? = nil) {
         self.volume = volume
         self.inode = inode
+        self.created = created
     }
 
     /// The identity of what is at `url` now (a link itself, not what it points to); nil if nothing is.
@@ -23,7 +29,18 @@ public struct FileIdentity: Codable, Equatable, Hashable, Sendable {
         var st = stat()
         guard lstat(url.path, &st) == 0 else { return nil }
         let uuid = (try? url.resourceValues(forKeys: [.volumeUUIDStringKey]))?.volumeUUIDString
-        self.init(volume: uuid, inode: UInt64(st.st_ino))
+        self.init(volume: uuid, inode: UInt64(st.st_ino), created: Int64(st.st_birthtimespec.tv_sec))
+    }
+
+    public static func == (a: FileIdentity, b: FileIdentity) -> Bool {
+        guard a.inode == b.inode, a.volume == b.volume else { return false }
+        if let x = a.created, let y = b.created { return x == y }
+        return true
+    }
+
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(inode)
+        hasher.combine(volume)
     }
 }
 
@@ -137,12 +154,21 @@ public enum DownloadOrigin {
     /// case ignored. Only web addresses: a mail's message id says nothing. A `blob:` link does:
     /// a page that builds its PDF itself (a bank's or an insurer's client area) gives Safari
     /// only that, `blob:https://espaceclient.axa.fr/<uuid>`, and it starts with the page's site.
+    /// Only the blob's origin is looked into: the rest is a random UUID, whose hex digits would
+    /// hold a short site ("EDF", "caf") about once in 200 downloads. A site copied with its
+    /// `blob:` (as the tester prints the address) is taken without it.
     public static func matches(_ url: URL, site: String) -> Bool {
-        let site = site.trimmingCharacters(in: .whitespaces)
+        var site = Substring(site.trimmingCharacters(in: .whitespaces))
+        if site.lowercased().hasPrefix("blob:") { site = site.dropFirst(5) }
         guard !site.isEmpty else { return true }
         return addresses(url).contains { address in
             var web = Substring(address)
-            if web.lowercased().hasPrefix("blob:") { web = web.dropFirst(5) }
+            if web.lowercased().hasPrefix("blob:") {
+                web = web.dropFirst(5)
+                if let scheme = web.range(of: "://"), let slash = web[scheme.upperBound...].firstIndex(of: "/") {
+                    web = web[..<slash]  // https://espaceclient.axa.fr
+                }
+            }
             let lower = web.lowercased()
             return (lower.hasPrefix("http://") || lower.hasPrefix("https://"))
                 && web.range(of: site, options: .caseInsensitive) != nil

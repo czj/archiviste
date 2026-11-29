@@ -453,9 +453,14 @@ public enum RuleText {
 
     /// One member of a zip (or several, with a `*` pattern), as text.
     static func unzip(_ url: URL, _ member: String) -> String? {
-        // unzip treats the archive name as a wildcard only when no file has that exact name; we pass
-        // an existing absolute path, so "[a].xlsx" is opened as is (escaping it would break that).
-        run("/usr/bin/unzip", ["-p", url.path, member]).map { String(decoding: $0, as: UTF8.self) }
+        zipMember(url, member).map { String(decoding: $0, as: UTF8.self) }
+    }
+
+    /// One member of a zip (or several, with a `*` pattern), as bytes. bsdtar, not unzip: unzip
+    /// reads the archive's own name as a pattern, so « Facture [2026].pages » gave the members of
+    /// « Facture 2.pages » next to it. bsdtar opens the path it is given.
+    static func zipMember(_ url: URL, _ member: String) -> Data? {
+        run("/usr/bin/bsdtar", ["-xOf", url.path, member])
     }
 
     /// Word (.doc too), RTF, OpenDocument text, web pages: macOS's own converter, as plain text.
@@ -469,14 +474,14 @@ public enum RuleText {
     /// a PDF up to iWork '09 (`QuickLook/Preview.pdf`, every page, real text), an image of the
     /// first page since (`preview.jpg`, read by OCR). Their text itself is in a private format.
     static func iWorkText(_ url: URL) async -> String? {
-        if let data = run("/usr/bin/unzip", ["-p", url.path, "QuickLook/Preview.pdf"]),
+        if let data = zipMember(url, "QuickLook/Preview.pdf"),
            let doc = PDFDocument(data: data), let text = pdfText(doc) {
             return text
         }
         // Decoded at a capped size, like any image: a crafted file must not make us allocate gigabytes.
         let opts: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true,
                                      kCGImageSourceThumbnailMaxPixelSize: Config.imageMaxPx]
-        guard let data = run("/usr/bin/unzip", ["-p", url.path, "preview.jpg"]),
+        guard let data = zipMember(url, "preview.jpg"),
               let src = CGImageSourceCreateWithData(data as CFData, nil),
               let image = CGImageSourceCreateThumbnailAtIndex(src, 0, opts as CFDictionary) else { return nil }
         return await Extractor.ocr(image)
