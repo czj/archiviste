@@ -3041,6 +3041,16 @@
         }
       }
     },
+    "copie interrompue ? laissé de côté" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "copy cut short? left aside"
+          }
+        }
+      }
+    },
     "en attente" : {
       "localizations" : {
         "en" : {

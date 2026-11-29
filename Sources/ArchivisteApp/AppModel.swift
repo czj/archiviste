@@ -24,6 +24,23 @@ struct RecentEntry: Codable, Identifiable {
     var url: URL { URL(fileURLWithPath: path) }
 }
 
+extension RecentEntry {
+    /// An `identity` this build cannot read (an earlier shape of it) becomes nil, as in entries
+    /// saved before it was kept: one entry that fails would make the whole history unreadable,
+    /// and the app would then save it empty.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(UUID.self, forKey: .id)
+        oldName = try c.decode(String.self, forKey: .oldName)
+        oldFolder = try c.decodeIfPresent(String.self, forKey: .oldFolder)
+        path = try c.decode(String.self, forKey: .path)
+        date = try c.decode(Date.self, forKey: .date)
+        rule = try c.decodeIfPresent(String.self, forKey: .rule)
+        identity = try? c.decodeIfPresent(FileIdentity.self, forKey: .identity)
+        tags = try c.decodeIfPresent([String].self, forKey: .tags)
+    }
+}
+
 /// One file going through the pipeline.
 @Observable
 final class Item: Identifiable {
@@ -147,8 +164,9 @@ final class AppModel {
         }
         if hasBundle { notifications.start(model: self) }
         mountObserver = NSWorkspace.shared.notificationCenter.addObserver(
-            forName: NSWorkspace.didMountNotification, object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.volumesChanged() }
+            forName: NSWorkspace.didMountNotification, object: nil, queue: .main) { [weak self] note in
+            let volume = note.userInfo?[NSWorkspace.volumeURLUserInfoKey] as? URL
+            MainActor.assumeIsolated { self?.volumesChanged(mounted: volume) }
         }
     }
 
@@ -173,7 +191,10 @@ final class AppModel {
     func add(_ urls: [URL], source: String? = nil, rulesOnly: Bool = false) {
         var files: [URL] = []
         for url in urls {
-            if (try? url.resourceValues(forKeys: [.isDirectoryKey]))?.isDirectory == true {
+            // A package (.rtfd, a Pages file saved as a package) is one document, not a folder:
+            // filing the files inside would break it. It goes on as one file, and is turned down.
+            let kind = try? url.resourceValues(forKeys: [.isDirectoryKey, .isPackageKey])
+            if kind?.isDirectory == true, kind?.isPackage != true {
                 let inside = (try? FileManager.default.contentsOfDirectory(at: url, includingPropertiesForKeys: nil,
                                                                            options: .skipsHiddenFiles)) ?? []
                 files += inside.sorted { $0.lastPathComponent < $1.lastPathComponent }
@@ -275,8 +296,11 @@ final class AppModel {
 
     var tidyScanning = false
 
+    /// Being read, proposed, or waiting for its disk: not to be queued a second time (a twin would
+    /// try to file a file the first one moves, or make the first one look done).
     private func isQueued(_ url: URL) -> Bool {
         items.contains { $0.url == url && ($0.phase.isPending || $0.phase == .proposed) }
+            || waitingForVolume.contains { $0.url == url }
     }
 
     /// The folders listed under "Classement par date", and only those.
@@ -399,6 +423,7 @@ final class AppModel {
             item.phase = .failed(String(localized: "Disque « \(volume) » non connecté"))
             return
         }
+        let previous = item.url.path  // a later edit replaces the history entry of this path
         do {
             let final = firstRename
                 ? try Files.rename(item.url, to: name, in: item.suggestion?.match?.folder, backupDir: backupDir)
@@ -409,7 +434,8 @@ final class AppModel {
             if firstRename { item.addedTags = addTags(to: final, for: item) }
             item.identity = FileIdentity(final)
             var history = recent  // one change, so one write to UserDefaults
-            history.removeAll { $0.path == final.path || $0.oldName == item.originalName && !firstRename }
+            // By path, not by original name: other files arrived as « Scan.pdf » keep their entries.
+            history.removeAll { $0.path == final.path || !firstRename && $0.path == previous }
             let entry = RecentEntry(oldName: item.originalName, oldFolder: item.originalFolder.path, path: final.path,
                                     date: Date(), rule: item.suggestion?.match?.rule.label, identity: item.identity,
                                     tags: item.addedTags.isEmpty ? nil : item.addedTags)
@@ -424,18 +450,22 @@ final class AppModel {
     }
 
     /// Put the original name and folder back (the backup copy stays in the backup folder).
+    /// When it cannot be done, the card stays as it was (filed, with its buttons, to try again once
+    /// the disk is back) and the reason is shown.
     func undo(_ item: Item) {
         if let problem = undoProblem(item.url, identity: item.identity, backTo: item.originalFolder) {
-            item.phase = .failed(problem)
+            NSApp.presentError(NSError(domain: "Archiviste", code: 1, userInfo: [NSLocalizedDescriptionKey: problem]))
             return
         }
+        let filed = item.url.path
         do {
             item.url = try restore(item.url, to: item.originalName, in: item.originalFolder, tags: item.addedTags)
             item.addedTags = []
             item.phase = .cancelled
-            recent.removeAll { $0.oldName == item.originalName }
+            // This file's entry only: others that arrived under the same name keep theirs.
+            recent.removeAll { $0.path == filed }
         } catch {
-            item.phase = .failed(error.localizedDescription)
+            NSApp.presentError(error)
         }
     }
 
@@ -463,6 +493,10 @@ final class AppModel {
     /// has gone (moved, deleted), or another one now has its name, or the folder it came from is on
     /// a disk that is not connected (moving it there would fail with an obscure error).
     private func undoProblem(_ url: URL, identity: FileIdentity?, backTo folder: URL) -> String? {
+        // Its own disk first: a file on a share not mounted now has not gone, it comes back with it.
+        if let volume = Volumes.missing(for: url.deletingLastPathComponent()) {
+            return String(localized: "Disque « \(volume) » non connecté")
+        }
         guard let now = FileIdentity(url) else {
             return String(localized: "« \(url.lastPathComponent) » n’est plus là : déplacé ou supprimé depuis, rien n’est annulé")
         }
@@ -529,15 +563,34 @@ final class AppModel {
         }
     }
 
-    private func volumesChanged() {
+    private func volumesChanged(mounted volume: URL?) {
         missingVolumes = missingVolumes.filter { Volumes.missing(for: URL(fileURLWithPath: "/Volumes/" + $0)) != nil }
+        // Watched folders on a disk or share that was not there when they were set up, or on the
+        // volume just mounted (a watcher kept from before it was ejected sees nothing any more):
+        // watched afresh, catching up on what arrived meanwhile.
+        let prefix = volume.map { $0.standardizedFileURL.path + "/" }
+        let rewatch = watchers.filter { path, watcher in
+            !watcher.isWatching || prefix.map { (path + "/").hasPrefix($0) } == true
+        }.map(\.key)
+        if !rewatch.isEmpty {
+            for path in rewatch { watchers[path] = nil }
+            syncWatchers(catchingUp: Set(rewatch))
+        }
         guard !waitingForVolume.isEmpty else { return }
         let waiting = waitingForVolume
         waitingForVolume.removeAll()
         for item in waiting {
-            // Moved, deleted or filed by hand meanwhile, or already back in the queue: nothing to do,
-            // and a card still saying "waiting" would never move.
-            guard FileManager.default.fileExists(atPath: item.url.path), !isQueued(item.url) else {
+            if !FileManager.default.fileExists(atPath: item.url.path) {
+                // Its own folder on a disk not there right now (a share that dropped): still waiting.
+                if Volumes.missing(for: item.url.deletingLastPathComponent()) != nil {
+                    waitingForVolume.append(item)
+                } else {
+                    items.removeAll { $0 === item }  // moved or deleted meanwhile: a card that would never move
+                }
+                continue
+            }
+            // Already being read again (dropped once more after this one waited): that one goes.
+            if items.contains(where: { $0 !== item && $0.url == item.url && $0.phase.isPending }) {
                 items.removeAll { $0 === item }
                 continue
             }
@@ -545,6 +598,15 @@ final class AppModel {
             item.phase = .waiting
         }
         startWorker()
+    }
+
+    /// A file a watched folder left because it stayed marked as being copied (a copy cut short?).
+    private func leaveStuck(_ urls: [URL], source: String) {
+        for url in urls where !isQueued(url) {
+            log.warning("Copie interrompue ? \(url.path, privacy: .private)")
+            items.append(Item(url: url, source: source, phase: .skipped(String(localized: "copie interrompue ? laissé de côté"))))
+        }
+        trimFinished()
     }
 
     /// Rules that date a file ask the model for the issue date (the file's date without it).
@@ -669,9 +731,13 @@ final class AppModel {
     private static let watchedUntilKey = "watchedUntil"
     @ObservationIgnored private var heartbeat: Task<Void, Never>?
 
+    /// A folder that could not be watched (its disk not mounted) keeps the date it was last
+    /// watched, so what arrived there since is caught up once it is.
     private func markWatched() {
         let now = Date()
-        let dates = Dictionary(uniqueKeysWithValues: watchers.keys.map { ($0, now) })
+        var dates = (UserDefaults.standard.dictionary(forKey: Self.watchedUntilKey) as? [String: Date] ?? [:])
+            .filter { watchers[$0.key] != nil }
+        for (path, watcher) in watchers where watcher.isWatching { dates[path] = now }
         UserDefaults.standard.set(dates, forKey: Self.watchedUntilKey)
     }
 
@@ -695,7 +761,8 @@ final class AppModel {
             .map(Role.classeur)
     }
 
-    private func syncWatchers() {
+    /// `catchingUp`: folders watched again once their disk is mounted, which catch up like at launch.
+    private func syncWatchers(catchingUp: Set<String> = []) {
         let inboxes = settings.watchedFolders.filter(\.enabled).map(\.url.path)
         let classeurs = settings.datedFolders.filter(\.enabled).map(\.url.path)
         let wanted = Set(inboxes + classeurs)
@@ -705,7 +772,8 @@ final class AppModel {
         for path in watchers.keys where !wanted.contains(path) { watchers[path] = nil }
         for path in wanted where watchers[path] == nil {
             let url = URL(fileURLWithPath: path)
-            watchers[path] = FolderWatcher(url, since: launching ? until[path] : nil, accepts: { [weak self] file in
+            let since = launching || catchingUp.contains(path) ? until[path] : nil
+            watchers[path] = FolderWatcher(url, since: since, accepts: { [weak self] file in
                 guard let self, Config.isFileForRules(file) else { return false }
                 switch self.role(for: path) {
                 case .relay, .classeur: return true  // passed on, or sorted, whoever renamed it before
@@ -714,6 +782,8 @@ final class AppModel {
                     return usesModel && Config.isSupported(file) || !self.rules.isEmpty  // any file may match a rule
                 case nil: return false
                 }
+            }, onStuck: { [weak self] urls in
+                self?.leaveStuck(urls, source: url.lastPathComponent)
             }) { [weak self] urls in
                 guard let self else { return }
                 switch self.role(for: path) {

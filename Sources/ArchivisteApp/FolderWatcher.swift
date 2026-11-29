@@ -10,17 +10,30 @@ final class FolderWatcher {
     private let url: URL
     private let accepts: (URL) -> Bool
     private let onNew: ([URL]) -> Void
+    private let onStuck: ([URL]) -> Void
     private var source: DispatchSourceFileSystemObject?
     private var known: Set<String>
     /// path → what the last look saw (nil: not looked at yet).
     private var pending: [String: FileReadiness.Fingerprint?] = [:]
+    /// path → since when it has stayed the same without being ready (empty, or a Finder copy).
+    private var unchangedSince: [String: Date] = [:]
     private var settling: Task<Void, Never>?
+
+    /// A file that stays the same this long while still marked as being copied is left.
+    static let giveUpAfter: TimeInterval = 600
+
+    /// Whether the folder is watched: false when it could not be opened (on a disk or a share
+    /// not mounted yet), and the owner makes a new watcher once it is.
+    var isWatching: Bool { source != nil }
 
     /// `since`: when this folder was last watched. Files added after it (while the app was not
     /// running) are taken like new arrivals; without it, everything already there is left alone.
-    init(_ url: URL, since: Date? = nil, accepts: @escaping (URL) -> Bool, onNew: @escaping ([URL]) -> Void) {
+    /// `onStuck`: files left because they stayed marked as being copied (see `giveUpAfter`).
+    init(_ url: URL, since: Date? = nil, accepts: @escaping (URL) -> Bool,
+         onStuck: @escaping ([URL]) -> Void = { _ in }, onNew: @escaping ([URL]) -> Void) {
         self.url = url
         self.accepts = accepts
+        self.onStuck = onStuck
         self.onNew = onNew
         let present = Self.files(in: url)
         let missed = since.map { since in present.filter { (Self.added($0) ?? .distantPast) > since } } ?? []
@@ -77,21 +90,40 @@ final class FolderWatcher {
 
     /// Emit files that did not change since the last look, and that nobody marks as still being written.
     private func check() {
-        var ready: [URL] = []
+        var ready: [URL] = [], stuck: [URL] = []
         for (path, last) in pending {
             let url = URL(fileURLWithPath: path)
             guard let now = FileReadiness.fingerprint(url) else {
                 pending[path] = nil  // gone (moved, deleted, renamed by the download)
+                unchangedSince[path] = nil
                 continue
             }
-            if now.size > 0 && now == last && !FileReadiness.isBusy(url) {
+            guard now == last else {  // still changing
+                pending[path] = .some(now)
+                unchangedSince[path] = nil
+                continue
+            }
+            let busy = FileReadiness.isBusy(url)
+            if now.size > 0 && !busy {
                 pending[path] = nil
+                unchangedSince[path] = nil
                 known.insert(path)
                 ready.append(url)
-            } else {
-                pending[path] = .some(now)
+                continue
+            }
+            // Unchanged but empty, or still dated as a Finder copy: a copy cut short (source disk
+            // pulled, Finder quit) stays so for good. Not looked at every 1.5 s for ever: after a
+            // while it is left, and a busy one said, since it may be a broken half of a file.
+            let since = unchangedSince[path] ?? Date()
+            unchangedSince[path] = since
+            if Date().timeIntervalSince(since) > Self.giveUpAfter {
+                pending[path] = nil
+                unchangedSince[path] = nil
+                known.insert(path)
+                if busy { stuck.append(url) }
             }
         }
         if !ready.isEmpty { onNew(ready.sorted { $0.path < $1.path }) }
+        if !stuck.isEmpty { onStuck(stuck.sorted { $0.path < $1.path }) }
     }
 }
