@@ -29,16 +29,28 @@ Les versions précédentes sont décrites sur la [page des versions](https://git
 - **Annuler ne touche que le bon fichier** : si le fichier renommé a été déplacé, supprimé
   ou remplacé par un autre du même nom, rien ne bouge et l'app le dit, de même si le dossier
   d'origine est sur un disque débranché. Le fichier est reconnu même après avoir rebranché
-  son disque ou redémarré le Mac. Les étiquettes posées par Archiviste sont retirées.
+  son disque ou redémarré le Mac, et même sur une clé USB (FAT), qui réutilise les numéros de
+  fichier. Les étiquettes posées par Archiviste sont retirées. Si l'annulation n'est pas
+  possible, la carte garde ses boutons pour réessayer plus tard.
+- **Annuler un fichier n'efface plus l'historique des autres** arrivés sous le même nom
+  (« Scan.pdf », « document.pdf ») : ils restent annulables depuis l'historique et leurs
+  notifications.
 - **Un fichier n'est pris qu'une fois fini d'écrire** : en plus de la taille, Archiviste
   surveille la date de modification. Il attend aussi la fin des copies du Finder et
   d'AirDrop (y compris depuis un NAS), et ignore le fichier vide que Firefox réserve pendant
-  un téléchargement.
+  un téléchargement. Une copie interrompue, restée 10 minutes sans bouger, est laissée de
+  côté avec une carte qui le dit.
+- **Le bon fichier est lu** : un fichier dont le nom contient des crochets
+  (« Facture [2026].xlsx ») n'est plus confondu avec un voisin au nom proche.
+- **Documents en paquet** (`.rtfd`, Pages enregistré en paquet) : déposés, ils ne sont plus
+  ouverts comme des dossiers, ce qui renommait les fichiers qu'ils contiennent.
 - **Fichiers système jamais touchés** : `.DS_Store`, `Thumbs.db`, `desktop.ini`, fichiers
   `._…`, verrous d'Office (`~$…`) et fichiers iCloud pas encore téléchargés.
 - **Disque ou partage réseau débranché** : une règle qui range sous `/Volumes/…` ne crée
   plus rien sur le Mac. Le fichier attend, une notification le dit une fois, et il part dès
-  que le disque revient.
+  que le disque revient. Un dossier surveillé sur un disque ou un partage branché après le
+  lancement de l'app est surveillé dès qu'il arrive, et ce qui y est arrivé entre-temps est
+  rattrapé.
 
 Plusieurs de ces idées viennent de [Forel](https://github.com/lab421/forel). Elles ont été
 réécrites pour Archiviste, sans reprendre son code.
