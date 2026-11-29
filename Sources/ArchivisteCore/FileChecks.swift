@@ -132,14 +132,18 @@ public enum DownloadOrigin {
     }
 
     /// Whether one of those addresses has `site` in it ("impots.gouv.fr", "urssaf.fr/espace"),
-    /// case ignored. Only web addresses: a mail's message id or a blob: link says nothing.
+    /// case ignored. Only web addresses: a mail's message id says nothing. A `blob:` link does:
+    /// a page that builds its PDF itself (a bank's or an insurer's client area) gives Safari
+    /// only that, `blob:https://espaceclient.axa.fr/<uuid>`, and it starts with the page's site.
     public static func matches(_ url: URL, site: String) -> Bool {
         let site = site.trimmingCharacters(in: .whitespaces)
         guard !site.isEmpty else { return true }
         return addresses(url).contains { address in
-            let lower = address.lowercased()
+            var web = Substring(address)
+            if web.lowercased().hasPrefix("blob:") { web = web.dropFirst(5) }
+            let lower = web.lowercased()
             return (lower.hasPrefix("http://") || lower.hasPrefix("https://"))
-                && address.range(of: site, options: .caseInsensitive) != nil
+                && web.range(of: site, options: .caseInsensitive) != nil
         }
     }
 }

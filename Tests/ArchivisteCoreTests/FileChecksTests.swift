@@ -141,6 +141,13 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
     let both = Rule(filename: "^avis", from: "impots.gouv.fr")
     #expect(await Rules.firstMatch([both], for: avis) != nil)
     #expect(await Rules.firstMatch([Rule(filename: "^autre", from: "impots.gouv.fr")], for: other) == nil)
+
+    // A PDF a client area builds itself: Safari keeps only the blob: link, which names the site.
+    let echeancier = dir.appendingPathComponent("echeancier.pdf")
+    try write("x", echeancier)
+    try setWhereFroms(["blob:https://espaceclient.axa.fr/61c41bb9-32ca-43af-a817-87625f257590"], on: echeancier)
+    #expect(DownloadOrigin.matches(echeancier, site: "axa.fr"))
+    #expect(!DownloadOrigin.matches(echeancier, site: "impots.gouv.fr"))
 }
 
 @Test func `rules.json : provenance et étiquettes écrites seulement si présentes`() throws {
