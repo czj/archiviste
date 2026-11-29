@@ -4,11 +4,16 @@ import Foundation
 /// Which file this is on disk (volume and inode), whatever its name now. Kept when Archiviste
 /// renames or files a file, so that undoing it later moves that file back and never another one
 /// put at the same path since.
+///
+/// The volume is its UUID, not the device number (`st_dev`): that one is handed out at mount, so
+/// it changes when a disk or a share is plugged in again, or after a restart, and the history
+/// keeps entries for weeks. Some network shares have no UUID: then the inode alone, at the same
+/// path, says it.
 public struct FileIdentity: Codable, Equatable, Hashable, Sendable {
-    public let volume: Int64
+    public let volume: String?
     public let inode: UInt64
 
-    public init(volume: Int64, inode: UInt64) {
+    public init(volume: String?, inode: UInt64) {
         self.volume = volume
         self.inode = inode
     }
@@ -17,7 +22,8 @@ public struct FileIdentity: Codable, Equatable, Hashable, Sendable {
     public init?(_ url: URL) {
         var st = stat()
         guard lstat(url.path, &st) == 0 else { return nil }
-        self.init(volume: Int64(st.st_dev), inode: UInt64(st.st_ino))
+        let uuid = (try? url.resourceValues(forKeys: [.volumeUUIDStringKey]))?.volumeUUIDString
+        self.init(volume: uuid, inode: UInt64(st.st_ino))
     }
 }
 

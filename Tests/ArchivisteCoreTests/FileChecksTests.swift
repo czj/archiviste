@@ -88,6 +88,8 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
     try write("x", file)
     let renamed = try Files.rename(file, to: "2026-11-05 - Facture.pdf", backupDir: dir.appendingPathComponent("backup"))
     let kept = try #require(FileIdentity(renamed))
+    // The volume's UUID, not its device number, which changes when a disk is mounted again.
+    #expect(kept.volume != nil)
     // Moved away, then another file put under the same name: not the one Archiviste left.
     let elsewhere = dir.appendingPathComponent("ailleurs.pdf")
     try FileManager.default.moveItem(at: renamed, to: elsewhere)
