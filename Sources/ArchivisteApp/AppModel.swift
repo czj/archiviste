@@ -425,7 +425,7 @@ final class AppModel {
 
     /// Put the original name and folder back (the backup copy stays in the backup folder).
     func undo(_ item: Item) {
-        if let problem = undoProblem(item.url, identity: item.identity) {
+        if let problem = undoProblem(item.url, identity: item.identity, backTo: item.originalFolder) {
             item.phase = .failed(problem)
             return
         }
@@ -442,7 +442,7 @@ final class AppModel {
     /// Undo from the history or a notification: the file may have left its batch long ago.
     func undo(_ entry: RecentEntry) {
         let folder = entry.oldFolder.map { URL(fileURLWithPath: $0) } ?? entry.url.deletingLastPathComponent()
-        if let problem = undoProblem(entry.url, identity: entry.identity) {
+        if let problem = undoProblem(entry.url, identity: entry.identity, backTo: folder) {
             NSApp.presentError(NSError(domain: "Archiviste", code: 1, userInfo: [NSLocalizedDescriptionKey: problem]))
             return
         }
@@ -450,6 +450,7 @@ final class AppModel {
             let restored = try restore(entry.url, to: entry.oldName, in: folder, tags: entry.tags ?? [])
             if let item = items.first(where: { $0.url == entry.url }) {
                 item.url = restored
+                item.addedTags = []
                 item.phase = .cancelled
             }
             recent.removeAll { $0.id == entry.id }
@@ -459,20 +460,25 @@ final class AppModel {
     }
 
     /// Why undoing would touch the wrong file, nil when it is safe: the file Archiviste left there
-    /// has gone (moved, deleted), or another one now has its name.
-    private func undoProblem(_ url: URL, identity: FileIdentity?) -> String? {
+    /// has gone (moved, deleted), or another one now has its name, or the folder it came from is on
+    /// a disk that is not connected (moving it there would fail with an obscure error).
+    private func undoProblem(_ url: URL, identity: FileIdentity?, backTo folder: URL) -> String? {
         guard let now = FileIdentity(url) else {
             return String(localized: "« \(url.lastPathComponent) » n’est plus là : déplacé ou supprimé depuis, rien n’est annulé")
         }
         if let identity, identity != now {
             return String(localized: "« \(url.lastPathComponent) » est maintenant un autre fichier : rien n’est annulé")
         }
+        if let volume = Volumes.missing(for: folder) {
+            return String(localized: "Disque « \(volume) » non connecté")
+        }
         return nil
     }
 
     private func restore(_ url: URL, to name: String, in folder: URL, tags: [String] = []) throws -> URL {
-        if !tags.isEmpty { try? FinderTags.remove(tags, from: url) }
         let restored = try Files.move(url, to: name, in: folder)
+        // Once moved back only: if the move fails, the file stays filed, with its tags.
+        if !tags.isEmpty { try? FinderTags.remove(tags, from: restored) }
         // The name actually given (`… - 1` if the original is taken), or a watched folder
         // would take the restored file, now unmarked, for a new arrival. Watcher events run on
         // the main actor after this returns, so ignoring after the move is in time.
@@ -507,6 +513,13 @@ final class AppModel {
     /// volume, and goes as soon as a volume is mounted (the next pass parks it again if it is not that one).
     private func park(_ item: Item, on volume: String) {
         item.phase = .skipped(String(localized: "en attente du disque « \(volume) »"))
+        // The same file dropped again while it waits: one wait (and one card) per file, or the
+        // second would try to file a file the first one already moved.
+        let stale = waitingForVolume.filter { $0 !== item && $0.url == item.url }
+        if !stale.isEmpty {
+            items.removeAll { card in stale.contains { $0 === card } }
+            waitingForVolume.removeAll { card in stale.contains { $0 === card } }
+        }
         if !waitingForVolume.contains(where: { $0 === item }) { waitingForVolume.append(item) }
         if missingVolumes.insert(volume).inserted, hasBundle {
             let content = UNMutableNotificationContent()
@@ -519,11 +532,18 @@ final class AppModel {
     private func volumesChanged() {
         missingVolumes = missingVolumes.filter { Volumes.missing(for: URL(fileURLWithPath: "/Volumes/" + $0)) != nil }
         guard !waitingForVolume.isEmpty else { return }
-        for item in waitingForVolume {
+        let waiting = waitingForVolume
+        waitingForVolume.removeAll()
+        for item in waiting {
+            // Moved, deleted or filed by hand meanwhile, or already back in the queue: nothing to do,
+            // and a card still saying "waiting" would never move.
+            guard FileManager.default.fileExists(atPath: item.url.path), !isQueued(item.url) else {
+                items.removeAll { $0 === item }
+                continue
+            }
             if !items.contains(where: { $0 === item }) { items.append(item) }  // its card may have been trimmed
             item.phase = .waiting
         }
-        waitingForVolume.removeAll()
         startWorker()
     }
 
