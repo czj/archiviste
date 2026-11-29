@@ -70,13 +70,21 @@ Réglages Système › Général › Langue et région). Les noms de fichiers re
     aussi être un **relais** (« Seulement déplacer vers… », clé `moveTo`) : ce qui y arrive
     est déplacé tel quel vers un autre dossier, par exemple les scans d'une app vers le Bureau ;
   - les **classeurs** (Achats, Ventes…, clé `datedFolders`) : tout fichier posé à leur racine,
-    à la main ou par une règle, part dans son sous-dossier `2026` (par année) ou `2026-11`
-    (par mois). La date est celle du document, sinon celle d'un nom déjà daté, sinon celle du
+    à la main ou par une règle, part dans son sous-dossier `2026` (par année), `2026-11`
+    (par mois) ou `2026-T4` (par trimestre, pour une TVA trimestrielle). La date est celle du document, sinon celle d'un nom déjà daté, sinon celle du
     fichier. Option « Dater les noms » : préfixe `AAAA-MM-JJ - ` pour les fichiers posés à
     la main (une règle, elle, donne son propre nom). Une règle qui range dans un classeur y
     dépose directement le fichier dans le bon sous-dossier, en un seul déplacement.
 - Ce qui est arrivé pendant que l'app était fermée est rattrapé à son lancement (date d'ajout
   du Finder). Un dossier qu'on vient d'ajouter part de zéro, sans reprendre les fichiers déjà là.
+- Un fichier n'est pris qu'une fois fini d'écrire : même taille et même date de modification
+  d'un coup d'œil à l'autre, et pas encore marqué « en cours de copie » par le Finder ou AirDrop
+  (date de création de 1946), ni réservé vide par Firefox à côté de son `.part`. Les fichiers
+  système (`.DS_Store`, `Thumbs.db`, `desktop.ini`, `._…`), les verrous d'Office (`~$…`) et les
+  fichiers iCloud pas encore téléchargés ne sont jamais touchés.
+- Une règle qui range vers un disque ou un partage réseau débranché (`/Volumes/…`) ne crée
+  rien sur le Mac : le fichier attend, une notification le dit une fois, et il part dès que
+  le disque revient.
 - **Ranger maintenant** (⇧⌘R) s'occupe des fichiers déjà là : les règles sur ceux des boîtes
   d'arrivée, le classement par date sur ceux laissés en vrac à la racine des classeurs. Un
   aperçu montre où chacun irait, « Tout ranger » (⌘↩) les range. Le modèle ne renomme rien
@@ -87,7 +95,13 @@ Réglages Système › Général › Langue et région). Les noms de fichiers re
 - Tous les raccourcis figurent dans les menus (Fichier, Présentation, Renommage, Règles) ;
   pause : ⌥⌘P.
 - Chaque renommage peut être modifié ou annulé. L'option « Valider avant de renommer »
-  attend votre accord pour les fichiers déposés.
+  attend votre accord pour les fichiers déposés. L'annulation ne remet en place que le fichier
+  qu'Archiviste a laissé là (même volume, même inode) : s'il a été déplacé ou supprimé depuis,
+  ou si un autre fichier porte maintenant son nom, rien ne bouge et l'app le dit. Les
+  étiquettes qu'il avait posées sont retirées.
+- Option (Réglages › Général) : une étiquette du Finder au type de document (« Facture »,
+  « Relevé de compte »…) sur les fichiers que le modèle nomme, pour les retrouver dans le
+  Finder ou Spotlight.
 - Dans une boîte d'arrivée, un fichier renommé ou rangé par Archiviste n'est plus jamais repris, même si son nom n'a
   pas de date ou a été retouché à la main : une marque cachée (attribut étendu
   `com.github.czj.pdf-namer.renamed`, du nom d’avant de l’app, qui garde le nom d’origine) le signale. Le modèle ne
@@ -99,7 +113,17 @@ Avant tout passage par le modèle, chaque fichier est confronté aux **règles**
 celles qui ne portent que sur le nom, puis celles qui lisent le texte, chaque groupe dans
 l'ordre de la liste. La première qui correspond le renomme et le range, sans appel au
 modèle. Une règle porte sur le nom du fichier, sur son texte (toutes les phrases données,
-majuscules et accents ignorés : PDF, scans, images, fichiers Excel), ou les deux.
+majuscules et accents ignorés), sur sa provenance, ou plusieurs à la fois.
+
+Le texte est lu dans les PDF (OCR pour les scans), les images (OCR), Word (`.docx`, `.doc`),
+RTF, OpenDocument, Excel (`.xlsx`), PowerPoint (`.pptx`), Pages, Numbers et Keynote (par
+l'aperçu PDF qu'ils gardent, sauf s'ils ont été enregistrés sans), et les fichiers texte
+(`.txt`, `.md`, `.csv`, `.json`…). Le testeur dit comment le texte a été lu, ou pourquoi il
+ne l'a pas été.
+
+La **provenance** est celle des Informations du Finder (« Provenance ») : l'adresse de la page
+d'où un fichier a été téléchargé. « impots.gouv.fr » prend tout ce qui vient du site des
+impôts, quel que soit son nom, sans lire le document. Seules les adresses web comptent.
 
 Le nom se décrit **en mots** : « Facture » puis « Power UP », et un type de fichier (PDF,
 images, audio, vidéos, tableurs). Les mots doivent apparaître dans cet ordre, n'importe quoi
@@ -114,7 +138,9 @@ Une règle range le fichier dans un dossier, sous un nouveau nom,
 éventuellement préfixé par la date du document (lue par le modèle, sinon la date de
 création du fichier). Le sous-dossier d'année ou de mois n'est pas réglé dans la règle :
 c'est celui du dossier de destination quand c'est un classeur. L'éditeur de règle l'affiche
-et permet de le changer, pour toutes les règles qui y rangent.
+et permet de le changer, pour toutes les règles qui y rangent. Une règle peut aussi poser des
+**étiquettes du Finder** sur ce qu'elle range (« Factures », « À payer ») ; celles que le
+fichier avait déjà restent.
 
 La page **Règles** de la fenêtre Archiviste (⌘2) les liste, les cherche,
 les trie, les réordonne et les modifie (⌘N, ⌘D, ⌫, ⌥⌘↑/↓, Espace, ⌘Z). Le testeur (⌥⌘T, un fichier choisi par ⌥⌘O, ou
@@ -137,12 +163,19 @@ règles qui ont failli le prendre. Elles sont enregistrées dans `~/.config/arch
       "contains": ["Example Hosting", "Facture"],
       "folder": "~/Documents/Factures",
       "rename": "Facture Example Hosting"
+    },
+    {
+      "name": "Impôts",
+      "from": "impots.gouv.fr",
+      "folder": "~/Documents/Impôts",
+      "tags": ["Impôts"]
     }
   ]
 }
 ```
 
-`folder` vide laisse le fichier sur place, `rename` vide garde son nom. Un ancien fichier
+`folder` vide laisse le fichier sur place, `rename` vide garde son nom. `from` (provenance)
+et `tags` (étiquettes du Finder) ne sont écrits que s'ils servent. Un ancien fichier
 peut porter une clé `subfolder` (`year`, `yearMonth`) : elle est toujours lue, et l'app la
 transfère une fois pour toutes au classeur du dossier (`datedFolders` dans
 `config.local.json`), sans changer la destination d'aucun fichier. Contrairement à `config.json`, l'app écrit ce fichier : s'il
@@ -155,7 +188,7 @@ est versionné avec chezmoi, lancez `chezmoi re-add` après l'avoir modifié dan
     archiviste --rename *.pdf               # range par règle, sinon renomme (avec sauvegarde)
     archiviste --rename --dry-run *        # simulation ; avec des règles, tout type de fichier
     archiviste --rename --force *.pdf       # reprend aussi les fichiers déjà traités ou nommés
-    archiviste --rules *.pdf                # quelle règle prend chaque fichier, et pourquoi pas les autres
+    archiviste --rules *.pdf                # quelle règle prend chaque fichier, pourquoi pas les autres, comment son texte est lu
     archiviste --text scan.pdf              # ce que lit le modèle : texte, dates et montants candidats
     archiviste --eval corpus/synthetique    # note le modèle sur un corpus étiqueté (voir « Qualité des noms »)
 
@@ -195,9 +228,10 @@ recharge toute seule quand l'un des deux change. Toutes les clés sont facultati
 | `backupMaxAgeDays` | `180` | âge au-delà duquel les sauvegardes sont supprimées (`0` = jamais) |
 | `expireMaxAgeDays` | `0` | met à la corbeille les **autres** fichiers du dossier de sauvegarde ajoutés depuis plus longtemps : pratique si ce dossier sert aussi de « à jeter plus tard » (`0` = jamais) |
 | `watchedFolders` | `[]` | boîtes d’arrivée : règles puis modèle, règles seulement (`rulesOnly`), ou relais (`moveTo`) |
-| `datedFolders` | `[]` | classeurs : `path`, `subfolder` (`year`, `yearMonth`, `none`), `datePrefix`, `enabled` |
+| `datedFolders` | `[]` | classeurs : `path`, `subfolder` (`year`, `yearMonth`, `quarter`, `none`), `datePrefix`, `enabled` |
 | `confirmBeforeRename` | `false` | fichiers déposés : attendre « Renommer » |
 | `myNames` | `[]` | vous et vos sociétés : le destinataire, jamais pris pour l’émetteur (Réglages › Général) |
+| `tagDocumentType` | `false` | étiquette du Finder au type de document sur les fichiers que le modèle nomme |
 
 ## Qualité des noms
 

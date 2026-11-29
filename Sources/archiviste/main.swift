@@ -140,11 +140,33 @@ func dateNote(_ m: Rules.Match) -> String {
     }
 }
 
+/// How the content conditions read a file, for --rules.
+func describe(_ r: RuleText.Reading) -> String {
+    let n = r.text.map { " (\($0.count) caractères)" } ?? ""
+    return switch r.source {
+    case .pdfText: "texte du PDF\(n)"
+    case .pdfOCR: "PDF scanné, lu par OCR\(n)"
+    case .imageOCR: "image lue par OCR\(n)"
+    case .document: "document texte\(n)"
+    case .spreadsheet: "tableur\(n)"
+    case .presentation: "présentation\(n)"
+    case .iWork: "aperçu du document iWork\(n)"
+    case .plainText: "fichier texte\(n)"
+    case .unsupported: "format sans texte lisible : seules les règles sur le nom s’appliquent"
+    case .empty: "aucun texte trouvé (page vide, document iWork enregistré sans aperçu…)"
+    }
+}
+
 if rulesTest {
     if rules.isEmpty { say("Aucune règle dans \(short(Rules.fileURL))"); exit(0) }
     for url in urls {
         print("── \(url.lastPathComponent)")
         if Marker.isMarked(url), let original = Marker.originalName(url) { print("   déjà traité par Archiviste (avant : « \(original) »)") }
+        if rules.contains(where: { $0.enabled && $0.needsText }) {
+            print("   contenu : \(describe(await RuleText.reading(url)))")
+        }
+        let origins = DownloadOrigin.addresses(url)
+        if !origins.isEmpty { print("   provenance : \(origins.joined(separator: " · "))") }
         for (i, rule, missing) in await Rules.nearMisses(rules, for: url) {
             print("   · règle \(i + 1) « \(rule.label) » : manque \(missing.map { "« \($0) »" }.joined(separator: ", "))")
         }
@@ -195,8 +217,11 @@ if rename {
             if dryRun {
                 print("  ○ irait  \(short(m.folder))/\(m.name)\n")
             } else {
+                if let volume = Volumes.missing(for: m.folder) { throw CocoaError(.fileNoSuchFile, userInfo: [
+                    NSLocalizedDescriptionKey: "disque « \(volume) » non connecté"]) }
                 let final = try Files.rename(url, to: m.name, in: m.folder, backupDir: backupDir)
-                print("  ✓ rangé  \(short(final))\n")
+                let tags = (try? FinderTags.add(m.rule.tagsToAdd, to: final)) ?? []
+                print("  ✓ rangé  \(short(final))\(tags.isEmpty ? "" : " · étiquettes \(tags.joined(separator: ", "))")\n")
             }
             filed += 1
         } catch {
@@ -280,6 +305,7 @@ for (n, url) in urls.enumerated() {
             print("  ○ proposé  \(s.name) \(took)\n")
         } else {
             let final = try Files.rename(url, to: s.name, backupDir: backupDir)
+            if config.tagDocumentType, let type = s.fields["type"], !type.isEmpty { _ = try? FinderTags.add([type], to: final) }
             print("  ✓ après    \(final.lastPathComponent) \(took)\n")
         }
         renamed += 1

@@ -17,7 +17,8 @@ import Foundation
 ///                          { "path": "~/Scans inbox", "moveTo": "~/Desktop" },
 ///                          { "path": "~/Desktop", "rulesOnly": true }],
 ///       "confirmBeforeRename": false,
-///       "myNames": ["Camille Martin", "Martin Conseil"]
+///       "myNames": ["Camille Martin", "Martin Conseil"],
+///       "tagDocumentType": true
 ///     }
 public struct UserConfig: Codable, Equatable, Sendable {
     public struct Folder: Codable, Equatable, Hashable, Sendable, Identifiable {
@@ -65,6 +66,9 @@ public struct UserConfig: Codable, Equatable, Sendable {
     /// The user's own names (person, companies): on their documents they are the recipient, never
     /// the issuer. Told to the model, and taken out of the issuer if it gives one anyway.
     public var myNames: [String] = []
+    /// Files the model names get a Finder tag of their type ("Facture", "Relevé de compte"), to find
+    /// them again in the Finder or Spotlight. Rules give their own tags.
+    public var tagDocumentType = false
     /// Classeurs, sorted by date: a file landing at the top, put there by hand or by a rule, goes
     /// to its year (or month) subfolder, dated. Watched like the inboxes; "Ranger maintenant" sorts
     /// the files already there. Only these: never a folder that is not listed.
@@ -153,6 +157,7 @@ public struct UserConfig: Codable, Equatable, Sendable {
         confirmBeforeRename = try c.decodeIfPresent(Bool.self, forKey: .confirmBeforeRename) ?? d.confirmBeforeRename
         datedFolders = try c.decodeIfPresent([DatedFolder].self, forKey: .datedFolders) ?? d.datedFolders
         myNames = try c.decodeIfPresent([String].self, forKey: .myNames) ?? d.myNames
+        tagDocumentType = try c.decodeIfPresent(Bool.self, forKey: .tagDocumentType) ?? d.tagDocumentType
     }
 
     public var backupURL: URL { Self.expand(backupDir) }

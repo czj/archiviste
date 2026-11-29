@@ -139,6 +139,7 @@ struct RulesPane: View {
         if !rule.contains.isEmpty {
             return String(localized: "contient \(rule.contains.map(RuleStyle.quoted).joined(separator: " + "))")
         }
+        if !rule.site.isEmpty && rule.filename.isEmpty { return String(localized: "téléchargé depuis \(rule.site)") }
         if rule.filename.isEmpty { return String(localized: "aucune condition") }
         return rule.nameMatch.map(RuleStyle.describe) ?? rule.filename
     }
@@ -363,7 +364,7 @@ enum RuleStyle {
     }
 
     static func searchText(_ rule: Rule) -> String {
-        ([rule.label, rule.folder, rule.filename, rule.rename] + rule.contains).joined(separator: "\n")
+        ([rule.label, rule.folder, rule.filename, rule.rename, rule.from] + rule.contains + rule.tags).joined(separator: "\n")
     }
 }
 
@@ -405,6 +406,10 @@ struct RuleTest {
     var nameable: Bool
     /// Earlier rules whose name pattern fits but whose text is missing phrases.
     var nearMisses: [String]
+    /// How the content conditions read it; nil when no rule looks at the content.
+    var reading: RuleText.Reading?
+    /// Where it was downloaded from (the Finder's "Provenance").
+    var origins: [String] = []
 
     static func run(_ rules: [Rule], _ url: URL, readDate: Rules.DateReader?, sorted: [UserConfig.DatedFolder]) async -> RuleTest {
         let misses = await Rules.nearMisses(rules, for: url).map { i, rule, missing in
@@ -414,8 +419,28 @@ struct RuleTest {
         if Marker.isMarked(url), let original = Marker.originalName(url) {
             note.append(String(localized: "Déjà traité par Archiviste (avant : « \(original) ») : l’app le laisse de côté, seule la commande archiviste --force le reprend"))
         }
+        var reading: RuleText.Reading?
+        if rules.contains(where: { $0.enabled && $0.needsText }) { reading = await RuleText.reading(url) }
         return RuleTest(file: url.lastPathComponent, match: await Rules.firstMatch(rules, for: url, readDate: readDate, sorted: sorted),
-                        nameable: Config.isSupported(url), nearMisses: note + misses)
+                        nameable: Config.isSupported(url), nearMisses: note + misses, reading: reading,
+                        origins: DownloadOrigin.addresses(url))
+    }
+
+    /// How the text was read, or why there is none.
+    static func describe(_ r: RuleText.Reading) -> String {
+        let n = r.text?.count ?? 0
+        return switch r.source {
+        case .pdfText: String(localized: "Contenu : texte du PDF (\(n) caractères)")
+        case .pdfOCR: String(localized: "Contenu : PDF scanné, lu par OCR (\(n) caractères)")
+        case .imageOCR: String(localized: "Contenu : image lue par OCR (\(n) caractères)")
+        case .document: String(localized: "Contenu : document texte (\(n) caractères)")
+        case .spreadsheet: String(localized: "Contenu : tableur (\(n) caractères)")
+        case .presentation: String(localized: "Contenu : présentation (\(n) caractères)")
+        case .iWork: String(localized: "Contenu : aperçu du document iWork (\(n) caractères)")
+        case .plainText: String(localized: "Contenu : fichier texte (\(n) caractères)")
+        case .unsupported: String(localized: "Contenu illisible : format sans texte, seules les règles sur le nom ou la provenance s’appliquent")
+        case .empty: String(localized: "Contenu illisible : aucun texte trouvé (page vide, document iWork enregistré sans aperçu…)")
+        }
     }
 }
 
@@ -489,6 +514,14 @@ private struct TesterPanel: View {
                       systemImage: "minus.circle")
                     .foregroundStyle(.secondary)
             }
+            if let reading = result.reading {
+                Label(RuleTest.describe(reading), systemImage: reading.text == nil ? "doc.questionmark" : "doc.text")
+                    .font(.subheadline).foregroundStyle(.secondary)
+            }
+            if !result.origins.isEmpty {
+                Label(String(localized: "Téléchargé depuis \(result.origins.joined(separator: " · "))"), systemImage: "globe")
+                    .font(.subheadline).foregroundStyle(.secondary).lineLimit(3).truncationMode(.middle)
+            }
             if !result.nearMisses.isEmpty {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Presque").font(.headline)
@@ -531,6 +564,8 @@ private struct RuleEditor: View {
     let count: Int
     let move: (Int) -> Void
     @State private var phrasesText = ""
+    /// Edited as typed text, read into the list on each change (re-joining would swallow a comma just typed).
+    @State private var tagsText = ""
 
     var body: some View {
         Form {
@@ -582,14 +617,19 @@ private struct RuleEditor: View {
                             let phrases = text.components(separatedBy: .newlines).filter { !$0.isEmpty }
                             if phrases != rule.contains { rule.contains = phrases }
                         }
-                    Text("Majuscules et accents ignorés. PDF (scans compris), images, fichiers Excel.")
+                    Text("Majuscules et accents ignorés. PDF (scans compris), images, Word, Excel, PowerPoint, OpenDocument, Pages, Numbers, Keynote, fichiers texte.")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                }
+                VStack(alignment: .leading, spacing: 3) {
+                    TextField("Téléchargé depuis", text: $rule.from, prompt: Text("ex. impots.gouv.fr"))
+                    Text("Un morceau de l’adresse de la page ou du fichier, comme la « Provenance » des Informations du Finder. Vide : d’où qu’il vienne.")
                         .font(.subheadline).foregroundStyle(.secondary)
                 }
             } header: {
                 Label("Quand", systemImage: "line.3.horizontal.decrease")
             } footer: {
                 if !rule.hasCondition {
-                    Text("Ajoutez un nom ou une expression : sans condition, la règle ne s’applique jamais.")
+                    Text("Ajoutez un nom, une expression ou une provenance : sans condition, la règle ne s’applique jamais.")
                         .font(.subheadline).foregroundStyle(.orange)
                 }
             }
@@ -611,6 +651,11 @@ private struct RuleEditor: View {
                 }
                 TextField("Renommer en", text: $rule.rename, prompt: Text("garder le nom du fichier"))
                 Toggle("Préfixer par la date du document (AAAA-MM-JJ - …)", isOn: $rule.datePrefix)
+                TextField("Étiquettes du Finder", text: $tagsText, prompt: Text("ex. Factures, À payer"))
+                    .onChange(of: tagsText) { _, text in
+                        let tags = text.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+                        if tags != rule.tags { rule.tags = tags }
+                    }
             } header: {
                 Label("Alors", systemImage: "arrow.turn.down.right")
             } footer: {
@@ -634,7 +679,10 @@ private struct RuleEditor: View {
             }
         }
         .formStyle(.grouped)
-        .onAppear { phrasesText = rule.contains.joined(separator: "\n") }
+        .onAppear {
+            phrasesText = rule.contains.joined(separator: "\n")
+            tagsText = rule.tags.joined(separator: ", ")
+        }
     }
 
     private var example: (name: String, folder: String) {
