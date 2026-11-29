@@ -9,10 +9,13 @@ Les versions précédentes sont décrites sur la [page des versions](https://git
 - **Règles selon la provenance** : une règle peut prendre les fichiers téléchargés depuis un
   site, d'après la « Provenance » des Informations du Finder. Par exemple, `impots.gouv.fr`
   range tout ce qui vient du site des impôts, quel que soit son nom, sans lire le document
-  (clé `from` dans `rules.json`).
+  (clé `from` dans `rules.json`). Cela marche aussi pour les PDF qu'un espace client (banque,
+  assurance) fabrique dans la page, dont Safari ne garde qu'une adresse `blob:`.
 - **Plus de documents lus par les règles sur le contenu** : Word (`.docx`, `.doc`), RTF,
   OpenDocument, PowerPoint (`.pptx`), Pages, Numbers et Keynote, et les fichiers texte
-  (`.txt`, `.md`, `.csv`, `.json`…), en plus des PDF, des images et d'Excel.
+  (`.txt`, `.md`, `.csv`, `.json`…), en plus des PDF, des images et d'Excel. Pour Pages,
+  Numbers et Keynote, seule la première page est lue (par OCR, d'après l'aperçu que le
+  document garde).
 - **Le testeur de règles dit comment il a lu le contenu** (texte du PDF, OCR, tableur…), ou
   pourquoi il n'a pas pu. `archiviste --rules` aussi, avec la provenance du fichier.
 - **Classeurs par trimestre** : sous-dossiers `2026-T1` à `2026-T4`, pratique pour une TVA
@@ -24,8 +27,9 @@ Les versions précédentes sont décrites sur la [page des versions](https://git
 ### Plus fiable
 
 - **Annuler ne touche que le bon fichier** : si le fichier renommé a été déplacé, supprimé
-  ou remplacé par un autre du même nom, rien ne bouge et l'app le dit. Les étiquettes
-  posées par Archiviste sont retirées.
+  ou remplacé par un autre du même nom, rien ne bouge et l'app le dit, de même si le dossier
+  d'origine est sur un disque débranché. Le fichier est reconnu même après avoir rebranché
+  son disque ou redémarré le Mac. Les étiquettes posées par Archiviste sont retirées.
 - **Un fichier n'est pris qu'une fois fini d'écrire** : en plus de la taille, Archiviste
   surveille la date de modification. Il attend aussi la fin des copies du Finder et
   d'AirDrop (y compris depuis un NAS), et ignore le fichier vide que Firefox réserve pendant
