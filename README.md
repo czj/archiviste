@@ -20,7 +20,7 @@ prennent la date de prise de vue. Noms et prompts sont en français.
 
 Installe la dernière [version publiée](https://github.com/czj/archiviste/releases/latest) :
 l'app dans `/Applications`, la commande `archiviste` dans `~/.local/bin`, puis ouvre l'app.
-Relancer la même commande met à jour (`ARCHIVISTE_VERSION=1.1.0` pour une version précise).
+Relancer la même commande met à jour (`ARCHIVISTE_VERSION=1.2.0` pour une version précise).
 
 L'app n'est pas notarisée par Apple (signature ad hoc). Ce script la télécharge avec `curl`,
 qui ne la met pas en quarantaine : elle s'ouvre directement. Si vous téléchargez plutôt
@@ -280,7 +280,7 @@ Apache-2.0), téléchargées dans `corpus/public/` (non versionné) :
     scripts/build-app.sh               # build release, signe ad hoc, installe dans /Applications
                                        # et la commande dans ~/.local/bin
     scripts/build-app.sh --no-install  # seulement build/Archiviste.app
-    scripts/release.sh 1.1.0 notes.md  # depuis main propre : tests, build, release GitHub (tag v1.1.0)
+    scripts/release.sh 1.2.0 notes.md  # depuis main propre : tests, build, release GitHub (tag v1.2.0)
     swift test
 
 Xcode doit être sélectionné (`sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`) :
