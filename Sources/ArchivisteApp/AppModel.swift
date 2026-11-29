@@ -209,6 +209,7 @@ final class AppModel {
                 if source == nil { items.append(Item(url: url, source: nil, phase: .skipped(String(localized: "déjà traité")))) }
                 continue
             }
+            items.removeAll { $0.url == url && $0.phase == Self.stuckPhase }  // a stalled copy that came through after all
             items.append(Item(url: url, source: source, rulesOnly: rulesOnly))
         }
         trimFinished()
@@ -600,11 +601,15 @@ final class AppModel {
         startWorker()
     }
 
+    /// The card of a file a watched folder left because it stayed marked as being copied.
+    static var stuckPhase: Item.Phase { .skipped(String(localized: "copie interrompue ? laissé de côté")) }
+
     /// A file a watched folder left because it stayed marked as being copied (a copy cut short?).
+    /// The watcher takes it again if it changes; its card then goes.
     private func leaveStuck(_ urls: [URL], source: String) {
         for url in urls where !isQueued(url) {
             log.warning("Copie interrompue ? \(url.path, privacy: .private)")
-            items.append(Item(url: url, source: source, phase: .skipped(String(localized: "copie interrompue ? laissé de côté"))))
+            items.append(Item(url: url, source: source, phase: Self.stuckPhase))
         }
         trimFinished()
     }

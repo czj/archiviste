@@ -17,6 +17,8 @@ final class FolderWatcher {
     private var pending: [String: FileReadiness.Fingerprint?] = [:]
     /// path → since when it has stayed the same without being ready (empty, or a Finder copy).
     private var unchangedSince: [String: Date] = [:]
+    /// Files left as stalled copies (path → how they were then): taken again if they change.
+    private var left: [String: FileReadiness.Fingerprint] = [:]
     private var settling: Task<Void, Never>?
 
     /// A file that stays the same this long while still marked as being copied is left.
@@ -75,6 +77,13 @@ final class FolderWatcher {
     private func scan() {
         let present = Self.files(in: url)
         known.formIntersection(present.map(\.path))  // forget files that left (one listing, no stat per file)
+        // A file left as a stalled copy that has changed since (the copy resumed, or the download
+        // renamed over it): looked at again like a new arrival.
+        left = left.filter { known.contains($0.key) }
+        for (path, then) in left where FileReadiness.fingerprint(URL(fileURLWithPath: path)) != then {
+            left[path] = nil
+            known.remove(path)
+        }
         for file in present where !known.contains(file.path) && pending[file.path] == nil && accepts(file) {
             pending[file.path] = .some(nil)
         }
@@ -114,12 +123,15 @@ final class FolderWatcher {
             // Unchanged but empty, or still dated as a Finder copy: a copy cut short (source disk
             // pulled, Finder quit) stays so for good. Not looked at every 1.5 s for ever: after a
             // while it is left, and a busy one said, since it may be a broken half of a file.
+            // Never while Firefox's `.part` is there: a long download keeps its placeholder empty.
             let since = unchangedSince[path] ?? Date()
             unchangedSince[path] = since
-            if Date().timeIntervalSince(since) > Self.giveUpAfter {
+            let downloading = FileManager.default.fileExists(atPath: path + ".part")
+            if !downloading, Date().timeIntervalSince(since) > Self.giveUpAfter {
                 pending[path] = nil
                 unchangedSince[path] = nil
                 known.insert(path)
+                left[path] = now
                 if busy { stuck.append(url) }
             }
         }
