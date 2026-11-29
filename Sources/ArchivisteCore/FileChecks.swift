@@ -30,11 +30,13 @@ public struct FileIdentity: Codable, Equatable, Hashable, Sendable {
 /// Whether a file is still being written by someone else. A size that stops changing is not
 /// always enough: some writers pause, others reserve the final name first.
 public enum FileReadiness {
-    /// 14 February 1946 08:34:56 UTC: the creation date the Finder (and AirDrop) gives a file it
-    /// is still copying, greyed out in its windows. The real date comes back when the copy ends.
-    static let busyCreationDate = Date(timeIntervalSince1970: -753_549_904)
+    /// The creation date the Finder (and AirDrop) gives a file it is still copying, greyed out in
+    /// its windows; the real date comes back when the copy ends. Today's Finder writes 24 January
+    /// 1984 08:00 UTC (seen copying onto a disk on macOS 27); older ones wrote 14 February 1946
+    /// 08:34:56 UTC, kept in case a copy comes from one of them.
+    static let busyCreationDates = [Date(timeIntervalSince1970: 443_779_200), Date(timeIntervalSince1970: -753_549_904)]
 
-    /// Once written in local time: allow a day either way. No real file was created in 1946.
+    /// Once written in local time: allow a day either way. No real document was created on either day.
     static let busyTolerance: TimeInterval = 86400
 
     /// Being copied by the Finder, or Firefox's empty placeholder for a download still running
@@ -43,7 +45,7 @@ public enum FileReadiness {
         var st = stat()
         guard stat(url.path, &st) == 0 else { return false }
         let created = TimeInterval(st.st_birthtimespec.tv_sec)
-        if abs(created - busyCreationDate.timeIntervalSince1970) <= busyTolerance { return true }
+        if busyCreationDates.contains(where: { abs(created - $0.timeIntervalSince1970) <= busyTolerance }) { return true }
         return st.st_size == 0 && FileManager.default.fileExists(atPath: url.path + ".part")
     }
 

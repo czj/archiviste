@@ -79,8 +79,13 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
     let copying = dir.appendingPathComponent("Scan.pdf")
     try write("%PDF", copying)
     #expect(!FileReadiness.isBusy(copying))
-    try FileManager.default.setAttributes([.creationDate: FileReadiness.busyCreationDate], ofItemAtPath: copying.path)
-    #expect(FileReadiness.isBusy(copying))
+    // The date seen on a file the Finder was copying (stat -f %SB mid-copy), written out here
+    // rather than read from the code: 1984-01-24 08:00 UTC; and the older Finders' 1946 one.
+    for busy in ["1984-01-24T08:00:00Z", "1946-02-14T08:34:56Z"] {
+        let date = try #require(ISO8601DateFormatter().date(from: busy))
+        try FileManager.default.setAttributes([.creationDate: date], ofItemAtPath: copying.path)
+        #expect(FileReadiness.isBusy(copying), "\(busy)")
+    }
     try FileManager.default.setAttributes([.creationDate: Date()], ofItemAtPath: copying.path)  // the copy ended
     #expect(!FileReadiness.isBusy(copying))
 
