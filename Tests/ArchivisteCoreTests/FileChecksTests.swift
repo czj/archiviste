@@ -1,4 +1,7 @@
+import CoreText
 import Darwin
+import ImageIO
+import PDFKit
 import Foundation
 import Testing
 @testable import ArchivisteCore
@@ -17,6 +20,28 @@ private func zip(_ archive: URL, _ members: [String], in dir: URL) throws {
 private func write(_ text: String, _ url: URL) throws {
     try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
     try Data(text.utf8).write(to: url)
+}
+
+/// A JPEG of one line of text, like the first-page preview an iWork document keeps.
+private func jpegOfText(_ text: String, to url: URL) throws {
+    let data = NSMutableData()
+    var box = CGRect(x: 0, y: 0, width: 600, height: 200)
+    let consumer = try #require(CGDataConsumer(data: data))
+    let ctx = try #require(CGContext(consumer: consumer, mediaBox: &box, nil))
+    ctx.beginPDFPage(nil)
+    let font = CTFontCreateWithName("Helvetica" as CFString, 28, nil)
+    ctx.textPosition = CGPoint(x: 20, y: 90)
+    CTLineDraw(CTLineCreateWithAttributedString(NSAttributedString(string: text, attributes: [.font: font])), ctx)
+    ctx.endPDFPage()
+    ctx.closePDF()
+    let page = try #require(PDFDocument(data: data as Data)?.page(at: 0))
+    let image = try #require(Extractor.render(page, dpi: 150))
+    let out = NSMutableData()
+    let dest = try #require(CGImageDestinationCreateWithData(out, "public.jpeg" as CFString, 1, nil))
+    CGImageDestinationAddImage(dest, image, nil)
+    try #require(CGImageDestinationFinalize(dest))
+    try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+    try (out as Data).write(to: url)
 }
 
 /// The Finder's "Provenance", as a browser writes it.
@@ -220,6 +245,16 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
     #expect(await RuleText.reading(ods).text?.contains("Loyer") == true)
 
     // Pages: the text comes from the preview it keeps; saved without one, nothing (and said so).
+    // Since iWork 2013 that preview is preview.jpg, an image of the first page: read by OCR.
+    let iwork = dir.appendingPathComponent("iwork")
+    try write("x", iwork.appendingPathComponent("Index/Document.iwa"))
+    try jpegOfText("Avis d'imposition 2026", to: iwork.appendingPathComponent("preview.jpg"))
+    let modern = dir.appendingPathComponent("avis.pages")
+    try zip(modern, ["Index", "preview.jpg"], in: iwork)
+    let fromPages = await RuleText.reading(modern)
+    #expect(fromPages.source == .iWork)
+    #expect(fromPages.text?.contains("imposition") == true)
+
     try write("x", src.appendingPathComponent("Index/Document.iwa"))
     let pages = dir.appendingPathComponent("sans aperçu.pages")
     try zip(pages, ["Index"], in: src)

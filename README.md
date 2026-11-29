@@ -117,7 +117,8 @@ majuscules et accents ignorés), sur sa provenance, ou plusieurs à la fois.
 
 Le texte est lu dans les PDF (OCR pour les scans), les images (OCR), Word (`.docx`, `.doc`),
 RTF, OpenDocument, Excel (`.xlsx`), PowerPoint (`.pptx`), Pages, Numbers et Keynote (par
-l'aperçu PDF qu'ils gardent, sauf s'ils ont été enregistrés sans), et les fichiers texte
+l'aperçu qu'ils gardent, sauf s'ils ont été enregistrés sans : depuis iWork 2013, une image
+de la première page seulement, lue par OCR), et les fichiers texte
 (`.txt`, `.md`, `.csv`, `.json`…). Le testeur dit comment le texte a été lu, ou pourquoi il
 ne l'a pas été.
 

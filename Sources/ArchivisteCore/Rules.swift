@@ -1,4 +1,5 @@
 import Foundation
+import ImageIO
 import PDFKit
 import Synchronization
 
@@ -409,7 +410,7 @@ public enum RuleText {
             case .presentation:
                 let member = ext == "odp" ? "content.xml" : "ppt/slides/slide*.xml"
                 return found(unzip(url, member).map { xmlText($0) }, .presentation)
-            case .iWork: return found(iWorkText(url), .iWork)
+            case .iWork: return found(await iWorkText(url), .iWork)
             case .plainText: return found(plainText(url), .plainText)
             default: break
             }
@@ -462,11 +463,18 @@ public enum RuleText {
         run("/usr/bin/textutil", ["-convert", "txt", "-stdout", url.path]).map { String(decoding: $0, as: UTF8.self) }
     }
 
-    /// Pages, Numbers and Keynote keep a PDF preview of the document inside (unless saved without).
-    static func iWorkText(_ url: URL) -> String? {
-        guard let data = run("/usr/bin/unzip", ["-p", url.path, "QuickLook/Preview.pdf"]),
-              let doc = PDFDocument(data: data) else { return nil }
-        return pdfText(doc)
+    /// Pages, Numbers and Keynote keep a preview of the document inside (unless saved without):
+    /// a PDF up to iWork '09 (`QuickLook/Preview.pdf`, every page, real text), an image of the
+    /// first page since (`preview.jpg`, read by OCR). Their text itself is in a private format.
+    static func iWorkText(_ url: URL) async -> String? {
+        if let data = run("/usr/bin/unzip", ["-p", url.path, "QuickLook/Preview.pdf"]),
+           let doc = PDFDocument(data: data), let text = pdfText(doc) {
+            return text
+        }
+        guard let data = run("/usr/bin/unzip", ["-p", url.path, "preview.jpg"]),
+              let src = CGImageSourceCreateWithData(data as CFData, nil),
+              let image = CGImageSourceCreateImageAtIndex(src, 0, nil) else { return nil }
+        return await Extractor.ocr(image)
     }
 
     /// A text file in UTF-8, else Latin-1 (older Windows exports), up to `maxText`.
