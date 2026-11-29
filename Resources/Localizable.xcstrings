@@ -375,16 +375,6 @@
         }
       }
     },
-    "2026, 2026-11, ou à la racine (seulement le préfixe de date)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "2026, 2026-11, or at the top (date prefix only)"
-          }
-        }
-      }
-    },
     "6 mois" : {
       "localizations" : {
         "en" : {
@@ -561,16 +551,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Add an Inbox…"
-          }
-        }
-      }
-    },
-    "Ajoutez un nom ou une expression : sans condition, la règle ne s’applique jamais." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add a name or a phrase: without a condition, the rule never applies."
           }
         }
       }
@@ -1767,16 +1747,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The rules (name, then content), else the model, on each file that arrives"
-          }
-        }
-      }
-    },
-    "Majuscules et accents ignorés. PDF (scans compris), images, fichiers Excel." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Case and accents are ignored. PDFs (scans included), images, Excel files."
           }
         }
       }
@@ -3694,6 +3664,296 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The text contains (all these phrases, one per line)"
+          }
+        }
+      }
+    },
+    "Majuscules et accents ignorés. PDF (scans compris), images, Word, Excel, PowerPoint, OpenDocument, Pages, Numbers, Keynote, fichiers texte." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Case and accents ignored. PDFs (scans too), images, Word, Excel, PowerPoint, OpenDocument, Pages, Numbers, Keynote, text files."
+          }
+        }
+      }
+    },
+    "Ajoutez un nom, une expression ou une provenance : sans condition, la règle ne s’applique jamais." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a name, a phrase or an origin: with no condition, the rule never applies."
+          }
+        }
+      }
+    },
+    "2026, 2026-11, 2026-T4, ou à la racine (seulement le préfixe de date)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2026, 2026-11, 2026-T4, or at the top (date prefix only)"
+          }
+        }
+      }
+    },
+    "Disque « %@ » non connecté" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disk “%@” not connected"
+          }
+        }
+      }
+    },
+    "« %@ » n’est plus là : déplacé ou supprimé depuis, rien n’est annulé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is no longer there: moved or deleted since, nothing was undone"
+          }
+        }
+      }
+    },
+    "« %@ » est maintenant un autre fichier : rien n’est annulé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is now a different file: nothing was undone"
+          }
+        }
+      }
+    },
+    "en attente du disque « %@ »" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "waiting for disk “%@”"
+          }
+        }
+      }
+    },
+    "Les fichiers à y ranger attendent : ils partiront dès qu’il sera branché." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Files to be filed there are waiting: they will go as soon as it is connected."
+          }
+        }
+      }
+    },
+    "Étiqueter les fichiers nommés par leur type (Facture, Relevé de compte…)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tag named files with their document type (Facture, Relevé de compte…)"
+          }
+        }
+      }
+    },
+    "Une étiquette du Finder, pour les retrouver dans le Finder ou Spotlight. Les règles donnent les leurs. Retirée si vous annulez le renommage." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Finder tag, to find them again in the Finder or Spotlight. Rules give their own. Removed if you undo the rename."
+          }
+        }
+      }
+    },
+    "téléchargé depuis %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "downloaded from %@"
+          }
+        }
+      }
+    },
+    "Contenu : texte du PDF (%lld caractères)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Content: PDF text (%lld characters)"
+          }
+        }
+      }
+    },
+    "Contenu : PDF scanné, lu par OCR (%lld caractères)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Content: scanned PDF, read by OCR (%lld characters)"
+          }
+        }
+      }
+    },
+    "Contenu : image lue par OCR (%lld caractères)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Content: image read by OCR (%lld characters)"
+          }
+        }
+      }
+    },
+    "Contenu : document texte (%lld caractères)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Content: text document (%lld characters)"
+          }
+        }
+      }
+    },
+    "Contenu : tableur (%lld caractères)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Content: spreadsheet (%lld characters)"
+          }
+        }
+      }
+    },
+    "Contenu : présentation (%lld caractères)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Content: presentation (%lld characters)"
+          }
+        }
+      }
+    },
+    "Contenu : aperçu du document iWork (%lld caractères)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Content: iWork document preview (%lld characters)"
+          }
+        }
+      }
+    },
+    "Contenu : fichier texte (%lld caractères)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Content: text file (%lld characters)"
+          }
+        }
+      }
+    },
+    "Contenu illisible : format sans texte, seules les règles sur le nom ou la provenance s’appliquent" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Content unreadable: a format with no text, only rules on the name or origin apply"
+          }
+        }
+      }
+    },
+    "Contenu illisible : aucun texte trouvé (page vide, document iWork enregistré sans aperçu…)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Content unreadable: no text found (blank page, iWork document saved without a preview…)"
+          }
+        }
+      }
+    },
+    "Téléchargé depuis %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded from %@"
+          }
+        }
+      }
+    },
+    "Téléchargé depuis" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded from"
+          }
+        }
+      }
+    },
+    "ex. impots.gouv.fr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. impots.gouv.fr"
+          }
+        }
+      }
+    },
+    "Un morceau de l’adresse de la page ou du fichier, comme la « Provenance » des Informations du Finder. Vide : d’où qu’il vienne." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Part of the page or file address, like “Where from” in the Finder’s Get Info. Empty: wherever it comes from."
+          }
+        }
+      }
+    },
+    "Étiquettes du Finder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finder tags"
+          }
+        }
+      }
+    },
+    "ex. Factures, À payer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. Invoices, To pay"
+          }
+        }
+      }
+    },
+    "Par trimestre" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "By quarter"
+          }
+        }
+      }
+    },
+    "Par trimestre (2026-T4)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "By quarter (2026-T4)"
           }
         }
       }

@@ -2,16 +2,18 @@ import Foundation
 import OSLog
 import ArchivisteCore
 
-/// Reports files that newly arrive in a folder, once their size has settled (a scanner or
-/// a download may still be writing). Files present at start are left alone, and so are those
-/// `accepts` turns down (wrong type, already handled by Archiviste).
+/// Reports files that newly arrive in a folder, once they have settled: same size and same
+/// modification time two looks in a row, and not marked busy by the Finder or a browser (a
+/// scanner, a download, a copy from a NAS or AirDrop may still be writing). Files present at
+/// start are left alone, and so are those `accepts` turns down (wrong type, already handled).
 final class FolderWatcher {
     private let url: URL
     private let accepts: (URL) -> Bool
     private let onNew: ([URL]) -> Void
     private var source: DispatchSourceFileSystemObject?
     private var known: Set<String>
-    private var pending: [String: Int] = [:]  // path → last seen size
+    /// path → what the last look saw (nil: not looked at yet).
+    private var pending: [String: FileReadiness.Fingerprint?] = [:]
     private var settling: Task<Void, Never>?
 
     /// `since`: when this folder was last watched. Files added after it (while the app was not
@@ -61,7 +63,7 @@ final class FolderWatcher {
         let present = Self.files(in: url)
         known.formIntersection(present.map(\.path))  // forget files that left (one listing, no stat per file)
         for file in present where !known.contains(file.path) && pending[file.path] == nil && accepts(file) {
-            pending[file.path] = -1
+            pending[file.path] = .some(nil)
         }
         guard !pending.isEmpty, settling == nil else { return }
         settling = Task { [weak self] in
@@ -73,20 +75,21 @@ final class FolderWatcher {
         }
     }
 
-    /// Emit files whose size did not change since the last look.
+    /// Emit files that did not change since the last look, and that nobody marks as still being written.
     private func check() {
         var ready: [URL] = []
         for (path, last) in pending {
-            guard let size = (try? FileManager.default.attributesOfItem(atPath: path))?[.size] as? Int else {
+            let url = URL(fileURLWithPath: path)
+            guard let now = FileReadiness.fingerprint(url) else {
                 pending[path] = nil  // gone (moved, deleted, renamed by the download)
                 continue
             }
-            if size > 0 && size == last {
+            if now.size > 0 && now == last && !FileReadiness.isBusy(url) {
                 pending[path] = nil
                 known.insert(path)
-                ready.append(URL(fileURLWithPath: path))
+                ready.append(url)
             } else {
-                pending[path] = size
+                pending[path] = .some(now)
             }
         }
         if !ready.isEmpty { onNew(ready.sorted { $0.path < $1.path }) }

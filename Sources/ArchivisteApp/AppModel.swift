@@ -15,6 +15,11 @@ struct RecentEntry: Codable, Identifiable {
     var date: Date
     /// The rule that filed it; nil when the model named it.
     var rule: String?
+    /// The file as it was left (volume and inode): undo moves it back only if it is still that one.
+    /// nil in entries saved before this was kept.
+    var identity: FileIdentity?
+    /// Finder tags Archiviste added; undo takes them off.
+    var tags: [String]?
     var newName: String { url.lastPathComponent }
     var url: URL { URL(fileURLWithPath: path) }
 }
@@ -48,6 +53,10 @@ final class Item: Identifiable {
     var phase: Phase = .waiting
     var suggestion: Suggestion?
     var took: TimeInterval?
+    /// The file as Archiviste left it, for a safe undo.
+    @ObservationIgnored var identity: FileIdentity?
+    /// Finder tags Archiviste added to it.
+    @ObservationIgnored var addedTags: [String] = []
     @ObservationIgnored var extraction: Task<Extracted, Error>?
 
     init(url: URL, source: String?, phase: Phase = .waiting, tidy: Bool = false, dating: Rule? = nil,
@@ -103,6 +112,11 @@ final class AppModel {
     @ObservationIgnored private var watchers: [String: FolderWatcher] = [:]
     @ObservationIgnored private var housekeepingLoop: Task<Void, Never>?
     @ObservationIgnored private let log = Logger(subsystem: "com.github.czj.archiviste", category: "app")
+    /// Files a rule files to a disk or a share that is not connected: they wait for it.
+    @ObservationIgnored private var waitingForVolume: [Item] = []
+    /// Volumes already said to be missing (once each, until they come back).
+    @ObservationIgnored private var missingVolumes: Set<String> = []
+    @ObservationIgnored private var mountObserver: (any NSObjectProtocol)?
 
     /// Dropped files and arrivals; "Ranger maintenant" keeps its own list (`tidyItems`).
     var batch: [Item] { items.filter { !$0.tidy } }
@@ -132,6 +146,10 @@ final class AppModel {
             }
         }
         if hasBundle { notifications.start(model: self) }
+        mountObserver = NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.didMountNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.volumesChanged() }
+        }
     }
 
     // MARK: Queue
@@ -271,7 +289,8 @@ final class AppModel {
     @concurrent private static func files(in folder: URL) async -> [URL] {
         let all = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil,
                                                                 options: .skipsHiddenFiles)) ?? []
-        return all.filter(Config.isFileForRules).sorted { $0.lastPathComponent < $1.lastPathComponent }
+        return all.filter { Config.isFileForRules($0) && !FileReadiness.isBusy($0) }
+            .sorted { $0.lastPathComponent < $1.lastPathComponent }
     }
 
     /// Files every proposal as previewed (same folder, name and date: nothing is read again).
@@ -322,7 +341,13 @@ final class AppModel {
                     if item.tidy { items.removeAll { $0 === item }; tidyScan?.alreadyHandled += 1 } else { item.phase = .unchanged }
                     return
                 }
-                if item.tidy || settings.confirmBeforeRename && item.source == nil { item.phase = .proposed } else { apply(item, name: m.name) }
+                if item.tidy || settings.confirmBeforeRename && item.source == nil {
+                    item.phase = .proposed
+                } else if let volume = Volumes.missing(for: m.folder) {
+                    park(item, on: volume)
+                } else {
+                    apply(item, name: m.name)
+                }
                 return
             }
             if item.tidy {  // no rule: left alone, counted, no card
@@ -370,6 +395,10 @@ final class AppModel {
         // Same name is fine when a rule files it elsewhere (a move, no rename).
         let moves = firstRename && item.suggestion?.match.map { $0.folder.standardizedFileURL != item.url.deletingLastPathComponent().standardizedFileURL } == true
         guard name != item.url.lastPathComponent || moves, !name.contains("/") else { return }
+        if firstRename, let folder = item.suggestion?.match?.folder, let volume = Volumes.missing(for: folder) {
+            item.phase = .failed(String(localized: "Disque « \(volume) » non connecté"))
+            return
+        }
         do {
             let final = firstRename
                 ? try Files.rename(item.url, to: name, in: item.suggestion?.match?.folder, backupDir: backupDir)
@@ -377,10 +406,13 @@ final class AppModel {
             ignore(final)
             item.url = final
             item.phase = .done
+            if firstRename { item.addedTags = addTags(to: final, for: item) }
+            item.identity = FileIdentity(final)
             var history = recent  // one change, so one write to UserDefaults
             history.removeAll { $0.path == final.path || $0.oldName == item.originalName && !firstRename }
             let entry = RecentEntry(oldName: item.originalName, oldFolder: item.originalFolder.path, path: final.path,
-                                    date: Date(), rule: item.suggestion?.match?.rule.label)
+                                    date: Date(), rule: item.suggestion?.match?.rule.label, identity: item.identity,
+                                    tags: item.addedTags.isEmpty ? nil : item.addedTags)
             history.insert(entry, at: 0)
             recent = Array(history.prefix(500))
             if firstRename, !item.tidy, let source = item.source {
@@ -393,8 +425,13 @@ final class AppModel {
 
     /// Put the original name and folder back (the backup copy stays in the backup folder).
     func undo(_ item: Item) {
+        if let problem = undoProblem(item.url, identity: item.identity) {
+            item.phase = .failed(problem)
+            return
+        }
         do {
-            item.url = try restore(item.url, to: item.originalName, in: item.originalFolder)
+            item.url = try restore(item.url, to: item.originalName, in: item.originalFolder, tags: item.addedTags)
+            item.addedTags = []
             item.phase = .cancelled
             recent.removeAll { $0.oldName == item.originalName }
         } catch {
@@ -405,8 +442,12 @@ final class AppModel {
     /// Undo from the history or a notification: the file may have left its batch long ago.
     func undo(_ entry: RecentEntry) {
         let folder = entry.oldFolder.map { URL(fileURLWithPath: $0) } ?? entry.url.deletingLastPathComponent()
+        if let problem = undoProblem(entry.url, identity: entry.identity) {
+            NSApp.presentError(NSError(domain: "Archiviste", code: 1, userInfo: [NSLocalizedDescriptionKey: problem]))
+            return
+        }
         do {
-            let restored = try restore(entry.url, to: entry.oldName, in: folder)
+            let restored = try restore(entry.url, to: entry.oldName, in: folder, tags: entry.tags ?? [])
             if let item = items.first(where: { $0.url == entry.url }) {
                 item.url = restored
                 item.phase = .cancelled
@@ -417,7 +458,20 @@ final class AppModel {
         }
     }
 
-    private func restore(_ url: URL, to name: String, in folder: URL) throws -> URL {
+    /// Why undoing would touch the wrong file, nil when it is safe: the file Archiviste left there
+    /// has gone (moved, deleted), or another one now has its name.
+    private func undoProblem(_ url: URL, identity: FileIdentity?) -> String? {
+        guard let now = FileIdentity(url) else {
+            return String(localized: "« \(url.lastPathComponent) » n’est plus là : déplacé ou supprimé depuis, rien n’est annulé")
+        }
+        if let identity, identity != now {
+            return String(localized: "« \(url.lastPathComponent) » est maintenant un autre fichier : rien n’est annulé")
+        }
+        return nil
+    }
+
+    private func restore(_ url: URL, to name: String, in folder: URL, tags: [String] = []) throws -> URL {
+        if !tags.isEmpty { try? FinderTags.remove(tags, from: url) }
         let restored = try Files.move(url, to: name, in: folder)
         // The name actually given (`… - 1` if the original is taken), or a watched folder
         // would take the restored file, now unmarked, for a new arrival. Watcher events run on
@@ -428,6 +482,50 @@ final class AppModel {
     }
 
     func skip(_ item: Item) { item.phase = .skipped(String(localized: "ignoré")) }
+
+    /// The Finder tags a file gets as it is filed: its rule's, or its type when the model named it
+    /// and the setting asks. Returns those actually added (the file may already have some).
+    private func addTags(to url: URL, for item: Item) -> [String] {
+        var tags: [String] = []
+        if let match = item.suggestion?.match {
+            tags = match.rule.tagsToAdd
+        } else if settings.tagDocumentType, let type = item.suggestion?.fields["type"], !type.isEmpty {
+            tags = [type]
+        }
+        guard !tags.isEmpty else { return [] }
+        do {
+            return try FinderTags.add(tags, to: url)
+        } catch {
+            log.error("Étiquettes : \(error.localizedDescription, privacy: .public)")
+            return []
+        }
+    }
+
+    // MARK: Disks and shares not connected
+
+    /// A rule files this one to a volume that is not there: it waits, with one notification per
+    /// volume, and goes as soon as a volume is mounted (the next pass parks it again if it is not that one).
+    private func park(_ item: Item, on volume: String) {
+        item.phase = .skipped(String(localized: "en attente du disque « \(volume) »"))
+        if !waitingForVolume.contains(where: { $0 === item }) { waitingForVolume.append(item) }
+        if missingVolumes.insert(volume).inserted, hasBundle {
+            let content = UNMutableNotificationContent()
+            content.title = String(localized: "Disque « \(volume) » non connecté")
+            content.body = String(localized: "Les fichiers à y ranger attendent : ils partiront dès qu’il sera branché.")
+            UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "volume-" + volume, content: content, trigger: nil))
+        }
+    }
+
+    private func volumesChanged() {
+        missingVolumes = missingVolumes.filter { Volumes.missing(for: URL(fileURLWithPath: "/Volumes/" + $0)) != nil }
+        guard !waitingForVolume.isEmpty else { return }
+        for item in waitingForVolume {
+            if !items.contains(where: { $0 === item }) { items.append(item) }  // its card may have been trimmed
+            item.phase = .waiting
+        }
+        waitingForVolume.removeAll()
+        startWorker()
+    }
 
     /// Rules that date a file ask the model for the issue date (the file's date without it).
     var readDate: Rules.DateReader? { engine.map(Namer.dateReader) }

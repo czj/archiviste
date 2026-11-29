@@ -225,10 +225,11 @@ private struct ClasseurRow: View {
             Picker("Sous-dossier", selection: $folder.subfolder) {
                 Text("Par année").tag(Rule.Subfolder.year)
                 Text("Par mois").tag(Rule.Subfolder.yearMonth)
+                Text("Par trimestre").tag(Rule.Subfolder.quarter)
                 Text("Sans sous-dossier").tag(Rule.Subfolder.none)
             }
             .labelsHidden().fixedSize()
-            .help("2026, 2026-11, ou à la racine (seulement le préfixe de date)")
+            .help("2026, 2026-11, 2026-T4, ou à la racine (seulement le préfixe de date)")
             Toggle("Dater les noms", isOn: $folder.datePrefix)
                 .toggleStyle(.checkbox).fixedSize()
                 .help("Fichiers posés à la main : mettre « AAAA-MM-JJ - » devant leur nom. Ceux qu’une règle range gardent le nom qu’elle leur donne.")
@@ -250,7 +251,7 @@ struct ClasseurPicker: View {
     @Environment(AppModel.self) private var model
     let folder: String
 
-    private enum Choice: Hashable { case off, flat, year, month }
+    private enum Choice: Hashable { case off, flat, year, month, quarter }
 
     var body: some View {
         let url = UserConfig.expand(folder)
@@ -264,6 +265,7 @@ struct ClasseurPicker: View {
                 Text("Aucun").tag(Choice.off)
                 Text("Par année (2026)").tag(Choice.year)
                 Text("Par mois (2026-11)").tag(Choice.month)
+                Text("Par trimestre (2026-T4)").tag(Choice.quarter)
                 if choice == .flat { Text("Sans sous-dossier").tag(Choice.flat) }
             }
             .help("Réglage du dossier « \(url.lastPathComponent) » (page Dossiers) : vaut pour toutes les règles qui y rangent et pour les fichiers posés là à la main.")
@@ -280,6 +282,7 @@ struct ClasseurPicker: View {
         case .none: .flat
         case .year: .year
         case .yearMonth: .month
+        case .quarter: .quarter
         }
     }
 
@@ -292,6 +295,7 @@ struct ClasseurPicker: View {
         case .flat: subfolder = .none
         case .year: subfolder = .year
         case .month: subfolder = .yearMonth
+        case .quarter: subfolder = .quarter
         }
         if let i = index(url) {
             model.settings.datedFolders[i].subfolder = subfolder

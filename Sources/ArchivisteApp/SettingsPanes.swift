@@ -34,6 +34,10 @@ struct GeneralPane: View {
         Form {
             Section {
                 Toggle("Valider chaque nom avant de renommer (fichiers déposés)", isOn: $model.settings.confirmBeforeRename)
+                Toggle("Étiqueter les fichiers nommés par leur type (Facture, Relevé de compte…)", isOn: $model.settings.tagDocumentType)
+            } footer: {
+                Text("Une étiquette du Finder, pour les retrouver dans le Finder ou Spotlight. Les règles donnent les leurs. Retirée si vous annulez le renommage.")
+                    .font(.subheadline).foregroundStyle(.secondary)
             }
             Section {
                 Toggle("Ouvrir à l’ouverture de session", isOn: Binding(

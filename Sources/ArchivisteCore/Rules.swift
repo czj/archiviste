@@ -12,7 +12,9 @@ import Synchronization
 ///       "contains": ["OVH", "Roubaix"],           // all of them in the text (case and accents ignored)
 ///       "folder": "~/Documents/Factures",         // "" = stays where it is
 ///       "rename": "Facture OVH cloud",            // "" = keeps its name
-///       "datePrefix": true                        // "2026-11-05 - …"
+///       "datePrefix": true,                       // "2026-11-05 - …"
+///       "from": "ovh.com",                        // downloaded from a page with this in its address
+///       "tags": ["Factures"]                      // Finder tags added to the file
 ///     }
 ///
 /// The year or month subfolder is not the rule's: it belongs to the destination folder, when it
@@ -20,7 +22,8 @@ import Synchronization
 /// may still carry a `subfolder` key: it is read, used only for a folder that is not a classeur,
 /// and moved to `datedFolders` by the app (`UserConfig.migrateSubfolders`).
 public struct Rule: Codable, Equatable, Sendable, Identifiable {
-    public enum Subfolder: String, Codable, CaseIterable, Sendable { case none, year, yearMonth }
+    /// `quarter`: "2026-T4", for a VAT paid every three months.
+    public enum Subfolder: String, Codable, CaseIterable, Sendable { case none, year, yearMonth, quarter }
 
     /// For lists and editing only; not stored.
     public var id = UUID()
@@ -32,12 +35,18 @@ public struct Rule: Codable, Equatable, Sendable, Identifiable {
     public var subfolder = Subfolder.none
     public var rename = ""
     public var datePrefix = true
+    /// Downloaded from a web page whose address has this in it ("impots.gouv.fr"): the Finder's
+    /// "Provenance". "" = wherever the file comes from.
+    public var from = ""
+    /// Finder tags given to the file it files (those it already has stay).
+    public var tags: [String] = []
     /// A name already dated ("2025-03-14 - …") keeps its date, the document's is not read: for
     /// files sorted live, with no preview, in a folder others may fill too. Session only, not stored.
     public var keepsNameDate = false
 
     public init(name: String = "", filename: String = "", contains: [String] = [], folder: String = "",
-                subfolder: Subfolder = .none, rename: String = "", datePrefix: Bool = true, enabled: Bool = true) {
+                subfolder: Subfolder = .none, rename: String = "", datePrefix: Bool = true, enabled: Bool = true,
+                from: String = "", tags: [String] = []) {
         self.name = name
         self.filename = filename
         self.contains = contains
@@ -46,15 +55,18 @@ public struct Rule: Codable, Equatable, Sendable, Identifiable {
         self.rename = rename
         self.datePrefix = datePrefix
         self.enabled = enabled
+        self.from = from
+        self.tags = tags
     }
 
     /// Same rule whatever its (session-only) id.
     public static func == (a: Rule, b: Rule) -> Bool {
         a.name == b.name && a.enabled == b.enabled && a.filename == b.filename && a.contains == b.contains
             && a.folder == b.folder && a.subfolder == b.subfolder && a.rename == b.rename && a.datePrefix == b.datePrefix
+            && a.from == b.from && a.tags == b.tags
     }
 
-    enum CodingKeys: String, CodingKey { case name, enabled, filename, contains, folder, subfolder, rename, datePrefix }
+    enum CodingKeys: String, CodingKey { case name, enabled, filename, contains, folder, subfolder, rename, datePrefix, from, tags }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -66,9 +78,12 @@ public struct Rule: Codable, Equatable, Sendable, Identifiable {
         subfolder = try c.decodeIfPresent(Subfolder.self, forKey: .subfolder) ?? .none
         rename = try c.decodeIfPresent(String.self, forKey: .rename) ?? ""
         datePrefix = try c.decodeIfPresent(Bool.self, forKey: .datePrefix) ?? true
+        from = try c.decodeIfPresent(String.self, forKey: .from) ?? ""
+        tags = try c.decodeIfPresent([String].self, forKey: .tags) ?? []
     }
 
-    /// `subfolder` is written only while a rule still has one (the old format).
+    /// `subfolder` is written only while a rule still has one (the old format); `from` and `tags`
+    /// only when set, so that rules without them read the same as before.
     public func encode(to encoder: Encoder) throws {
         var c = encoder.container(keyedBy: CodingKeys.self)
         try c.encode(name, forKey: .name)
@@ -79,15 +94,21 @@ public struct Rule: Codable, Equatable, Sendable, Identifiable {
         if subfolder != .none { try c.encode(subfolder, forKey: .subfolder) }
         try c.encode(rename, forKey: .rename)
         try c.encode(datePrefix, forKey: .datePrefix)
+        if !site.isEmpty { try c.encode(from, forKey: .from) }
+        if !tags.isEmpty { try c.encode(tags, forKey: .tags) }
     }
 
     // MARK: Conditions
 
     var phrases: [String] { contains.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty } }
     var namePattern: String { filename.trimmingCharacters(in: .whitespaces).precomposedStringWithCanonicalMapping }
+    /// The site condition, trimmed ("" = none).
+    public var site: String { from.trimmingCharacters(in: .whitespaces) }
+    /// The Finder tags to add, without the empty ones.
+    public var tagsToAdd: [String] { tags.map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty } }
 
     /// A rule with no condition would take every file: it never matches.
-    public var hasCondition: Bool { !namePattern.isEmpty || !phrases.isEmpty }
+    public var hasCondition: Bool { !namePattern.isEmpty || !phrases.isEmpty || !site.isEmpty }
     public var hasNameCondition: Bool { !namePattern.isEmpty }
     /// Content conditions need the file's text.
     public var needsText: Bool { !phrases.isEmpty }
@@ -144,14 +165,19 @@ public struct Rule: Codable, Equatable, Sendable, Identifiable {
     }
 
     public func matches(filename: String, text: String?) -> Bool {
-        enabled && isUsable && matchesName(filename) && missingPhrases(in: text).isEmpty
+        enabled && isUsable && site.isEmpty && matchesName(filename) && missingPhrases(in: text).isEmpty
+    }
+
+    /// Downloaded from the rule's site, or no site asked (read from the file's extended attributes: cheap).
+    public func matchesOrigin(_ url: URL) -> Bool {
+        site.isEmpty || DownloadOrigin.matches(url, site: site)
     }
 
     /// Short label for lists: its name, else what it looks for.
     public var label: String {
         if !name.isEmpty { return name }
         if !rename.isEmpty { return rename }
-        return ([namePattern] + phrases).filter { !$0.isEmpty }.joined(separator: " · ")
+        return ([namePattern] + phrases + [site]).filter { !$0.isEmpty }.joined(separator: " · ")
     }
 
     // MARK: Drafting
@@ -200,6 +226,12 @@ public struct Rule: Codable, Equatable, Sendable, Identifiable {
 
     // MARK: Action
 
+    /// "2026-11-05" → "2026-T4": the year, then its quarter (T for trimestre).
+    public static func quarter(_ date: String) -> String {
+        let month = Int(date.dropFirst(5).prefix(2)) ?? 1
+        return "\(date.prefix(4))-T\((min(max(month, 1), 12) - 1) / 3 + 1)"
+    }
+
     /// Where and under which name a matching file goes. `date` is the document's (AAAA-MM-JJ);
     /// `sorted`, the classeurs, which give the destination its year or month subfolder.
     public func destination(for url: URL, date: String, sorted: [UserConfig.DatedFolder] = []) -> (folder: URL, name: String) {
@@ -208,6 +240,7 @@ public struct Rule: Codable, Equatable, Sendable, Identifiable {
         case .none: break
         case .year: dir.appendPathComponent(String(date.prefix(4)))
         case .yearMonth: dir.appendPathComponent(String(date.prefix(7)))
+        case .quarter: dir.appendPathComponent(Self.quarter(date))
         }
         let original = url.lastPathComponent.precomposedStringWithCanonicalMapping
         let ext = original.pySplitExt.1.lowercased()
@@ -287,7 +320,8 @@ public enum Rules {
                                   sorted: [UserConfig.DatedFolder] = []) async -> Match? {
         let filename = url.lastPathComponent
         var text: String?? = .none  // read once, lazily
-        for (i, rule) in tryOrder(rules) where rule.enabled && rule.hasCondition && matchesName(rule, url) {
+        for (i, rule) in tryOrder(rules) where rule.enabled && rule.hasCondition && matchesName(rule, url)
+            && rule.matchesOrigin(url) {
             if rule.needsText && text == nil { text = .some(await RuleText.read(url)) }
             // Enabled, with a condition and a matching name (so a valid pattern): only the phrases are left.
             guard rule.missingPhrases(in: text ?? nil).isEmpty else { continue }
@@ -316,7 +350,8 @@ public enum Rules {
     public static func nearMisses(_ rules: [Rule], for url: URL) async -> [(index: Int, rule: Rule, missing: [String])] {
         var out: [(Int, Rule, [String])] = []
         var text: String??
-        for (i, rule) in tryOrder(rules) where rule.enabled && rule.hasCondition && matchesName(rule, url) {
+        for (i, rule) in tryOrder(rules) where rule.enabled && rule.hasCondition && matchesName(rule, url)
+            && rule.matchesOrigin(url) {
             if rule.needsText && text == nil { text = .some(await RuleText.read(url)) }
             let missing = rule.missingPhrases(in: text ?? nil)
             if missing.isEmpty { break }
@@ -332,39 +367,171 @@ public enum Rules {
 }
 
 /// The text the content conditions look into: a PDF's whole text (OCR for scans), an image's OCR,
-/// an Excel sheet's strings. nil for other files.
+/// office documents, spreadsheets and presentations, iWork documents (through the preview they
+/// keep), plain text. nil for other files.
 public enum RuleText {
-    @concurrent
-    public static func read(_ url: URL) async -> String? {
-        switch url.pathExtension.lowercased() {
-        case "pdf":
-            if let text = pdfText(url) { return text }
-            return try? await Extractor.extract(url).text  // a scan: OCR
-        case "xlsx":
-            return xlsxStrings(url)
-        default:
-            return Config.isImage(url) ? try? await Extractor.extract(url).text : nil
-        }
+    /// How a file's text was read, or why there is none: the tester says it.
+    public enum Source: Sendable, Equatable {
+        case pdfText, pdfOCR, imageOCR, document, spreadsheet, presentation, iWork, plainText
+        /// A format with no text Archiviste can read (audio, video, archive…).
+        case unsupported
+        /// A readable format, but nothing came out (an empty page, an iWork file saved without preview).
+        case empty
     }
+
+    public struct Reading: Sendable {
+        public let text: String?
+        public let source: Source
+    }
+
+    @concurrent
+    public static func read(_ url: URL) async -> String? { await reading(url).text }
+
+    /// The text, and how it was read.
+    @concurrent
+    public static func reading(_ url: URL) async -> Reading {
+        let ext = url.pathExtension.lowercased()
+        func found(_ text: String?, _ source: Source) -> Reading {
+            let text = text.flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 }
+            return Reading(text: text, source: text == nil ? .empty : source)
+        }
+        if ext == "pdf" {
+            if let text = pdfText(url) { return Reading(text: text, source: .pdfText) }
+            return found(try? await Extractor.extract(url).text, .pdfOCR)  // a scan: OCR
+        }
+        if Config.isImage(url) { return found(try? await Extractor.extract(url).text, .imageOCR) }
+        if let source = formats[ext] {
+            switch source {
+            case .document: return found(textutil(url), .document)
+            case .spreadsheet:
+                let member = ext == "ods" ? "content.xml" : "xl/sharedStrings.xml"
+                return found(unzip(url, member).map { xmlText($0) }, .spreadsheet)
+            case .presentation:
+                let member = ext == "odp" ? "content.xml" : "ppt/slides/slide*.xml"
+                return found(unzip(url, member).map { xmlText($0) }, .presentation)
+            case .iWork: return found(iWorkText(url), .iWork)
+            case .plainText: return found(plainText(url), .plainText)
+            default: break
+            }
+        }
+        return Reading(text: nil, source: .unsupported)
+    }
+
+    /// The formats read besides PDFs and images, by extension.
+    static let formats: [String: Source] = {
+        var map: [String: Source] = [:]
+        for ext in ["doc", "docx", "dotx", "rtf", "odt", "html", "htm", "webarchive"] { map[ext] = .document }
+        for ext in ["xlsx", "xltx", "ods"] { map[ext] = .spreadsheet }
+        for ext in ["pptx", "potx", "odp"] { map[ext] = .presentation }
+        for ext in ["pages", "numbers", "key"] { map[ext] = .iWork }
+        for ext in ["txt", "text", "md", "markdown", "csv", "tsv", "json", "xml", "yaml", "yml", "log", "eml", "ics", "vcf"] {
+            map[ext] = .plainText
+        }
+        return map
+    }()
 
     /// A PDF's own text layer, nil for a scan (no OCR: fast enough to sweep whole folders).
     public static func pdfText(_ url: URL) -> String? {
         guard let doc = PDFDocument(url: url) else { return nil }
+        return pdfText(doc)
+    }
+
+    static func pdfText(_ doc: PDFDocument) -> String? {
         let text = (0..<doc.pageCount).compactMap { doc.page(at: $0)?.string }.joined(separator: "\n")
         return text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : text
     }
 
-    /// Enough for any real sheet; a crafted zip (a watched Downloads folder takes anything)
+    /// Enough for any real document; a crafted zip (a watched Downloads folder takes anything)
     /// must not make us inflate gigabytes.
-    static let maxXLSXText = 10 << 20
+    static let maxText = 10 << 20
 
     /// An .xlsx is a zip; its text lives in xl/sharedStrings.xml.
     static func xlsxStrings(_ url: URL) -> String? {
-        let p = Process()
-        p.executableURL = URL(fileURLWithPath: "/usr/bin/unzip")
+        unzip(url, "xl/sharedStrings.xml").map { xmlText($0) }
+    }
+
+    /// One member of a zip (or several, with a `*` pattern), as text.
+    static func unzip(_ url: URL, _ member: String) -> String? {
         // unzip treats the archive name as a wildcard only when no file has that exact name; we pass
         // an existing absolute path, so "[a].xlsx" is opened as is (escaping it would break that).
-        p.arguments = ["-p", url.path, "xl/sharedStrings.xml"]  // absolute path: never read as an option
+        run("/usr/bin/unzip", ["-p", url.path, member]).map { String(decoding: $0, as: UTF8.self) }
+    }
+
+    /// Word (.doc too), RTF, OpenDocument text, web pages: macOS's own converter, as plain text.
+    static func textutil(_ url: URL) -> String? {
+        run("/usr/bin/textutil", ["-convert", "txt", "-stdout", url.path]).map { String(decoding: $0, as: UTF8.self) }
+    }
+
+    /// Pages, Numbers and Keynote keep a PDF preview of the document inside (unless saved without).
+    static func iWorkText(_ url: URL) -> String? {
+        guard let data = run("/usr/bin/unzip", ["-p", url.path, "QuickLook/Preview.pdf"]),
+              let doc = PDFDocument(data: data) else { return nil }
+        return pdfText(doc)
+    }
+
+    /// A text file in UTF-8, else Latin-1 (older Windows exports), up to `maxText`.
+    static func plainText(_ url: URL) -> String? {
+        guard let handle = try? FileHandle(forReadingFrom: url) else { return nil }
+        defer { try? handle.close() }
+        guard let data = try? handle.read(upToCount: maxText), !data.isEmpty else { return nil }
+        if data.prefix(4096).contains(0) { return nil }  // binary after all
+        return String(data: data, encoding: .utf8) ?? String(data: data, encoding: .isoLatin1)
+    }
+
+    /// The words of an Office or OpenDocument XML part: tags out, one line per paragraph or cell,
+    /// entities decoded. Runs of one word ("Fac" "ture") are joined back, as the document shows them.
+    static func xmlText(_ xml: String) -> String {
+        var out = ""
+        out.reserveCapacity(xml.utf8.count / 2)
+        var i = xml.startIndex
+        while i < xml.endIndex {
+            guard xml[i] == "<" else {
+                let next = xml[i...].firstIndex(of: "<") ?? xml.endIndex
+                out += xml[i..<next]
+                i = next
+                continue
+            }
+            let end = xml[i...].firstIndex(of: ">") ?? xml.endIndex
+            let tag = xml[i..<end]
+            // End of a paragraph, a cell, a shared string, a line break: a new line.
+            if tag.hasPrefix("</w:p") || tag.hasPrefix("</a:p") || tag.hasPrefix("</text:p") || tag.hasPrefix("</text:h")
+                || tag.hasPrefix("</si") || tag.hasPrefix("</table:table-cell") || tag.hasPrefix("<w:br")
+                || tag.hasPrefix("<a:br") || tag.hasPrefix("<text:line-break") || tag.hasPrefix("<w:tab") {
+                out += "\n"
+            }
+            i = end < xml.endIndex ? xml.index(after: end) : end
+        }
+        return decodeEntities(out)
+    }
+
+    static let numericEntity = Rx("&#(x[0-9A-Fa-f]+|[0-9]+);")
+
+    static func decodeEntities(_ s: String) -> String {
+        guard s.contains("&") else { return s }
+        var out = s.replacingOccurrences(of: "&lt;", with: "<").replacingOccurrences(of: "&gt;", with: ">")
+            .replacingOccurrences(of: "&quot;", with: "\"").replacingOccurrences(of: "&apos;", with: "'")
+        // Numeric ones (&#233; &#xE9;), then &amp; last: "&amp;lt;" stays "&lt;".
+        var result = ""
+        var last = out.startIndex
+        for m in numericEntity.matches(out) {
+            guard let range = Range(m.range, in: out), let code = m.group(1, in: out) else { continue }
+            let value = code.hasPrefix("x") ? UInt32(code.dropFirst(), radix: 16) : UInt32(code)
+            guard let value, let scalar = Unicode.Scalar(value) else { continue }
+            result += out[last..<range.lowerBound]
+            result.unicodeScalars.append(scalar)
+            last = range.upperBound
+        }
+        result += out[last...]
+        out = result
+        return out.replacingOccurrences(of: "&amp;", with: "&")
+    }
+
+    /// Runs a tool of macOS and returns what it prints, cut at `maxText`; nil when it fails or
+    /// prints nothing. The path is absolute: never read as an option.
+    static func run(_ tool: String, _ arguments: [String]) -> Data? {
+        let p = Process()
+        p.executableURL = URL(fileURLWithPath: tool)
+        p.arguments = arguments
         let out = Pipe()
         p.standardOutput = out
         p.standardError = FileHandle.nullDevice
@@ -372,9 +539,9 @@ public enum RuleText {
         var data = Data()
         while let chunk = try? out.fileHandleForReading.read(upToCount: 1 << 16), !chunk.isEmpty {
             data.append(chunk)
-            if data.count > maxXLSXText { p.terminate(); break }
+            if data.count > maxText { p.terminate(); break }
         }
         p.waitUntilExit()
-        return data.isEmpty ? nil : String(decoding: data.prefix(maxXLSXText), as: UTF8.self)
+        return data.isEmpty ? nil : data.prefix(maxText)
     }
 }

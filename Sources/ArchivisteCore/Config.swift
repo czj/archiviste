@@ -19,11 +19,25 @@ public enum Config {
     public static func isImage(_ url: URL) -> Bool { imageExts.contains(url.pathExtension.lowercased()) }
 
     /// Downloads still being written by a browser or a sync client.
-    static let inProgressExts: Set<String> = ["download", "crdownload", "part", "partial", "opdownload", "tmp"]
+    static let inProgressExts: Set<String> = ["download", "crdownload", "part", "partial", "opdownload", "tmp", "aria2"]
 
-    /// A file the rules may look at: a regular file (no folder, no package), not a download in progress.
+    /// Files macOS, Windows or another app keep next to the user's, never documents: moving one
+    /// breaks what it describes (a folder's custom icon, an open Office document's lock).
+    static let systemNames: Set<String> = [".ds_store", "icon\r", ".localized", ".volumeicon.icns", ".apdisk",
+                                           "thumbs.db", "desktop.ini"]
+
+    /// Not a document: a system file, an AppleDouble (`._x`), an Office lock (`~$x.docx`), an
+    /// iCloud file not downloaded yet (`.x.pdf.icloud`).
+    public static func isSystemFile(_ name: String) -> Bool {
+        let lower = name.lowercased()
+        return systemNames.contains(lower) || name.hasPrefix("._") || name.hasPrefix("~$")
+            || name.hasPrefix(".") && lower.hasSuffix(".icloud")
+    }
+
+    /// A file the rules may look at: a regular file (no folder, no package), not a download in
+    /// progress, not a system file.
     public static func isFileForRules(_ url: URL) -> Bool {
-        guard !inProgressExts.contains(url.pathExtension.lowercased()) else { return false }
+        guard !inProgressExts.contains(url.pathExtension.lowercased()), !isSystemFile(url.lastPathComponent) else { return false }
         let v = try? url.resourceValues(forKeys: [.isRegularFileKey, .isPackageKey])
         return v?.isRegularFile == true && v?.isPackage != true
     }
