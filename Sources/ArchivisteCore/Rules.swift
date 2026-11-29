@@ -459,8 +459,10 @@ public enum RuleText {
     }
 
     /// Word (.doc too), RTF, OpenDocument text, web pages: macOS's own converter, as plain text.
+    /// `-noload`: a web page (a watched Downloads folder takes anything) must not make us fetch its
+    /// images or styles from the network.
     static func textutil(_ url: URL) -> String? {
-        run("/usr/bin/textutil", ["-convert", "txt", "-stdout", url.path]).map { String(decoding: $0, as: UTF8.self) }
+        run("/usr/bin/textutil", ["-noload", "-convert", "txt", "-stdout", url.path]).map { String(decoding: $0, as: UTF8.self) }
     }
 
     /// Pages, Numbers and Keynote keep a preview of the document inside (unless saved without):
@@ -471,9 +473,12 @@ public enum RuleText {
            let doc = PDFDocument(data: data), let text = pdfText(doc) {
             return text
         }
+        // Decoded at a capped size, like any image: a crafted file must not make us allocate gigabytes.
+        let opts: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true,
+                                     kCGImageSourceThumbnailMaxPixelSize: Config.imageMaxPx]
         guard let data = run("/usr/bin/unzip", ["-p", url.path, "preview.jpg"]),
               let src = CGImageSourceCreateWithData(data as CFData, nil),
-              let image = CGImageSourceCreateImageAtIndex(src, 0, nil) else { return nil }
+              let image = CGImageSourceCreateThumbnailAtIndex(src, 0, opts as CFDictionary) else { return nil }
         return await Extractor.ocr(image)
     }
 
