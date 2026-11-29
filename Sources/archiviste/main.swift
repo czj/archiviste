@@ -152,7 +152,7 @@ func describe(_ r: RuleText.Reading) -> String {
     case .presentation: "présentation\(n)"
     case .iWork: "aperçu du document iWork\(n)"
     case .plainText: "fichier texte\(n)"
-    case .unsupported: "format sans texte lisible : seules les règles sur le nom s’appliquent"
+    case .unsupported: "format sans texte lisible : seules les règles sur le nom ou la provenance s’appliquent"
     case .empty: "aucun texte trouvé (page vide, document iWork enregistré sans aperçu…)"
     }
 }

@@ -79,7 +79,9 @@ Réglages Système › Général › Langue et région). Les noms de fichiers re
   du Finder). Un dossier qu'on vient d'ajouter part de zéro, sans reprendre les fichiers déjà là.
 - Un fichier n'est pris qu'une fois fini d'écrire : même taille et même date de modification
   d'un coup d'œil à l'autre, et pas encore marqué « en cours de copie » par le Finder ou AirDrop
-  (date de création de 1946), ni réservé vide par Firefox à côté de son `.part`. Les fichiers
+  (date de création du 24 janvier 1984, ou de 1946 pour les anciens Finder), ni réservé vide
+  par Firefox à côté de son `.part`. Une copie restée ainsi 10 minutes sans bouger (copie
+  interrompue ?) est laissée de côté, avec une carte qui le dit. Les fichiers
   système (`.DS_Store`, `Thumbs.db`, `desktop.ini`, `._…`), les verrous d'Office (`~$…`) et les
   fichiers iCloud pas encore téléchargés ne sont jamais touchés.
 - Une règle qui range vers un disque ou un partage réseau débranché (`/Volumes/…`) ne crée
@@ -117,7 +119,8 @@ majuscules et accents ignorés), sur sa provenance, ou plusieurs à la fois.
 
 Le texte est lu dans les PDF (OCR pour les scans), les images (OCR), Word (`.docx`, `.doc`),
 RTF, OpenDocument, Excel (`.xlsx`), PowerPoint (`.pptx`), Pages, Numbers et Keynote (par
-l'aperçu PDF qu'ils gardent, sauf s'ils ont été enregistrés sans), et les fichiers texte
+l'aperçu qu'ils gardent, sauf s'ils ont été enregistrés sans : depuis iWork 2013, une image
+de la première page seulement, lue par OCR), et les fichiers texte
 (`.txt`, `.md`, `.csv`, `.json`…). Le testeur dit comment le texte a été lu, ou pourquoi il
 ne l'a pas été.
 

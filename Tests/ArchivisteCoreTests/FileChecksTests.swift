@@ -1,4 +1,7 @@
+import CoreText
 import Darwin
+import ImageIO
+import PDFKit
 import Foundation
 import Testing
 @testable import ArchivisteCore
@@ -17,6 +20,28 @@ private func zip(_ archive: URL, _ members: [String], in dir: URL) throws {
 private func write(_ text: String, _ url: URL) throws {
     try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
     try Data(text.utf8).write(to: url)
+}
+
+/// A JPEG of one line of text, like the first-page preview an iWork document keeps.
+private func jpegOfText(_ text: String, to url: URL) throws {
+    let data = NSMutableData()
+    var box = CGRect(x: 0, y: 0, width: 600, height: 200)
+    let consumer = try #require(CGDataConsumer(data: data))
+    let ctx = try #require(CGContext(consumer: consumer, mediaBox: &box, nil))
+    ctx.beginPDFPage(nil)
+    let font = CTFontCreateWithName("Helvetica" as CFString, 28, nil)
+    ctx.textPosition = CGPoint(x: 20, y: 90)
+    CTLineDraw(CTLineCreateWithAttributedString(NSAttributedString(string: text, attributes: [.font: font])), ctx)
+    ctx.endPDFPage()
+    ctx.closePDF()
+    let page = try #require(PDFDocument(data: data as Data)?.page(at: 0))
+    let image = try #require(Extractor.render(page, dpi: 150))
+    let out = NSMutableData()
+    let dest = try #require(CGImageDestinationCreateWithData(out, "public.jpeg" as CFString, 1, nil))
+    CGImageDestinationAddImage(dest, image, nil)
+    try #require(CGImageDestinationFinalize(dest))
+    try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+    try (out as Data).write(to: url)
 }
 
 /// The Finder's "Provenance", as a browser writes it.
@@ -54,8 +79,13 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
     let copying = dir.appendingPathComponent("Scan.pdf")
     try write("%PDF", copying)
     #expect(!FileReadiness.isBusy(copying))
-    try FileManager.default.setAttributes([.creationDate: FileReadiness.busyCreationDate], ofItemAtPath: copying.path)
-    #expect(FileReadiness.isBusy(copying))
+    // The date seen on a file the Finder was copying (stat -f %SB mid-copy), written out here
+    // rather than read from the code: 1984-01-24 08:00 UTC; and the older Finders' 1946 one.
+    for busy in ["1984-01-24T08:00:00Z", "1946-02-14T08:34:56Z"] {
+        let date = try #require(ISO8601DateFormatter().date(from: busy))
+        try FileManager.default.setAttributes([.creationDate: date], ofItemAtPath: copying.path)
+        #expect(FileReadiness.isBusy(copying), "\(busy)")
+    }
     try FileManager.default.setAttributes([.creationDate: Date()], ofItemAtPath: copying.path)  // the copy ended
     #expect(!FileReadiness.isBusy(copying))
 
@@ -88,6 +118,8 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
     try write("x", file)
     let renamed = try Files.rename(file, to: "2026-11-05 - Facture.pdf", backupDir: dir.appendingPathComponent("backup"))
     let kept = try #require(FileIdentity(renamed))
+    // The volume's UUID, not its device number, which changes when a disk is mounted again.
+    #expect(kept.volume != nil)
     // Moved away, then another file put under the same name: not the one Archiviste left.
     let elsewhere = dir.appendingPathComponent("ailleurs.pdf")
     try FileManager.default.moveItem(at: renamed, to: elsewhere)
@@ -95,6 +127,14 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
     try write("y", renamed)
     #expect(FileIdentity(renamed) != kept)
     #expect(FileIdentity(dir.appendingPathComponent("absent.pdf")) == nil)
+
+    // A FAT disk gives a deleted file's inode to the next one: the creation date tells them apart,
+    // and an identity kept without it (older entry) still compares by volume and inode.
+    let same = FileIdentity(volume: kept.volume, inode: kept.inode, created: kept.created)
+    #expect(same == kept)
+    #expect(FileIdentity(volume: kept.volume, inode: kept.inode, created: (kept.created ?? 0) + 3600) != kept)
+    #expect(FileIdentity(volume: kept.volume, inode: kept.inode, created: nil) == kept)
+    #expect(FileIdentity(volume: "autre", inode: kept.inode, created: kept.created) != kept)
 }
 
 // MARK: Disks and shares
@@ -139,6 +179,17 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
     let both = Rule(filename: "^avis", from: "impots.gouv.fr")
     #expect(await Rules.firstMatch([both], for: avis) != nil)
     #expect(await Rules.firstMatch([Rule(filename: "^autre", from: "impots.gouv.fr")], for: other) == nil)
+
+    // A PDF a client area builds itself: Safari keeps only the blob: link, which names the site.
+    let echeancier = dir.appendingPathComponent("echeancier.pdf")
+    try write("x", echeancier)
+    try setWhereFroms(["blob:https://espaceclient.axa.fr/61c41bb9-32ca-43af-a817-87625f257590"], on: echeancier)
+    #expect(DownloadOrigin.matches(echeancier, site: "axa.fr"))
+    #expect(!DownloadOrigin.matches(echeancier, site: "impots.gouv.fr"))
+    // Only the blob's origin: its random UUID holds "a817", "bb", "ca"… which are no site.
+    for hex in ["a817", "61c41bb9", "ca"] { #expect(!DownloadOrigin.matches(echeancier, site: hex), "\(hex)") }
+    // A site copied with its blob: prefix, as the tester prints the address.
+    #expect(DownloadOrigin.matches(echeancier, site: "blob:https://espaceclient.axa.fr"))
 }
 
 @Test func `rules.json : provenance et étiquettes écrites seulement si présentes`() throws {
@@ -211,6 +262,16 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
     #expect(await RuleText.reading(ods).text?.contains("Loyer") == true)
 
     // Pages: the text comes from the preview it keeps; saved without one, nothing (and said so).
+    // Since iWork 2013 that preview is preview.jpg, an image of the first page: read by OCR.
+    let iwork = dir.appendingPathComponent("iwork")
+    try write("x", iwork.appendingPathComponent("Index/Document.iwa"))
+    try jpegOfText("Avis d'imposition 2026", to: iwork.appendingPathComponent("preview.jpg"))
+    let modern = dir.appendingPathComponent("avis.pages")
+    try zip(modern, ["Index", "preview.jpg"], in: iwork)
+    let fromPages = await RuleText.reading(modern)
+    #expect(fromPages.source == .iWork)
+    #expect(fromPages.text?.contains("imposition") == true)
+
     try write("x", src.appendingPathComponent("Index/Document.iwa"))
     let pages = dir.appendingPathComponent("sans aperçu.pages")
     try zip(pages, ["Index"], in: src)

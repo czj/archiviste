@@ -1,4 +1,5 @@
 import Foundation
+import ImageIO
 import PDFKit
 import Synchronization
 
@@ -409,7 +410,7 @@ public enum RuleText {
             case .presentation:
                 let member = ext == "odp" ? "content.xml" : "ppt/slides/slide*.xml"
                 return found(unzip(url, member).map { xmlText($0) }, .presentation)
-            case .iWork: return found(iWorkText(url), .iWork)
+            case .iWork: return found(await iWorkText(url), .iWork)
             case .plainText: return found(plainText(url), .plainText)
             default: break
             }
@@ -452,21 +453,38 @@ public enum RuleText {
 
     /// One member of a zip (or several, with a `*` pattern), as text.
     static func unzip(_ url: URL, _ member: String) -> String? {
-        // unzip treats the archive name as a wildcard only when no file has that exact name; we pass
-        // an existing absolute path, so "[a].xlsx" is opened as is (escaping it would break that).
-        run("/usr/bin/unzip", ["-p", url.path, member]).map { String(decoding: $0, as: UTF8.self) }
+        zipMember(url, member).map { String(decoding: $0, as: UTF8.self) }
+    }
+
+    /// One member of a zip (or several, with a `*` pattern), as bytes. bsdtar, not unzip: unzip
+    /// reads the archive's own name as a pattern, so « Facture [2026].pages » gave the members of
+    /// « Facture 2.pages » next to it. bsdtar opens the path it is given.
+    static func zipMember(_ url: URL, _ member: String) -> Data? {
+        run("/usr/bin/bsdtar", ["-xOf", url.path, member])
     }
 
     /// Word (.doc too), RTF, OpenDocument text, web pages: macOS's own converter, as plain text.
+    /// `-noload`: a web page (a watched Downloads folder takes anything) must not make us fetch its
+    /// images or styles from the network.
     static func textutil(_ url: URL) -> String? {
-        run("/usr/bin/textutil", ["-convert", "txt", "-stdout", url.path]).map { String(decoding: $0, as: UTF8.self) }
+        run("/usr/bin/textutil", ["-noload", "-convert", "txt", "-stdout", url.path]).map { String(decoding: $0, as: UTF8.self) }
     }
 
-    /// Pages, Numbers and Keynote keep a PDF preview of the document inside (unless saved without).
-    static func iWorkText(_ url: URL) -> String? {
-        guard let data = run("/usr/bin/unzip", ["-p", url.path, "QuickLook/Preview.pdf"]),
-              let doc = PDFDocument(data: data) else { return nil }
-        return pdfText(doc)
+    /// Pages, Numbers and Keynote keep a preview of the document inside (unless saved without):
+    /// a PDF up to iWork '09 (`QuickLook/Preview.pdf`, every page, real text), an image of the
+    /// first page since (`preview.jpg`, read by OCR). Their text itself is in a private format.
+    static func iWorkText(_ url: URL) async -> String? {
+        if let data = zipMember(url, "QuickLook/Preview.pdf"),
+           let doc = PDFDocument(data: data), let text = pdfText(doc) {
+            return text
+        }
+        // Decoded at a capped size, like any image: a crafted file must not make us allocate gigabytes.
+        let opts: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true,
+                                     kCGImageSourceThumbnailMaxPixelSize: Config.imageMaxPx]
+        guard let data = zipMember(url, "preview.jpg"),
+              let src = CGImageSourceCreateWithData(data as CFData, nil),
+              let image = CGImageSourceCreateThumbnailAtIndex(src, 0, opts as CFDictionary) else { return nil }
+        return await Extractor.ocr(image)
     }
 
     /// A text file in UTF-8, else Latin-1 (older Windows exports), up to `maxText`.

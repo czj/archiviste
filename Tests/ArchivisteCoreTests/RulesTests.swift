@@ -423,7 +423,17 @@ private func writePDF(_ lines: [String], to url: URL) throws {
     try zip.run()
     zip.waitUntilExit()
     try #require(zip.terminationStatus == 0)
+    // A sibling the brackets match as a pattern ("e.xlsx"): unzip read that one instead.
+    try Data("<sst><si><t>Autre classeur</t></si></sst>".utf8).write(to: xl.appendingPathComponent("sharedStrings.xml"))
+    let sibling = Process()
+    sibling.executableURL = URL(fileURLWithPath: "/usr/bin/zip")
+    sibling.currentDirectoryURL = dir
+    sibling.arguments = ["-q", "-r", dir.appendingPathComponent("e.xlsx").path, "xl"]
+    try sibling.run()
+    sibling.waitUntilExit()
+    try #require(sibling.terminationStatus == 0)
     #expect(RuleText.xlsxStrings(book)?.contains("Carte Corporate Example") == true)
+    #expect(RuleText.xlsxStrings(book)?.contains("Autre classeur") == false)
     #expect(RuleText.xlsxStrings(dir.appendingPathComponent("absent.xlsx")) == nil)
 }
 
