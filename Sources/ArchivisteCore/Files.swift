@@ -1,3 +1,4 @@
+import Darwin
 import Foundation
 
 /// Renaming with backups, and the backup folder housekeeping.
@@ -45,9 +46,15 @@ public enum Files {
         if target.standardizedFileURL == url.standardizedFileURL { return url }  // already there: not "x - 1"
         // The same file under another case or Unicode form ("facture.PDF" → "Facture.pdf"): the
         // disk ignores the difference, so the name looks taken by the file itself. Just rename it.
-        if let me = FileIdentity(url), FileIdentity(target) == me {
+        // (Same name ignoring case only: another hard link to the file is another name, kept.)
+        if newName.compare(url.lastPathComponent, options: .caseInsensitive) == .orderedSame,
+           let me = FileIdentity(url), FileIdentity(target) == me {
             if target.lastPathComponent == url.lastPathComponent { return url }  // same name, canonically
-            try fm.moveItem(at: url, to: target)
+            // rename(2) itself, not FileManager, which can answer "already exists" for the file itself.
+            guard Darwin.rename(url.path, target.path) == 0 else {
+                throw CocoaError(.fileWriteUnknown, userInfo: [NSFilePathErrorKey: target.path,
+                    NSUnderlyingErrorKey: POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO)])
+            }
             return target
         }
         let final = uniqueURL(target)

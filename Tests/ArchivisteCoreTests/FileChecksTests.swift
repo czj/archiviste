@@ -292,6 +292,9 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
     let moved = try Files.move(file, to: "Facture EDF.pdf")
     #expect(moved.lastPathComponent == "Facture EDF.pdf")
     #expect(try FileManager.default.contentsOfDirectory(atPath: dir.path) == ["Facture EDF.pdf"])
+    // Another hard link to the same file, under another name: a name taken, not the file renamed.
+    try FileManager.default.linkItem(at: moved, to: dir.appendingPathComponent("Autre.pdf"))
+    #expect(try Files.move(moved, to: "Autre.pdf").lastPathComponent == "Autre - 1.pdf")
 }
 
 @Test func `règle tirée d’un fichier daté : elle le reprend`() {
@@ -317,6 +320,7 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
 
 @Test func `jour : grégorien quel que soit le calendrier du Mac`() {
     let noon = Date(timeIntervalSince1970: 1_795_000_000)  // 2026-11-18
-    #expect(Day(noon).y == Day(noon, Calendar(identifier: .gregorian)).y)
-    #expect(Day(noon).y < 2100)
+    #expect(Day.calendar.identifier == .gregorian)
+    #expect(Day(noon).y == 2026)
+    #expect(Day(noon, Calendar(identifier: .buddhist)).y == 2569)  // what `.current` would give there
 }

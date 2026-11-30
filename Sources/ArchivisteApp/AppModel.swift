@@ -682,6 +682,9 @@ final class AppModel {
     /// The rule whose fields are being edited: its keystrokes make one undo step, not one each.
     @ObservationIgnored private var editingRule: Rule.ID?
 
+    /// The rule the editor shows is left: what is typed when it comes back is a new undo step.
+    func endRuleEdit() { editingRule = nil }
+
     /// Changes the rules as one undoable step (⌘Z puts the whole list back, ⇧⌘Z redoes).
     /// `editing`: a field of this rule, typed in the editor; following edits of it join the step.
     func changeRules(_ action: String, undo: UndoManager?, editing: Rule.ID? = nil, _ change: (inout [Rule]) -> Void) {
@@ -783,12 +786,14 @@ final class AppModel {
     /// The folders of a readable configuration were watched once, catching up on what arrived
     /// while the app was not running.
     @ObservationIgnored private var caughtUp = false
+    /// config.json and config.local.json could be read (`configError` also tells a failed write).
+    @ObservationIgnored private var configReadable = true
 
     /// A folder that could not be watched (its disk not mounted) keeps the date it was last
     /// watched, so what arrived there since is caught up once it is.
     private func markWatched() {
         // Folders unknown while the configuration can't be read: their dates are kept, not dropped.
-        guard configError == nil else { return }
+        guard configReadable else { return }
         let now = Date()
         var dates = (UserDefaults.standard.dictionary(forKey: Self.watchedUntilKey) as? [String: Date] ?? [:])
             .filter { watchers[$0.key] != nil }
@@ -829,7 +834,7 @@ final class AppModel {
         // Only at launch: later, a new watcher is a folder just added or switched on. A launch
         // with a configuration that can't be read lasts until it can: its folders then catch up.
         let launching = !caughtUp
-        if configError == nil { caughtUp = true }
+        if configReadable { caughtUp = true }
         for path in watchers.keys where !wanted.contains(path) { watchers[path] = nil }
         for path in wanted where watchers[path] == nil {
             let url = URL(fileURLWithPath: path)
@@ -874,7 +879,8 @@ final class AppModel {
         // Its destination on a disk or share not connected: they wait for it, rather than going
         // into a folder made on the Mac under /Volumes, or failing once and never again.
         if let volume = Volumes.missing(for: folder) {
-            relayWaiting[folder, default: []].append(contentsOf: urls)
+            let waiting = relayWaiting[folder] ?? []
+            relayWaiting[folder] = waiting + urls.filter { !waiting.contains($0) }  // once each, however often found
             notifyMissing(volume)
             return []
         }
@@ -969,8 +975,14 @@ final class AppModel {
         do {
             let fresh = try Rules.load()
             rulesError = nil
-            if fresh != rules {  // == ignores ids: unchanged rules keep theirs
-                rules = fresh
+            if fresh != rules {  // == ignores ids
+                // Rules unchanged by the edit keep their ids: selection, tester and variants find them.
+                var unused = rules
+                rules = fresh.map { rule in
+                    var rule = rule
+                    if let i = unused.firstIndex(of: rule) { rule.id = unused.remove(at: i).id }
+                    return rule
+                }
                 // Edited outside (an editor, `chezmoi apply`): undoing would put back a list that no longer is.
                 rulesUndo?.removeAllActions(withTarget: self)
                 editingRule = nil
@@ -981,10 +993,12 @@ final class AppModel {
         do {
             let fresh = try UserConfig.load()
             configError = nil
+            configReadable = true
             localKeys = UserConfig.localKeys()
             if fresh != settings { settings = fresh }  // its didSet follows a change of watched folders
         } catch {
             configError = String(localized: "Configuration illisible : \(error.localizedDescription)")
+            configReadable = false
         }
     }
 

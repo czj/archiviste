@@ -691,6 +691,7 @@ private struct RuleEditor: View {
             phrasesText = rule.contains.joined(separator: "\n")
             tagsText = rule.tags.joined(separator: ", ")
         }
+        .onDisappear { model.endRuleEdit() }
         // Changed from outside the fields (⌘Z, rules.json edited): show it, or the next keystroke
         // would write the old text back.
         .onChange(of: rule.contains) { _, now in
