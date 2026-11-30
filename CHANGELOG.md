@@ -33,6 +33,8 @@ Les versions précédentes sont décrites sur la [page des versions](https://git
   noms restent grégoriennes, et l'app ne plante plus certains jours.
 - **Dates abrégées** : « 12 avr. 2026 », « 3 fév. 2026 » et « 15 aoû. 2026 » sont reconnues.
 - **Photos d'un appareil jamais mis à l'heure** : plus de nom en `0000-00-00`.
+- **OCR sur un Mac virtuel** (ou sans accès au moteur neuronal) : quand la reconnaissance
+  précise de Vision ne peut pas se charger, Archiviste passe à la rapide au lieu de ne rien lire.
 - **Ménage du dossier des originaux** (option « Mettre à la corbeille… ») : un document
   Pages, Numbers ou Keynote part en entier, jamais en morceaux. Un dossier caché (`.git`) est
   laissé tel quel, et un dossier vidé va à la corbeille au lieu d'être supprimé.
