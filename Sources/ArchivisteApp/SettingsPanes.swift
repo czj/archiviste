@@ -78,8 +78,13 @@ struct GeneralPane: View {
                 TextField("Mes noms", text: $myNamesText, prompt: Text("ex. Camille Martin, Martin Conseil"))
                     .onAppear { myNamesText = model.settings.myNames.joined(separator: ", ") }
                     .onChange(of: myNamesText) { _, text in
-                        model.settings.myNames = text.split(separator: ",")
-                            .map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+                        let names = Self.names(text)
+                        if names != model.settings.myNames { model.settings.myNames = names }
+                    }
+                    // Changed elsewhere ("Revenir à config.json", config.json edited): show it, or the
+                    // next keystroke would write the old names back.
+                    .onChange(of: model.settings.myNames) { _, now in
+                        if Self.names(myNamesText) != now { myNamesText = now.joined(separator: ", ") }
                     }
             } footer: {
                 Text("Vous-même et vos sociétés, séparés par des virgules. Sur vos documents, vous êtes le destinataire : ces noms ne sont jamais pris pour l’émetteur.")
@@ -137,7 +142,10 @@ struct GeneralPane: View {
             }
         }
         .formStyle(.grouped)
+    }
 
+    static func names(_ text: String) -> [String] {
+        text.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
     }
 }
 
@@ -159,6 +167,7 @@ struct CleanupPane: View {
                     Text("6 mois").tag(180)
                     Text("1 an").tag(365)
                     Text("Jamais").tag(0)
+                    Self.otherDelay(model.settings.backupMaxAgeDays, presets: [180, 365, 0])
                 }
                 Picker("Mettre à la corbeille les autres fichiers après", selection: $model.settings.expireMaxAgeDays) {
                     Text("Jamais").tag(0)
@@ -166,6 +175,7 @@ struct CleanupPane: View {
                     Text("1 an").tag(365)
                     Text("18 mois").tag(548)
                     Text("2 ans").tag(730)
+                    Self.otherDelay(model.settings.expireMaxAgeDays, presets: [0, 180, 365, 548, 730])
                 }
             } footer: {
                 Text("Chaque original est copié sous le nom « RENAME BACKUP <date> - … » avant d’être renommé. Les autres fichiers de ce dossier (rangés là à la main) peuvent aussi être mis à la corbeille après un temps, d’après leur date d’ajout.")
@@ -180,6 +190,11 @@ struct CleanupPane: View {
             }
         }
         .formStyle(.grouped)
+    }
+
+    /// A delay written by hand in config.json, none of the presets: shown as it is, not as a blank.
+    @ViewBuilder static func otherDelay(_ days: Int, presets: [Int]) -> some View {
+        if !presets.contains(days) { Text("\(days) jours").tag(days) }
     }
 
     private func chooseBackupDir() {

@@ -131,6 +131,8 @@ final class AppModel {
     @ObservationIgnored private let log = Logger(subsystem: "com.github.czj.archiviste", category: "app")
     /// Files a rule files to a disk or a share that is not connected: they wait for it.
     @ObservationIgnored private var waitingForVolume: [Item] = []
+    /// What relay folders could not pass on (destination → files), for the same reason.
+    @ObservationIgnored private var relayWaiting: [URL: [URL]] = [:]
     /// Volumes already said to be missing (once each, until they come back).
     @ObservationIgnored private var missingVolumes: Set<String> = []
     @ObservationIgnored private var mountObserver: (any NSObjectProtocol)?
@@ -266,12 +268,19 @@ final class AppModel {
         Task {
             var scan = TidyScan(folders: folders.filter { $0.relay == nil }.map(\.name))
             // 1. Relay folders (a scanner's inbox): their files join the folder they feed, as on arrival.
+            // Their destination's watcher takes them as arrivals: not proposed here as well (it
+            // would then drop them as already queued, and they would only be filed if kept here).
+            var relayed = Set<String>()
             for folder in folders {
-                if let relay = folder.relay { scan.relayed += pass(await Self.files(in: folder.url), to: relay) }
+                if let relay = folder.relay {
+                    let moved = pass(await Self.files(in: folder.url), to: relay)
+                    scan.relayed += moved.count
+                    relayed.formUnion(moved.map { $0.standardizedFileURL.path })
+                }
             }
             // 2. Watched folders: the rules.
             for folder in folders where folder.relay == nil {
-                for url in await Self.files(in: folder.url) {
+                for url in await Self.files(in: folder.url) where !relayed.contains(url.standardizedFileURL.path) {
                     scan.scanned += 1
                     if Marker.isMarked(url) { scan.alreadyHandled += 1; continue }
                     if !isQueued(url) { items.append(Item(url: url, source: folder.name, tidy: true)) }
@@ -436,10 +445,13 @@ final class AppModel {
             item.identity = FileIdentity(final)
             var history = recent  // one change, so one write to UserDefaults
             // By path, not by original name: other files arrived as « Scan.pdf » keep their entries.
+            // A later edit keeps the entry's id: the notification already shown still undoes it.
+            let kept = firstRename ? nil : history.first { $0.path == previous }?.id
             history.removeAll { $0.path == final.path || !firstRename && $0.path == previous }
-            let entry = RecentEntry(oldName: item.originalName, oldFolder: item.originalFolder.path, path: final.path,
+            var entry = RecentEntry(oldName: item.originalName, oldFolder: item.originalFolder.path, path: final.path,
                                     date: Date(), rule: item.suggestion?.match?.rule.label, identity: item.identity,
                                     tags: item.addedTags.isEmpty ? nil : item.addedTags)
+            if let kept { entry.id = kept }
             history.insert(entry, at: 0)
             recent = Array(history.prefix(500))
             if firstRename, !item.tidy, let source = item.source {
@@ -556,6 +568,10 @@ final class AppModel {
             waitingForVolume.removeAll { card in stale.contains { $0 === card } }
         }
         if !waitingForVolume.contains(where: { $0 === item }) { waitingForVolume.append(item) }
+        notifyMissing(volume)
+    }
+
+    private func notifyMissing(_ volume: String) {
         if missingVolumes.insert(volume).inserted, hasBundle {
             let content = UNMutableNotificationContent()
             content.title = String(localized: "Disque « \(volume) » non connecté")
@@ -566,6 +582,13 @@ final class AppModel {
 
     private func volumesChanged(mounted volume: URL?) {
         missingVolumes = missingVolumes.filter { Volumes.missing(for: URL(fileURLWithPath: "/Volumes/" + $0)) != nil }
+        if !relayWaiting.isEmpty {  // relay folders whose destination was not there: passed on now if it is
+            let waiting = relayWaiting
+            relayWaiting.removeAll()
+            for (folder, urls) in waiting {
+                pass(urls.filter { FileManager.default.fileExists(atPath: $0.path) }, to: folder)
+            }
+        }
         // Watched folders on a disk or share that was not there when they were set up, or on the
         // volume just mounted (a watcher kept from before it was ejected sees nothing any more):
         // watched afresh, catching up on what arrived meanwhile.
@@ -652,17 +675,37 @@ final class AppModel {
     /// "Ranger maintenant" found files to file: Tout ranger (⌘↩) can run.
     var canTidyAll: Bool { tidyScan != nil && tidyItems.contains { $0.phase == .proposed } && !tidyItems.contains { $0.phase.isPending } }
 
+    /// The Rules window's undo manager, for changes made from elsewhere (a card, the history):
+    /// each step puts the whole list back, so every change must be one of them, or undoing an
+    /// earlier one would silently drop it.
+    @ObservationIgnored var rulesUndo: UndoManager?
+    /// The rule whose fields are being edited: its keystrokes make one undo step, not one each.
+    @ObservationIgnored private var editingRule: Rule.ID?
+
     /// Changes the rules as one undoable step (⌘Z puts the whole list back, ⇧⌘Z redoes).
-    func changeRules(_ action: String, undo: UndoManager?, _ change: (inout [Rule]) -> Void) {
+    /// `editing`: a field of this rule, typed in the editor; following edits of it join the step.
+    func changeRules(_ action: String, undo: UndoManager?, editing: Rule.ID? = nil, _ change: (inout [Rule]) -> Void) {
         let before = rules
         change(&rules)
-        if before != rules || before.map(\.id) != rules.map(\.id) { registerRestore(before, action, undo) }
+        guard before != rules || before.map(\.id) != rules.map(\.id) else { return }
+        let undo = undo ?? rulesUndo
+        if let editing, editing == editingRule, undo?.canUndo == true { return }  // the same edit going on
+        editingRule = editing
+        registerRestore(before, action, undo)
+    }
+
+    /// Edits the rule with this id where it is now, as one undoable step with the edits that follow.
+    func editRule(_ id: Rule.ID, _ rule: Rule, undo: UndoManager?) {
+        changeRules(String(localized: "Modifier la règle"), undo: undo, editing: id) { rules in
+            if let i = rules.firstIndex(where: { $0.id == id }) { rules[i] = rule }
+        }
     }
 
     private func registerRestore(_ old: [Rule], _ action: String, _ undo: UndoManager?) {
         guard let undo else { return }
         undo.registerUndo(withTarget: self) { model in
             let now = model.rules
+            model.editingRule = nil
             model.rules = old
             if let id = model.selectedRuleID, !old.contains(where: { $0.id == id }) { model.selectedRuleID = nil }
             model.registerRestore(now, action, undo)
@@ -679,9 +722,11 @@ final class AppModel {
                               suggestedName: suggestion?.match == nil ? suggestion?.name : nil)
         var at = rules.count
         if let match = suggestion?.match, !dated {  // filed by one of the rules: start from it, right after it
-            rule = match.rule
+            // As it is now, where it is now: the list may have changed since the file was filed or tested.
+            let now = rules.firstIndex { $0.id == match.rule.id }
+            rule = now.map { rules[$0] } ?? match.rule
             rule.name = String(localized: "\(rule.label) (variante)")
-            at = match.index + 1
+            at = now.map { $0 + 1 } ?? rules.count
         } else if let match = suggestion?.match {
             // Sorted by a classeur, whose inner rule takes any name: keep only where it files and
             // its prefix, with a name pattern drafted from this file. The subfolder stays the folder's.
@@ -735,14 +780,23 @@ final class AppModel {
     /// added or switched back on starts afresh: its files already there stay as they are.
     private static let watchedUntilKey = "watchedUntil"
     @ObservationIgnored private var heartbeat: Task<Void, Never>?
+    /// The folders of a readable configuration were watched once, catching up on what arrived
+    /// while the app was not running.
+    @ObservationIgnored private var caughtUp = false
 
     /// A folder that could not be watched (its disk not mounted) keeps the date it was last
     /// watched, so what arrived there since is caught up once it is.
     private func markWatched() {
+        // Folders unknown while the configuration can't be read: their dates are kept, not dropped.
+        guard configError == nil else { return }
         let now = Date()
         var dates = (UserDefaults.standard.dictionary(forKey: Self.watchedUntilKey) as? [String: Date] ?? [:])
             .filter { watchers[$0.key] != nil }
-        for (path, watcher) in watchers where watcher.isWatching { dates[path] = now }
+        // A disk ejected or a share dropped leaves its watcher open but blind: its date stays
+        // where it was, so what arrived there meanwhile is caught up when it comes back.
+        for (path, watcher) in watchers where watcher.isWatching && Volumes.missing(for: URL(fileURLWithPath: path)) == nil {
+            dates[path] = now
+        }
         UserDefaults.standard.set(dates, forKey: Self.watchedUntilKey)
     }
 
@@ -772,8 +826,10 @@ final class AppModel {
         let classeurs = settings.datedFolders.filter(\.enabled).map(\.url.path)
         let wanted = Set(inboxes + classeurs)
         let until = UserDefaults.standard.dictionary(forKey: Self.watchedUntilKey) as? [String: Date] ?? [:]
-        // Only at launch: later, a new watcher is a folder just added or switched on.
-        let launching = heartbeat == nil
+        // Only at launch: later, a new watcher is a folder just added or switched on. A launch
+        // with a configuration that can't be read lasts until it can: its folders then catch up.
+        let launching = !caughtUp
+        if configError == nil { caughtUp = true }
         for path in watchers.keys where !wanted.contains(path) { watchers[path] = nil }
         for path in wanted where watchers[path] == nil {
             let url = URL(fileURLWithPath: path)
@@ -814,12 +870,18 @@ final class AppModel {
 
     /// Relay folder: move as is; the destination's own watcher (if any) takes it from there.
     @discardableResult
-    private func pass(_ urls: [URL], to folder: URL) -> Int {
-        var moved = 0
+    private func pass(_ urls: [URL], to folder: URL) -> [URL] {
+        // Its destination on a disk or share not connected: they wait for it, rather than going
+        // into a folder made on the Mac under /Volumes, or failing once and never again.
+        if let volume = Volumes.missing(for: folder) {
+            relayWaiting[folder, default: []].append(contentsOf: urls)
+            notifyMissing(volume)
+            return []
+        }
+        var moved: [URL] = []
         for url in urls {
             do {
-                try Files.move(url, to: url.lastPathComponent, in: folder)
-                moved += 1
+                moved.append(try Files.move(url, to: url.lastPathComponent, in: folder))
             } catch {
                 log.error("Relais \(url.lastPathComponent, privacy: .public) : \(error.localizedDescription, privacy: .public)")
             }
@@ -907,7 +969,12 @@ final class AppModel {
         do {
             let fresh = try Rules.load()
             rulesError = nil
-            if fresh != rules { rules = fresh }  // == ignores ids: unchanged rules keep theirs
+            if fresh != rules {  // == ignores ids: unchanged rules keep theirs
+                rules = fresh
+                // Edited outside (an editor, `chezmoi apply`): undoing would put back a list that no longer is.
+                rulesUndo?.removeAllActions(withTarget: self)
+                editingRule = nil
+            }
         } catch {
             rulesError = String(localized: "rules.json illisible : \(error.localizedDescription)")
         }

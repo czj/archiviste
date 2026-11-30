@@ -214,7 +214,9 @@ public struct Rule: Codable, Equatable, Sendable, Identifiable {
         let ext = String(dotExt.dropFirst()).lowercased()
         let plain = !ext.isEmpty && ext.allSatisfy { $0.isASCII && ($0.isLetter || $0.isNumber) }
         let kind = NameMatch.Kind.allCases.first { $0.extensions.contains(ext) }
-        let match = NameMatch(words: words, atStart: true,
+        // Anchored only if the name starts with that word: not "2026-09-16 - Facture", "(1) Facture".
+        let first = words.first.map { String($0.prefix { $0 != " " }) }
+        let match = NameMatch(words: words, atStart: first.map { stem.hasPrefix($0) } ?? false,
                               extensions: plain ? kind?.extensions ?? [ext] : [])
         let pattern = match.pattern
         var rename = ""

@@ -32,6 +32,8 @@ struct RulesPane: View {
         .toolbar { toolbar }
         .focusedSceneValue(\.rules, commands)
         .focusedSceneValue(\.search, $searching)
+        .onAppear { model.rulesUndo = undo }
+        .onChange(of: undo) { _, now in model.rulesUndo = now }
         .task(id: model.pendingNewRule) {
             guard model.pendingNewRule else { return }
             model.pendingNewRule = false
@@ -184,11 +186,16 @@ struct RulesPane: View {
     // MARK: Detail
 
     @ViewBuilder private var detail: some View {
-        @Bindable var model = model
         if let i = selectedIndex {
-            RuleEditor(rule: $model.rules[i], position: i + 1, count: model.rules.count,
-                       move: { move(model.rules[i].id, by: $0) })
-                .id(model.rules[i].id)
+            let shown = model.rules[i]
+            // Bound to the rule, not to its place: a late write (a field left as the rule is
+            // deleted or moved) goes to it or nowhere, never to the rule now at that place.
+            let rule = Binding<Rule>(
+                get: { model.rules.first { $0.id == shown.id } ?? shown },
+                set: { model.editRule(shown.id, $0, undo: undo) })
+            RuleEditor(rule: rule, position: i + 1, count: model.rules.count,
+                       move: { move(shown.id, by: $0) })
+                .id(shown.id)
         } else {
             ContentUnavailableView {
                 Label("Aucune règle choisie", systemImage: "line.3.horizontal.decrease.circle")
@@ -489,7 +496,8 @@ private struct TesterPanel: View {
                 Image(systemName: "arrow.down").foregroundStyle(.secondary).frame(width: 26)
                 FileRow(name: match.name, detail: UserConfig.abbreviate(match.folder.path))
                 Button {
-                    model.selectedRuleID = model.rules.indices.contains(match.index) ? model.rules[match.index].id : nil
+                    // By id: the list may have been reordered since the test.
+                    model.selectedRuleID = model.rules.contains { $0.id == match.rule.id } ? match.rule.id : nil
                 } label: {
                     HStack(spacing: 8) {
                         RuleIcon(rule: match.rule, size: 20)
@@ -614,7 +622,7 @@ private struct RuleEditor: View {
                         .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(.separator))
                         .accessibilityLabel("Le texte contient")
                         .onChange(of: phrasesText) { _, text in
-                            let phrases = text.components(separatedBy: .newlines).filter { !$0.isEmpty }
+                            let phrases = Self.phrases(text)
                             if phrases != rule.contains { rule.contains = phrases }
                         }
                     Text("Majuscules et accents ignorés. PDF (scans compris), images, Word, Excel, PowerPoint, OpenDocument, Pages, Numbers, Keynote, fichiers texte.")
@@ -653,7 +661,7 @@ private struct RuleEditor: View {
                 Toggle("Préfixer par la date du document (AAAA-MM-JJ - …)", isOn: $rule.datePrefix)
                 TextField("Étiquettes du Finder", text: $tagsText, prompt: Text("ex. Factures, À payer"))
                     .onChange(of: tagsText) { _, text in
-                        let tags = text.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+                        let tags = Self.tags(text)
                         if tags != rule.tags { rule.tags = tags }
                     }
             } header: {
@@ -683,6 +691,20 @@ private struct RuleEditor: View {
             phrasesText = rule.contains.joined(separator: "\n")
             tagsText = rule.tags.joined(separator: ", ")
         }
+        // Changed from outside the fields (⌘Z, rules.json edited): show it, or the next keystroke
+        // would write the old text back.
+        .onChange(of: rule.contains) { _, now in
+            if Self.phrases(phrasesText) != now { phrasesText = now.joined(separator: "\n") }
+        }
+        .onChange(of: rule.tags) { _, now in
+            if Self.tags(tagsText) != now { tagsText = now.joined(separator: ", ") }
+        }
+    }
+
+    static func phrases(_ text: String) -> [String] { text.components(separatedBy: .newlines).filter { !$0.isEmpty } }
+
+    static func tags(_ text: String) -> [String] {
+        text.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
     }
 
     private var example: (name: String, folder: String) {

@@ -37,6 +37,8 @@ struct RuleNameEditor: View {
             }
             NameMatchesPreview(rule: rule)
         }
+        // Undone or edited in rules.json into a regex that words can't say: show it as such.
+        .onChange(of: rule.filename) { _, _ in if !advanced && rule.nameMatch == nil { advanced = true } }
         .confirmationDialog("Repartir de mots ?", isPresented: $confirmReset) {
             Button("Effacer l’expression", role: .destructive) {
                 rule.filename = ""

@@ -5,7 +5,7 @@ import Foundation
 /// writes it, and reads back most hand-written ones ("Facture.+Power UP", "^Releve_.+\.pdf$").
 /// Those it can't read (alternatives, character classes…) stay regexes, edited as such.
 public struct NameMatch: Equatable, Sendable {
-    /// Each word may hold spaces: "Power UP" also finds "Power_UP" and "Power-UP".
+    /// Each word may hold spaces: "Power UP" also finds "Power_UP", "Power.UP" and "Power-UP".
     public var words: [String] = []
     /// The first word starts the name.
     public var atStart = false
@@ -46,8 +46,9 @@ public struct NameMatch: Equatable, Sendable {
     // MARK: Writing
 
     static let separators = CharacterSet(charactersIn: " _-").union(.whitespacesAndNewlines)
-    /// Between the parts of one word: spaces, underscores, dashes or nothing ("Market Place" finds "marketplace").
-    static let gap = "[ _-]*"
+    /// Between the parts of one word: spaces, underscores, dots, dashes or nothing ("Market Place"
+    /// finds "marketplace", "Facture EDF" finds "Facture.EDF").
+    static let gap = "[ _.-]*"
 
     /// A word's parts: "Power-UP" and "Power UP" are the same word.
     static func parts(_ word: String) -> [String] {
@@ -121,7 +122,7 @@ public struct NameMatch: Equatable, Sendable {
                 flush()
             case "[":
                 // Only a gap between parts of a word, as this type writes it.
-                guard let g = ["[ _-]*", "[ _-]+", "[ _.-]+", "[_ -]+", "[-_ ]+"].first(where: { String(chars.prefix($0.count - 1)) == $0.dropFirst() })
+                guard let g = ["[ _.-]*", "[ _-]*", "[ _-]+", "[ _.-]+", "[_ -]+", "[-_ ]+"].first(where: { String(chars.prefix($0.count - 1)) == $0.dropFirst() })
                 else { return nil }
                 chars.removeFirst(g.count - 1)
                 current.append(" ")

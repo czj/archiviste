@@ -372,7 +372,7 @@ private func writePDF(_ lines: [String], to url: URL) throws {
 
 @Test func `nom en mots : l’expression écrite, puis relue`() {
     let m = NameMatch(words: ["Facture", "Power UP"], extensions: ["pdf"])
-    #expect(m.pattern == #"(?i)Facture.*Power[ _-]*UP.*\.pdf\z"#)
+    #expect(m.pattern == #"(?i)Facture.*Power[ _.-]*UP.*\.pdf\z"#)
     #expect(NameMatch(pattern: m.pattern) == m)
     let r = Rule(filename: m.pattern)
     #expect(r.matches(filename: "facture n°3 - power_up.PDF", text: nil))

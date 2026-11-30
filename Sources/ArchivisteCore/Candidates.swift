@@ -17,17 +17,25 @@ public struct Day: Comparable, Hashable, Sendable {
         self.init(y, m, d)
     }
 
-    public static func today(_ cal: Calendar = .current) -> Day { Day(Date(), cal) }
+    /// Gregorian whatever the calendar chosen in System Settings: a Buddhist or Japanese year,
+    /// or a Hebrew 13th month, is no date for a file name (and would not even make a Day).
+    public static var calendar: Calendar {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = .current
+        return cal
+    }
 
-    public init(_ date: Date, _ cal: Calendar = .current) {
+    public static func today(_ cal: Calendar = Day.calendar) -> Day { Day(Date(), cal) }
+
+    public init(_ date: Date, _ cal: Calendar = Day.calendar) {
         let c = cal.dateComponents([.year, .month, .day], from: date)
-        self = Day(c.year!, c.month!, c.day!)!
+        self = Day(c.year ?? 1970, c.month ?? 1, c.day ?? 1) ?? Day(1970, 1, 1)!
     }
 
     /// Midnight of this day.
-    public func date(_ cal: Calendar = .current) -> Date { cal.date(from: DateComponents(year: y, month: m, day: d))! }
+    public func date(_ cal: Calendar = Day.calendar) -> Date { cal.date(from: DateComponents(year: y, month: m, day: d))! }
 
-    public func adding(days n: Int, _ cal: Calendar = .current) -> Day {
+    public func adding(days n: Int, _ cal: Calendar = Day.calendar) -> Day {
         Day(cal.date(byAdding: .day, value: n, to: date(cal))!, cal)
     }
 
@@ -46,8 +54,10 @@ public struct Day: Comparable, Hashable, Sendable {
 
 /// Dates and amounts found in the text, offered to the model as closed choices.
 public enum Candidates {
-    static let months = ["janv": 1, "fevr": 2, "mars": 3, "avri": 4, "mai": 5, "juin": 6, "juil": 7,
-                         "aout": 8, "sept": 9, "octo": 10, "nove": 11, "dece": 12]
+    /// French months by their first four letters, and the usual abbreviations shorter than that
+    /// ("avr.", "fév.", "aoû.", as macOS writes them).
+    static let months = ["janv": 1, "fevr": 2, "fev": 2, "mars": 3, "avri": 4, "avr": 4, "mai": 5, "juin": 6,
+                         "juil": 7, "aout": 8, "aou": 8, "sept": 9, "octo": 10, "nove": 11, "dece": 12]
     /// English months by their first three letters ("Oct", "October", "Sept.").
     static let monthsEN = ["jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6, "jul": 7,
                            "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12]
