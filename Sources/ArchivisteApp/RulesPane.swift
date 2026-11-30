@@ -32,6 +32,7 @@ struct RulesPane: View {
         .toolbar { toolbar }
         .focusedSceneValue(\.rules, commands)
         .focusedSceneValue(\.search, $searching)
+        .onChange(of: undo, initial: true) { model.rulesUndo = $1 }  // every change to the rules goes there
         .task(id: model.pendingNewRule) {
             guard model.pendingNewRule else { return }
             model.pendingNewRule = false
@@ -85,7 +86,7 @@ struct RulesPane: View {
             switch sort {
             case .priority where query.isEmpty:
                 ForEach(shown, id: \.rule.id) { row($0.rule, rank: $0.rank) }
-                    .onMove { from, to in model.changeRules(String(localized: "Déplacer"), undo: undo) { $0.move(fromOffsets: from, toOffset: to) } }
+                    .onMove { from, to in model.changeRules(String(localized: "Déplacer")) { $0.move(fromOffsets: from, toOffset: to) } }
             case .priority, .name:
                 ForEach(shown, id: \.rule.id) { row($0.rule, rank: $0.rank) }
             case .folder:
@@ -184,11 +185,17 @@ struct RulesPane: View {
     // MARK: Detail
 
     @ViewBuilder private var detail: some View {
-        @Bindable var model = model
         if let i = selectedIndex {
-            RuleEditor(rule: $model.rules[i], position: i + 1, count: model.rules.count,
-                       move: { move(model.rules[i].id, by: $0) })
-                .id(model.rules[i].id)
+            let shown = model.rules[i]
+            // Bound to the rule, not to its place: a late write (a field left as the rule is
+            // deleted or moved) goes to it or nowhere, never to the rule now at that place.
+            let rule = Binding<Rule>(
+                get: { model.rules.indices.contains(i) && model.rules[i].id == shown.id ? model.rules[i]
+                       : model.rules.first { $0.id == shown.id } ?? shown },
+                set: { model.editRule(shown.id, $0) })
+            RuleEditor(rule: rule, position: i + 1, count: model.rules.count,
+                       move: { move(shown.id, by: $0) })
+                .id(shown.id)
         } else {
             ContentUnavailableView {
                 Label("Aucune règle choisie", systemImage: "line.3.horizontal.decrease.circle")
@@ -258,7 +265,7 @@ struct RulesPane: View {
     private func add() {
         let rule = Rule(name: String(localized: "Nouvelle règle"))
         let at = selectedIndex.map { $0 + 1 } ?? model.rules.count
-        model.changeRules(String(localized: "Nouvelle règle"), undo: undo) { $0.insert(rule, at: at) }
+        model.changeRules(String(localized: "Nouvelle règle")) { $0.insert(rule, at: at) }
         model.selectedRuleID = rule.id
         query = ""
     }
@@ -268,7 +275,7 @@ struct RulesPane: View {
         var copy = model.rules[i]
         copy.id = UUID()
         copy.name = String(localized: "\(copy.label) (copie)")
-        model.changeRules(String(localized: "Dupliquer"), undo: undo) { $0.insert(copy, at: i + 1) }
+        model.changeRules(String(localized: "Dupliquer")) { $0.insert(copy, at: i + 1) }
         model.selectedRuleID = copy.id
     }
 
@@ -277,7 +284,7 @@ struct RulesPane: View {
     /// Deletes and selects the next rule, so ⌫ ⌫ ⌫ walks down the list.
     private func delete(_ id: Rule.ID) {
         guard let i = model.rules.firstIndex(where: { $0.id == id }) else { return }
-        model.changeRules(String(localized: "Supprimer « \(model.rules[i].label) »"), undo: undo) { $0.remove(at: i) }
+        model.changeRules(String(localized: "Supprimer « \(model.rules[i].label) »")) { $0.remove(at: i) }
         if model.selectedRuleID == id {
             model.selectedRuleID = model.rules.indices.contains(i) ? model.rules[i].id : model.rules.last?.id
         }
@@ -285,12 +292,12 @@ struct RulesPane: View {
 
     private func toggle(_ id: Rule.ID) {
         guard let i = model.rules.firstIndex(where: { $0.id == id }) else { return }
-        model.changeRules(model.rules[i].enabled ? String(localized: "Désactiver") : String(localized: "Activer"), undo: undo) { $0[i].enabled.toggle() }
+        model.changeRules(model.rules[i].enabled ? String(localized: "Désactiver") : String(localized: "Activer")) { $0[i].enabled.toggle() }
     }
 
     private func move(_ id: Rule.ID, by step: Int) {
         guard let i = model.rules.firstIndex(where: { $0.id == id }), model.rules.indices.contains(i + step) else { return }
-        model.changeRules(step < 0 ? String(localized: "Monter") : String(localized: "Descendre"), undo: undo) { $0.swapAt(i, i + step) }
+        model.changeRules(step < 0 ? String(localized: "Monter") : String(localized: "Descendre")) { $0.swapAt(i, i + step) }
     }
 
     private func run(_ url: URL) {
@@ -446,7 +453,6 @@ struct RuleTest {
 
 private struct TesterPanel: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.undoManager) private var undo
     let tester: Tester
     let run: (URL) -> Void
 
@@ -489,7 +495,8 @@ private struct TesterPanel: View {
                 Image(systemName: "arrow.down").foregroundStyle(.secondary).frame(width: 26)
                 FileRow(name: match.name, detail: UserConfig.abbreviate(match.folder.path))
                 Button {
-                    model.selectedRuleID = model.rules.indices.contains(match.index) ? model.rules[match.index].id : nil
+                    // By id: the list may have been reordered since the test.
+                    model.selectedRuleID = model.rules.contains { $0.id == match.rule.id } ? match.rule.id : nil
                 } label: {
                     HStack(spacing: 8) {
                         RuleIcon(rule: match.rule, size: 20)
@@ -529,7 +536,7 @@ private struct TesterPanel: View {
                 }
             }
             Button(result.match == nil ? String(localized: "Créer une règle depuis ce fichier") : String(localized: "Créer une variante pour ce fichier")) {
-                model.makeRule(from: url, suggestion: result.match.map(Suggestion.init), undo: undo)
+                model.makeRule(from: url, suggestion: result.match.map(Suggestion.init))
             }
             .buttonStyle(.bordered)
         }
@@ -614,7 +621,7 @@ private struct RuleEditor: View {
                         .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(.separator))
                         .accessibilityLabel("Le texte contient")
                         .onChange(of: phrasesText) { _, text in
-                            let phrases = text.components(separatedBy: .newlines).filter { !$0.isEmpty }
+                            let phrases = Self.phrases(text)
                             if phrases != rule.contains { rule.contains = phrases }
                         }
                     Text("Majuscules et accents ignorés. PDF (scans compris), images, Word, Excel, PowerPoint, OpenDocument, Pages, Numbers, Keynote, fichiers texte.")
@@ -653,7 +660,7 @@ private struct RuleEditor: View {
                 Toggle("Préfixer par la date du document (AAAA-MM-JJ - …)", isOn: $rule.datePrefix)
                 TextField("Étiquettes du Finder", text: $tagsText, prompt: Text("ex. Factures, À payer"))
                     .onChange(of: tagsText) { _, text in
-                        let tags = text.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+                        let tags = text.commaList
                         if tags != rule.tags { rule.tags = tags }
                     }
             } header: {
@@ -683,7 +690,18 @@ private struct RuleEditor: View {
             phrasesText = rule.contains.joined(separator: "\n")
             tagsText = rule.tags.joined(separator: ", ")
         }
+        .onDisappear { model.endRuleEdit() }
+        // Changed from outside the fields (⌘Z, rules.json edited): show it, or the next keystroke
+        // would write the old text back.
+        .onChange(of: rule.contains) { _, now in
+            if Self.phrases(phrasesText) != now { phrasesText = now.joined(separator: "\n") }
+        }
+        .onChange(of: rule.tags) { _, now in
+            if tagsText.commaList != now { tagsText = now.joined(separator: ", ") }
+        }
     }
+
+    static func phrases(_ text: String) -> [String] { text.components(separatedBy: .newlines).filter { !$0.isEmpty } }
 
     private var example: (name: String, folder: String) {
         let sample = UserConfig.expand("~/Downloads/facture_2026_1185.pdf")

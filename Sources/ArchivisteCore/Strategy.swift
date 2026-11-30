@@ -222,7 +222,10 @@ extension Naming {
         guard !parts.isEmpty else { return out }
         let head = parts.removeFirst()
         if let t = types.sorted(by: { $0.count > $1.count })
-            .first(where: { head.lowercased().hasPrefix($0.lowercased()) }) {
+            .first(where: { t in  // a whole word: "Factures Amazon" is not "Facture" + "s Amazon"
+                let h = head.lowercased(), t = t.lowercased()
+                return h == t || h.hasPrefix(t + " ")
+            }) {
             out["type"] = t
             let rest = String(head.dropFirst(t.count)).trimmingCharacters(in: .whitespaces)
             if !rest.isEmpty { out["issuer"] = rest }

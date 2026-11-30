@@ -2,6 +2,48 @@
 
 Les versions précédentes sont décrites sur la [page des versions](https://github.com/czj/archiviste/releases).
 
+## Non publié
+
+### Corrections
+
+- **Annuler dans la page Règles** : ⌘Z annulait aussi, sans le dire, les modifications faites
+  dans l'éditeur depuis, et pouvait faire disparaître une règle créée depuis une carte.
+  Chaque modification compte maintenant comme une étape (« Annuler Modifier la règle »), et
+  les champs affichent ce que l'annulation remet.
+- **Modifier une règle juste avant de la supprimer ou de la déplacer** n'écrit plus dans la
+  règle voisine.
+- **Testeur de règles** : le lien vers la règle trouvée et « Créer une variante » visent la
+  bonne règle, même après avoir réordonné la liste.
+- **Renommer seulement la casse** (`facture.PDF` → `Facture.pdf`) ne donne plus
+  `Facture - 1.pdf` et ne fait plus de copie de sauvegarde inutile.
+- **Règle créée depuis un fichier daté** (`2026-09-16 - Facture EDF.pdf`, `(1) Facture.pdf`) :
+  elle reprend maintenant ce fichier.
+- **Règles en mots** : « Facture EDF » trouve aussi `Facture.EDF.pdf`, et une expression
+  `Facture[ _.-]+EDF` modifiée en mots garde le point.
+- **Disque éjecté ou partage perdu pendant que l'app tourne** : les fichiers arrivés
+  entre-temps sont repris à son retour. Avant, ils passaient pour déjà présents.
+- **Dossier relais vers un disque absent** : les fichiers attendent le disque au lieu
+  d'échouer une fois pour toutes (ou de partir dans un dossier créé sur le Mac).
+- **Configuration illisible au démarrage** : les fichiers arrivés pendant que l'app était
+  fermée sont repris une fois le fichier corrigé.
+- **« Ranger maintenant »** ne retient plus les fichiers qu'un dossier relais vient de
+  transmettre : ils sont rangés comme à leur arrivée.
+- **« Annuler » d'une notification** marche encore après avoir corrigé le nom dans la fenêtre.
+- **Calendrier du Mac autre que grégorien** (bouddhiste, japonais, hébraïque) : les dates des
+  noms restent grégoriennes, et l'app ne plante plus certains jours.
+- **Dates abrégées** : « 12 avr. 2026 », « 3 fév. 2026 » et « 15 aoû. 2026 » sont reconnues.
+- **Photos d'un appareil jamais mis à l'heure** : plus de nom en `0000-00-00`.
+- **OCR sur un Mac virtuel** (ou sans accès au moteur neuronal) : quand la reconnaissance
+  précise de Vision ne peut pas se charger, Archiviste passe à la rapide au lieu de ne rien lire.
+- **Ménage du dossier des originaux** (option « Mettre à la corbeille… ») : un document
+  Pages, Numbers ou Keynote part en entier, jamais en morceaux. Un dossier caché (`.git`) est
+  laissé tel quel, et un dossier vidé va à la corbeille au lieu d'être supprimé.
+- **Réglages** : « Mes noms » affiche les noms remis par « Revenir à config.json » (avant, la
+  frappe suivante rétablissait les anciens). Un délai écrit à la main dans `config.json`
+  s'affiche au lieu d'un menu vide.
+- **Commande** : `archiviste a.pdf b.pdf` sans `--rename` propose des noms sans renommer,
+  et une erreur pendant `--rename` donne un code de sortie 2.
+
 ## 1.2.0 — 29 novembre 2026
 
 ### Nouveautés

@@ -1,3 +1,4 @@
+import Darwin
 import Foundation
 
 /// Renaming with backups, and the backup folder housekeeping.
@@ -23,8 +24,9 @@ public enum Files {
     /// and mark it as handled; returns the final URL.
     @discardableResult
     public static func rename(_ url: URL, to newName: String, in folder: URL? = nil, backupDir: URL) throws -> URL {
-        // A pure move (same name) loses nothing: no copy, which would double every big file a rule files.
-        if newName != url.lastPathComponent {
+        // A pure move (same name, or only its case: "Scan.PDF" → "Scan.pdf") loses nothing: no copy,
+        // which would double every big file a rule files. The original name is in the mark anyway.
+        if newName.compare(url.lastPathComponent, options: .caseInsensitive) != .orderedSame {
             try fm.createDirectory(at: backupDir, withIntermediateDirectories: true)
             try fm.copyItem(at: url, to: uniqueURL(backupDir.appendingPathComponent(backupName(url.lastPathComponent))))
         }
@@ -42,6 +44,19 @@ public enum Files {
         try fm.createDirectory(at: dir, withIntermediateDirectories: true)
         let target = dir.appendingPathComponent(newName)
         if target.standardizedFileURL == url.standardizedFileURL { return url }  // already there: not "x - 1"
+        // The same file under another case or Unicode form ("facture.PDF" → "Facture.pdf"): the
+        // disk ignores the difference, so the name looks taken by the file itself. Just rename it.
+        // (The same path ignoring case only: another hard link to the file is another name, kept.)
+        if target.path.compare(url.path, options: .caseInsensitive) == .orderedSame,
+           let me = FileIdentity(url), FileIdentity(target) == me {
+            if target.lastPathComponent == url.lastPathComponent { return url }  // same name, canonically
+            // rename(2) itself, not FileManager, which can answer "already exists" for the file itself.
+            guard Darwin.rename(url.path, target.path) == 0 else {
+                throw CocoaError(.fileWriteUnknown, userInfo: [NSFilePathErrorKey: target.path,
+                    NSUnderlyingErrorKey: POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO)])
+            }
+            return target
+        }
         let final = uniqueURL(target)
         try fm.moveItem(at: url, to: final)
         return final
@@ -103,8 +118,14 @@ public enum Files {
             var files: [URL] = []
             for name in names {
                 let url = dir.appendingPathComponent(name)
-                let v = try? url.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
-                if v?.isDirectory == true && v?.isSymbolicLink != true { walk(url) } else { files.append(url) }
+                let v = try? url.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey, .isPackageKey])
+                // A package (.pages, .rtfd, .app) is one document: trashed whole, never in pieces.
+                // A hidden folder (.git) is not the user's filing: left alone.
+                if v?.isDirectory == true && v?.isSymbolicLink != true && v?.isPackage != true {
+                    if !name.hasPrefix(".") { walk(url) }
+                } else {
+                    files.append(url)
+                }
             }
             let isRoot = dir.standardizedFileURL.path == base
             for url in files {
@@ -117,12 +138,17 @@ public enum Files {
             }
             guard !isRoot else { return }
             // Empty = nothing left but hidden files (.DS_Store), counting dry-run "removals".
+            // A hidden folder or a recent hidden file (.git, .env) is something: the folder stays.
             let gone = Set(trashed.map { $0.pyRStrip("/") })
-            let left = ((try? fm.contentsOfDirectory(atPath: dir.path)) ?? []).filter {
-                !$0.hasPrefix(".") && !gone.contains(rel(dir.appendingPathComponent($0)))
+            let left = ((try? fm.contentsOfDirectory(atPath: dir.path)) ?? []).filter { name in
+                let url = dir.appendingPathComponent(name)
+                guard name.hasPrefix(".") else { return !gone.contains(rel(url)) }
+                let v = try? url.resourceValues(forKeys: [.isRegularFileKey])
+                return v?.isRegularFile != true || !old(url) && !Config.isSystemFile(name)
             }
             if left.isEmpty && (emptied.contains(dir.standardizedFileURL.path) || old(dir)) {
-                if !dryRun { try? fm.removeItem(at: dir) }  // only hidden files remain
+                // To the Trash, as the files: whatever hidden file remains can still be got back.
+                if !dryRun { _ = try? fm.trashItem(at: dir, resultingItemURL: nil) }
                 trashed.append(rel(dir) + "/")
                 emptied.insert(dir.deletingLastPathComponent().standardizedFileURL.path)
             }

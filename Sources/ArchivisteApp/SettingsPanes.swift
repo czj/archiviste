@@ -78,8 +78,13 @@ struct GeneralPane: View {
                 TextField("Mes noms", text: $myNamesText, prompt: Text("ex. Camille Martin, Martin Conseil"))
                     .onAppear { myNamesText = model.settings.myNames.joined(separator: ", ") }
                     .onChange(of: myNamesText) { _, text in
-                        model.settings.myNames = text.split(separator: ",")
-                            .map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+                        let names = text.commaList
+                        if names != model.settings.myNames { model.settings.myNames = names }
+                    }
+                    // Changed elsewhere ("Revenir à config.json", config.json edited): show it, or the
+                    // next keystroke would write the old names back.
+                    .onChange(of: model.settings.myNames) { _, now in
+                        if myNamesText.commaList != now { myNamesText = now.joined(separator: ", ") }
                     }
             } footer: {
                 Text("Vous-même et vos sociétés, séparés par des virgules. Sur vos documents, vous êtes le destinataire : ces noms ne sont jamais pris pour l’émetteur.")
@@ -137,7 +142,6 @@ struct GeneralPane: View {
             }
         }
         .formStyle(.grouped)
-
     }
 }
 
@@ -155,18 +159,10 @@ struct CleanupPane: View {
                         Button("Changer…", action: chooseBackupDir)
                     }
                 }
-                Picker("Supprimer les sauvegardes après", selection: $model.settings.backupMaxAgeDays) {
-                    Text("6 mois").tag(180)
-                    Text("1 an").tag(365)
-                    Text("Jamais").tag(0)
-                }
-                Picker("Mettre à la corbeille les autres fichiers après", selection: $model.settings.expireMaxAgeDays) {
-                    Text("Jamais").tag(0)
-                    Text("6 mois").tag(180)
-                    Text("1 an").tag(365)
-                    Text("18 mois").tag(548)
-                    Text("2 ans").tag(730)
-                }
+                Self.delayPicker("Supprimer les sauvegardes après", $model.settings.backupMaxAgeDays,
+                                 [("6 mois", 180), ("1 an", 365), ("Jamais", 0)])
+                Self.delayPicker("Mettre à la corbeille les autres fichiers après", $model.settings.expireMaxAgeDays,
+                                 [("Jamais", 0), ("6 mois", 180), ("1 an", 365), ("18 mois", 548), ("2 ans", 730)])
             } footer: {
                 Text("Chaque original est copié sous le nom « RENAME BACKUP <date> - … » avant d’être renommé. Les autres fichiers de ce dossier (rangés là à la main) peuvent aussi être mis à la corbeille après un temps, d’après leur date d’ajout.")
                     .font(.subheadline).foregroundStyle(.secondary)
@@ -180,6 +176,18 @@ struct CleanupPane: View {
             }
         }
         .formStyle(.grouped)
+    }
+
+    /// Delays in days; one written by hand in config.json, none of the presets, is shown as it
+    /// is rather than as a blank.
+    static func delayPicker(_ title: LocalizedStringKey, _ days: Binding<Int>,
+                            _ presets: [(label: LocalizedStringKey, days: Int)]) -> some View {
+        Picker(title, selection: days) {
+            ForEach(presets.indices, id: \.self) { i in Text(presets[i].label).tag(presets[i].days) }
+            if !presets.contains(where: { $0.days == days.wrappedValue }) {
+                Text("\(days.wrappedValue) jours").tag(days.wrappedValue)
+            }
+        }
     }
 
     private func chooseBackupDir() {

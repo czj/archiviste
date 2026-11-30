@@ -1,6 +1,7 @@
 import CoreServices
 import Foundation
 import ImageIO
+import OSLog
 import PDFKit
 import Synchronization
 import UniformTypeIdentifiers
@@ -122,7 +123,18 @@ public enum Extractor {
         request.recognitionLevel = .accurate
         request.recognitionLanguages = ["fr-FR", "en-US", "de-DE", "es-ES", "it-IT"].map { Locale.Language(identifier: $0) }
         request.usesLanguageCorrection = true
-        guard let observations = try? await request.perform(on: image) else { return nil }
+        let observations: [RecognizedTextObservation]
+        do {
+            observations = try await request.perform(on: image)
+        } catch {
+            // The accurate model can fail to load where the Neural Engine is out of reach (a
+            // virtual Mac: "e5rt_e5_compiler_compile call failed"). The fast one still reads.
+            Logger(subsystem: "com.github.czj.archiviste", category: "ocr")
+                .error("OCR précis indisponible, OCR rapide : \(error.localizedDescription, privacy: .public)")
+            request.recognitionLevel = .fast
+            guard let fast = try? await request.perform(on: image) else { return nil }
+            observations = fast
+        }
         return observations.compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
     }
 
@@ -134,8 +146,10 @@ public enum Extractor {
         let exif = props[kCGImagePropertyExifDictionary] as? [CFString: Any] ?? [:]
         let tiff = props[kCGImagePropertyTIFFDictionary] as? [CFString: Any] ?? [:]
         for raw in [exif[kCGImagePropertyExifDateTimeOriginal], tiff[kCGImagePropertyTIFFDateTime]] {
-            if let s = raw as? String, let m = exifDate.first(s) {
-                return (1...3).map { m.group($0, in: s)! }.joined(separator: "-")
+            // "0000:00:00 00:00:00": a camera whose clock was never set. Not a date.
+            if let s = raw as? String, let m = exifDate.first(s),
+               case let n = (1...3).map({ Int(m.group($0, in: s)!) ?? 0 }), let day = Day(n[0], n[1], n[2]), day.y >= 1900 {
+                return day.iso
             }
         }
         if let item = MDItemCreateWithURL(nil, url as CFURL),

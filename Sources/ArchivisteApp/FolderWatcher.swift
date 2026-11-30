@@ -25,7 +25,8 @@ final class FolderWatcher {
     static let giveUpAfter: TimeInterval = 600
 
     /// Whether the folder is watched: false when it could not be opened (on a disk or a share
-    /// not mounted yet), and the owner makes a new watcher once it is.
+    /// not mounted yet) or is gone (its disk ejected, the folder deleted), and the owner makes a
+    /// new watcher once it is back.
     var isWatching: Bool { source != nil }
 
     /// `since`: when this folder was last watched. Files added after it (while the app was not
@@ -47,8 +48,19 @@ final class FolderWatcher {
             return
         }
         // Dispatch sources predate Swift concurrency; the handler runs on the main queue.
-        let src = DispatchSource.makeFileSystemObjectSource(fileDescriptor: fd, eventMask: [.write, .rename], queue: .main)
-        src.setEventHandler { [weak self] in MainActor.assumeIsolated { self?.scan() } }
+        let src = DispatchSource.makeFileSystemObjectSource(fileDescriptor: fd, eventMask: [.write, .rename, .delete, .revoke],
+                                                            queue: .main)
+        src.setEventHandler { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self, let source = self.source else { return }
+                if source.data.isDisjoint(with: [.delete, .revoke]) {
+                    self.scan()
+                } else {  // blind from now on: say so, rather than look watched
+                    source.cancel()
+                    self.source = nil
+                }
+            }
+        }
         src.setCancelHandler { close(fd) }
         src.resume()
         source = src

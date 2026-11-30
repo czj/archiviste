@@ -281,3 +281,55 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
     try write("x", movie)
     #expect(await RuleText.reading(movie).source == .unsupported)
 }
+
+// MARK: Fixes after 1.2.0
+
+@Test func `renommer seulement la casse : pas de « - 1 »`() throws {
+    let dir = try tempDir()
+    defer { try? FileManager.default.removeItem(at: dir) }
+    let file = dir.appendingPathComponent("facture edf.PDF")
+    try write("x", file)
+    let moved = try Files.move(file, to: "Facture EDF.pdf")
+    #expect(moved.lastPathComponent == "Facture EDF.pdf")
+    #expect(try FileManager.default.contentsOfDirectory(atPath: dir.path) == ["Facture EDF.pdf"])
+    // Another hard link to the same file, under another name: a name taken, not the file renamed.
+    try FileManager.default.linkItem(at: moved, to: dir.appendingPathComponent("Autre.pdf"))
+    #expect(try Files.move(moved, to: "Autre.pdf").lastPathComponent == "Autre - 1.pdf")
+}
+
+@Test func `règle tirée d’un fichier daté : elle le reprend`() {
+    for name in ["2026-09-16 - Facture EDF.pdf", "(1) Facture.pdf", "_Facture.pdf"] {
+        let d = Rule.draft(from: name)
+        #expect(d.nameMatch?.atStart == false, "\(name)")
+        #expect(d.matches(filename: name, text: nil), "\(name) → \(d.filename)")
+    }
+    #expect(Rule.draft(from: "Facture_EDF_10260541684.pdf").nameMatch?.atStart == true)
+}
+
+@Test func `mots : le point sépare aussi les morceaux d’un mot`() {
+    let r = Rule(filename: NameMatch(words: ["Facture EDF"]).pattern)
+    #expect(r.matches(filename: "Facture.EDF.pdf", text: nil))
+    #expect(NameMatch(pattern: #"Facture[ _.-]+EDF"#)?.pattern == #"(?i)Facture[ _.-]*EDF"#)
+}
+
+@Test func `mois abrégés en français : avr., fév., aoû.`() {
+    #expect(Candidates.month("avr") == 4)
+    #expect(Candidates.month("fév") == 2)
+    #expect(Candidates.month("aoû") == 8)
+}
+
+@Test func `jour : grégorien quel que soit le calendrier du Mac`() {
+    let noon = Date(timeIntervalSince1970: 1_795_000_000)  // 2026-11-18
+    #expect(Day.calendar.identifier == .gregorian)
+    #expect(Day(noon).y == 2026)
+    #expect(Day(noon, Calendar(identifier: .buddhist)).y == 2569)  // what `.current` would give there
+}
+
+@Test func `rules.json relu : chaque règle garde son id`() {
+    let old = [Rule(name: "A", filename: "a"), Rule(name: "B", filename: "b"), Rule(name: "C", filename: "c")]
+    var fresh = [old[2], old[0], old[1]].map { var r = $0; r.id = UUID(); return r }  // moved, as read from disk
+    fresh[2].folder = "~/B"  // B edited
+    let kept = fresh.carryingIDs(from: old)
+    #expect(kept.map(\.id) == [old[2].id, old[0].id, old[1].id])
+    #expect([Rule(name: "D", filename: "d")].carryingIDs(from: []).count == 1)  // a new rule: a new id
+}

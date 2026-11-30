@@ -214,7 +214,9 @@ public struct Rule: Codable, Equatable, Sendable, Identifiable {
         let ext = String(dotExt.dropFirst()).lowercased()
         let plain = !ext.isEmpty && ext.allSatisfy { $0.isASCII && ($0.isLetter || $0.isNumber) }
         let kind = NameMatch.Kind.allCases.first { $0.extensions.contains(ext) }
-        let match = NameMatch(words: words, atStart: true,
+        // Anchored only if the name starts with that word: not "2026-09-16 - Facture", "(1) Facture".
+        let first = words.first.flatMap { NameMatch.parts($0).first }
+        let match = NameMatch(words: words, atStart: first.map { stem.hasPrefix($0) } ?? false,
                               extensions: plain ? kind?.extensions ?? [ext] : [])
         let pattern = match.pattern
         var rename = ""
@@ -561,5 +563,19 @@ public enum RuleText {
         }
         p.waitUntilExit()
         return data.isEmpty ? nil : data.prefix(maxText)
+    }
+}
+
+extension [Rule] {
+    /// These rules (read again from rules.json, which keeps no ids) with the ids of `old`: a rule
+    /// unchanged keeps its own, wherever it moved; the edited ones take those left, in order (one
+    /// rule edited by hand keeps its id).
+    public func carryingIDs(from old: [Rule]) -> [Rule] {
+        var result = self, unused = old, edited: [Int] = []
+        for (i, rule) in enumerated() {
+            if let j = unused.firstIndex(of: rule) { result[i].id = unused.remove(at: j).id } else { edited.append(i) }
+        }
+        for (i, rule) in zip(edited, unused) { result[i].id = rule.id }
+        return result
     }
 }
