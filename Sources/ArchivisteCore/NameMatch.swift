@@ -122,7 +122,7 @@ public struct NameMatch: Equatable, Sendable {
                 flush()
             case "[":
                 // Only a gap between parts of a word, as this type writes it.
-                guard let g = ["[ _.-]*", "[ _-]*", "[ _-]+", "[ _.-]+", "[_ -]+", "[-_ ]+"].first(where: { String(chars.prefix($0.count - 1)) == $0.dropFirst() })
+                guard let g = [Self.gap, "[ _-]*", "[ _-]+", "[ _.-]+", "[_ -]+", "[-_ ]+"].first(where: { String(chars.prefix($0.count - 1)) == $0.dropFirst() })
                 else { return nil }
                 chars.removeFirst(g.count - 1)
                 current.append(" ")

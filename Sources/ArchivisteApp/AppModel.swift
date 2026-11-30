@@ -108,7 +108,8 @@ final class AppModel {
         }
     }
     /// Filing rules (rules.json), tried before the model; the Rules tab edits them.
-    var rules: [Rule] = [] {
+    /// Changed only through `changeRules` and `editRule` (undo) or a reload.
+    private(set) var rules: [Rule] = [] {
         didSet {
             guard rules != oldValue, loaded, rulesError == nil else { return }
             do { try Rules.save(rules) } catch { rulesError = String(localized: "Enregistrement impossible : \(error.localizedDescription)") }
@@ -131,8 +132,6 @@ final class AppModel {
     @ObservationIgnored private let log = Logger(subsystem: "com.github.czj.archiviste", category: "app")
     /// Files a rule files to a disk or a share that is not connected: they wait for it.
     @ObservationIgnored private var waitingForVolume: [Item] = []
-    /// What relay folders could not pass on (destination → files), for the same reason.
-    @ObservationIgnored private var relayWaiting: [URL: [URL]] = [:]
     /// Volumes already said to be missing (once each, until they come back).
     @ObservationIgnored private var missingVolumes: Set<String> = []
     @ObservationIgnored private var mountObserver: (any NSObjectProtocol)?
@@ -270,14 +269,9 @@ final class AppModel {
             // 1. Relay folders (a scanner's inbox): their files join the folder they feed, as on arrival.
             // Their destination's watcher takes them as arrivals: not proposed here as well (it
             // would then drop them as already queued, and they would only be filed if kept here).
-            var relayed = Set<String>()
-            for folder in folders {
-                if let relay = folder.relay {
-                    let moved = pass(await Self.files(in: folder.url), to: relay)
-                    scan.relayed += moved.count
-                    relayed.formUnion(moved.map { $0.standardizedFileURL.path })
-                }
-            }
+            let moved = await passRelays()
+            scan.relayed += moved.count
+            let relayed = Set(moved.map { $0.standardizedFileURL.path })
             // 2. Watched folders: the rules.
             for folder in folders where folder.relay == nil {
                 for url in await Self.files(in: folder.url) where !relayed.contains(url.standardizedFileURL.path) {
@@ -582,13 +576,7 @@ final class AppModel {
 
     private func volumesChanged(mounted volume: URL?) {
         missingVolumes = missingVolumes.filter { Volumes.missing(for: URL(fileURLWithPath: "/Volumes/" + $0)) != nil }
-        if !relayWaiting.isEmpty {  // relay folders whose destination was not there: passed on now if it is
-            let waiting = relayWaiting
-            relayWaiting.removeAll()
-            for (folder, urls) in waiting {
-                pass(urls.filter { FileManager.default.fileExists(atPath: $0.path) }, to: folder)
-            }
-        }
+        Task { await passRelays() }  // what waited for this disk in relay folders
         // Watched folders on a disk or share that was not there when they were set up, or on the
         // volume just mounted (a watcher kept from before it was ejected sees nothing any more):
         // watched afresh, catching up on what arrived meanwhile.
@@ -675,9 +663,9 @@ final class AppModel {
     /// "Ranger maintenant" found files to file: Tout ranger (⌘↩) can run.
     var canTidyAll: Bool { tidyScan != nil && tidyItems.contains { $0.phase == .proposed } && !tidyItems.contains { $0.phase.isPending } }
 
-    /// The Rules window's undo manager, for changes made from elsewhere (a card, the history):
-    /// each step puts the whole list back, so every change must be one of them, or undoing an
-    /// earlier one would silently drop it.
+    /// The Rules window's undo manager, where every change to the rules goes, made there or
+    /// elsewhere (a card, the history): each step puts the whole list back, so a change left out
+    /// would be silently dropped by undoing an earlier one.
     @ObservationIgnored var rulesUndo: UndoManager?
     /// The rule whose fields are being edited: its keystrokes make one undo step, not one each.
     @ObservationIgnored private var editingRule: Rule.ID?
@@ -686,32 +674,33 @@ final class AppModel {
     func endRuleEdit() { editingRule = nil }
 
     /// Changes the rules as one undoable step (⌘Z puts the whole list back, ⇧⌘Z redoes).
-    /// `editing`: a field of this rule, typed in the editor; following edits of it join the step.
-    func changeRules(_ action: String, undo: UndoManager?, editing: Rule.ID? = nil, _ change: (inout [Rule]) -> Void) {
+    func changeRules(_ action: String, _ change: (inout [Rule]) -> Void) {
         let before = rules
         change(&rules)
         guard before != rules || before.map(\.id) != rules.map(\.id) else { return }
-        let undo = undo ?? rulesUndo
-        if let editing, editing == editingRule, undo?.canUndo == true { return }  // the same edit going on
-        editingRule = editing
-        registerRestore(before, action, undo)
+        editingRule = nil
+        registerRestore(before, action)
     }
 
-    /// Edits the rule with this id where it is now, as one undoable step with the edits that follow.
-    func editRule(_ id: Rule.ID, _ rule: Rule, undo: UndoManager?) {
-        changeRules(String(localized: "Modifier la règle"), undo: undo, editing: id) { rules in
-            if let i = rules.firstIndex(where: { $0.id == id }) { rules[i] = rule }
-        }
+    /// Edits the rule with this id where it is now (gone: nothing). Typed in the editor, field
+    /// after field: one undoable step until another change or another rule.
+    func editRule(_ id: Rule.ID, _ rule: Rule) {
+        guard let i = rules.firstIndex(where: { $0.id == id }), rules[i] != rule else { return }
+        let before = rules
+        rules[i] = rule
+        if editingRule == id, rulesUndo?.canUndo == true { return }  // the same edit going on
+        editingRule = id
+        registerRestore(before, String(localized: "Modifier la règle"))
     }
 
-    private func registerRestore(_ old: [Rule], _ action: String, _ undo: UndoManager?) {
-        guard let undo else { return }
+    private func registerRestore(_ old: [Rule], _ action: String) {
+        guard let undo = rulesUndo else { return }
         undo.registerUndo(withTarget: self) { model in
             let now = model.rules
             model.editingRule = nil
             model.rules = old
             if let id = model.selectedRuleID, !old.contains(where: { $0.id == id }) { model.selectedRuleID = nil }
-            model.registerRestore(now, action, undo)
+            model.registerRestore(now, action)
         }
         undo.setActionName(action)
     }
@@ -719,8 +708,7 @@ final class AppModel {
     /// A new rule drafted from a file ("files named like this go there, named so"), selected in the
     /// Rules window with the file under test, for the user to adjust.
     /// `dated`: the suggestion comes from "Classement par date", not from one of the rules.
-    func makeRule(from url: URL, suggestion: Suggestion? = nil, originalName: String? = nil, dated: Bool = false,
-                  undo: UndoManager? = nil) {
+    func makeRule(from url: URL, suggestion: Suggestion? = nil, originalName: String? = nil, dated: Bool = false) {
         var rule = Rule.draft(from: originalName ?? Marker.originalName(url) ?? url.lastPathComponent,
                               suggestedName: suggestion?.match == nil ? suggestion?.name : nil)
         var at = rules.count
@@ -737,7 +725,7 @@ final class AppModel {
             rule.datePrefix = match.rule.datePrefix
         }
         rule.id = UUID()
-        changeRules(String(localized: "Nouvelle règle"), undo: undo) { $0.insert(rule, at: min(at, $0.count)) }
+        changeRules(String(localized: "Nouvelle règle")) { $0.insert(rule, at: min(at, $0.count)) }
         selectedRuleID = rule.id
         pendingTest = url
         section = .rules
@@ -783,25 +771,16 @@ final class AppModel {
     /// added or switched back on starts afresh: its files already there stay as they are.
     private static let watchedUntilKey = "watchedUntil"
     @ObservationIgnored private var heartbeat: Task<Void, Never>?
-    /// The folders of a readable configuration were watched once, catching up on what arrived
-    /// while the app was not running.
-    @ObservationIgnored private var caughtUp = false
     /// config.json and config.local.json could be read (`configError` also tells a failed write).
     @ObservationIgnored private var configReadable = true
 
     /// A folder that could not be watched (its disk not mounted) keeps the date it was last
     /// watched, so what arrived there since is caught up once it is.
     private func markWatched() {
-        // Folders unknown while the configuration can't be read: their dates are kept, not dropped.
-        guard configReadable else { return }
         let now = Date()
         var dates = (UserDefaults.standard.dictionary(forKey: Self.watchedUntilKey) as? [String: Date] ?? [:])
             .filter { watchers[$0.key] != nil }
-        // A disk ejected or a share dropped leaves its watcher open but blind: its date stays
-        // where it was, so what arrived there meanwhile is caught up when it comes back.
-        for (path, watcher) in watchers where watcher.isWatching && Volumes.missing(for: URL(fileURLWithPath: path)) == nil {
-            dates[path] = now
-        }
+        for (path, watcher) in watchers where watcher.isWatching { dates[path] = now }
         UserDefaults.standard.set(dates, forKey: Self.watchedUntilKey)
     }
 
@@ -827,14 +806,15 @@ final class AppModel {
 
     /// `catchingUp`: folders watched again once their disk is mounted, which catch up like at launch.
     private func syncWatchers(catchingUp: Set<String> = []) {
+        // Not with the default (empty) settings of a configuration that can't be read: every
+        // folder's "watched until" would be dropped, and its catch-up lost once the file is fixed.
+        guard configReadable else { return }
         let inboxes = settings.watchedFolders.filter(\.enabled).map(\.url.path)
         let classeurs = settings.datedFolders.filter(\.enabled).map(\.url.path)
         let wanted = Set(inboxes + classeurs)
         let until = UserDefaults.standard.dictionary(forKey: Self.watchedUntilKey) as? [String: Date] ?? [:]
-        // Only at launch: later, a new watcher is a folder just added or switched on. A launch
-        // with a configuration that can't be read lasts until it can: its folders then catch up.
-        let launching = !caughtUp
-        if configReadable { caughtUp = true }
+        // Only at launch: later, a new watcher is a folder just added or switched on.
+        let launching = heartbeat == nil
         for path in watchers.keys where !wanted.contains(path) { watchers[path] = nil }
         for path in wanted where watchers[path] == nil {
             let url = URL(fileURLWithPath: path)
@@ -873,15 +853,23 @@ final class AppModel {
         }
     }
 
+    /// Everything in the relay folders, passed on (where their destination is there).
+    @discardableResult
+    private func passRelays() async -> [URL] {
+        var moved: [URL] = []
+        for folder in settings.watchedFolders where folder.enabled {
+            if let relay = folder.relay { moved += pass(await Self.files(in: folder.url), to: relay) }
+        }
+        return moved
+    }
+
     /// Relay folder: move as is; the destination's own watcher (if any) takes it from there.
     @discardableResult
     private func pass(_ urls: [URL], to folder: URL) -> [URL] {
-        // Its destination on a disk or share not connected: they wait for it, rather than going
-        // into a folder made on the Mac under /Volumes, or failing once and never again.
+        // Its destination on a disk or share not connected: they stay in the relay folder, rather
+        // than go into a folder made on the Mac under /Volumes; `passRelays` retries at the next mount.
         if let volume = Volumes.missing(for: folder) {
-            let waiting = relayWaiting[folder] ?? []
-            relayWaiting[folder] = waiting + urls.filter { !waiting.contains($0) }  // once each, however often found
-            notifyMissing(volume)
+            if !urls.isEmpty { notifyMissing(volume) }
             return []
         }
         var moved: [URL] = []
@@ -976,13 +964,8 @@ final class AppModel {
             let fresh = try Rules.load()
             rulesError = nil
             if fresh != rules {  // == ignores ids
-                // Rules unchanged by the edit keep their ids: selection, tester and variants find them.
-                var unused = rules
-                rules = fresh.map { rule in
-                    var rule = rule
-                    if let i = unused.firstIndex(of: rule) { rule.id = unused.remove(at: i).id }
-                    return rule
-                }
+                // Selection, tester and variants find the same rules again.
+                rules = fresh.carryingIDs(from: rules)
                 // Edited outside (an editor, `chezmoi apply`): undoing would put back a list that no longer is.
                 rulesUndo?.removeAllActions(withTarget: self)
                 editingRule = nil

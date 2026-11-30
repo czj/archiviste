@@ -19,17 +19,17 @@ public struct Day: Comparable, Hashable, Sendable {
 
     /// Gregorian whatever the calendar chosen in System Settings: a Buddhist or Japanese year,
     /// or a Hebrew 13th month, is no date for a file name (and would not even make a Day).
-    public static var calendar: Calendar {
+    public static let calendar: Calendar = {
         var cal = Calendar(identifier: .gregorian)
-        cal.timeZone = .current
+        cal.timeZone = .autoupdatingCurrent
         return cal
-    }
+    }()
 
     public static func today(_ cal: Calendar = Day.calendar) -> Day { Day(Date(), cal) }
 
     public init(_ date: Date, _ cal: Calendar = Day.calendar) {
         let c = cal.dateComponents([.year, .month, .day], from: date)
-        self = Day(c.year ?? 1970, c.month ?? 1, c.day ?? 1) ?? Day(1970, 1, 1)!
+        self = Day(c.year!, c.month!, c.day!)!
     }
 
     /// Midnight of this day.

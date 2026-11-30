@@ -136,7 +136,7 @@ public enum Extractor {
         for raw in [exif[kCGImagePropertyExifDateTimeOriginal], tiff[kCGImagePropertyTIFFDateTime]] {
             // "0000:00:00 00:00:00": a camera whose clock was never set. Not a date.
             if let s = raw as? String, let m = exifDate.first(s),
-               let day = Day(iso: (1...3).map { m.group($0, in: s)! }.joined(separator: "-")), day.y >= 1900 {
+               case let n = (1...3).map({ Int(m.group($0, in: s)!) ?? 0 }), let day = Day(n[0], n[1], n[2]), day.y >= 1900 {
                 return day.iso
             }
         }

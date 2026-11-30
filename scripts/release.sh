@@ -1,9 +1,9 @@
 #!/bin/zsh
 # Builds, packages and publishes a GitHub release (tag v<version>) from a clean, pushed main.
-# Usually run by GitHub Actions (.github/workflows/release.yml) when main gets a new version;
-# by hand:
+# Usually run by GitHub Actions (.github/workflows/release.yml) when main gets a new version.
+# Without arguments: the version of Resources/Info.plist, the notes of its CHANGELOG.md section.
 #
-#   scripts/release.sh 1.0.0 notes.md
+#   scripts/release.sh [<version> [<notes.md>]]
 #
 # Assets, with fixed names so that releases/latest/download/<name> always works (scripts/install.sh):
 #   Archiviste.zip         the app, signed ad hoc
@@ -14,19 +14,28 @@ ROOT="${0:A:h:h}"
 cd "$ROOT"
 
 die() { print -P "%F{red}✗%f $*" >&2; exit 1; }
-(( $# == 2 )) || die "usage : scripts/release.sh <version> <notes.md>"
-VERSION=${1#v}
-NOTES=${2:A}
-[[ -f $NOTES ]] || die "notes introuvables : $2"
+(( $# <= 2 )) || die "usage : scripts/release.sh [<version> [<notes.md>]]"
+plist=$(defaults read "$ROOT/Resources/Info" CFBundleShortVersionString)
+VERSION=${${1:-$plist}#v}
+if git ls-remote --exit-code -q --tags origin "refs/tags/v$VERSION" >/dev/null; then
+  [[ -n ${GITHUB_ACTIONS:-} ]] || die "le tag v$VERSION existe déjà"
+  print "v$VERSION est déjà publiée : rien à faire."; exit 0
+fi
+if (( $# == 2 )); then
+  NOTES=${2:A}
+  [[ -f $NOTES ]] || die "notes introuvables : $2"
+else
+  mkdir -p "$ROOT/build"
+  NOTES="$ROOT/build/notes-$VERSION.md"
+  "$ROOT/scripts/release-notes.sh" "$VERSION" > "$NOTES"
+fi
 [[ -z $(git status --porcelain) ]] || die "copie de travail non propre"
 if [[ -z ${GITHUB_ACTIONS:-} ]]; then  # GitHub Actions checks out the pushed commit of main itself
   [[ $(git branch --show-current) == main ]] || die "à lancer depuis main"
   git fetch -q origin main
   [[ $(git rev-parse HEAD) == $(git rev-parse origin/main) ]] || die "main n'est pas à jour avec origin/main"
 fi
-plist=$(defaults read "$ROOT/Resources/Info" CFBundleShortVersionString)
 [[ $plist == $VERSION ]] || die "Info.plist indique $plist, pas $VERSION"
-! git rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null || die "le tag v$VERSION existe déjà"
 
 swift test
 scripts/build-app.sh --no-install

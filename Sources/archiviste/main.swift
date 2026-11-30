@@ -241,14 +241,16 @@ if rename {
     urls = left.filter { Config.isSupported($0) && (force || !Naming.isNamed($0.lastPathComponent)) }
 }
 
-func summary() {
+/// Prints the summary and exits: 2 if anything failed.
+func finish() -> Never {
     let stats = [(filed, dryRun ? "à ranger par règle" : "rangé(s) par règle"),
                  (renamed, preview ? "à renommer" : "renommé(s)"), (unchanged, "inchangé(s)"),
                  (skipped, "ignoré(s)"), (errors, "erreur(s)")].filter { $0.0 > 0 }.map { "\($0.0) \($0.1)" }
     print(String(repeating: "─", count: 60))
     print("\(stats.isEmpty ? "Rien à faire" : stats.joined(separator: " · "))  · \(files.count) fichier(s) en \(Int(Date().timeIntervalSince(start).rounded()))s\(preview ? " · simulation, rien n’a été modifié" : "")")
+    exit(errors > 0 ? 2 : 0)
 }
-if urls.isEmpty { summary(); exit(errors > 0 ? 2 : 0) }
+if urls.isEmpty { finish() }
 
 // One file, no renaming: a matching rule gives the name, as --rename would.
 /// One file's suggested name: as JSON with `--json`, else the name without its extension.
@@ -315,5 +317,4 @@ for (n, url) in urls.enumerated() {
         print("  ✗ erreur   \(error.localizedDescription)\n"); errors += 1
     }
 }
-summary()
-exit(errors > 0 ? 2 : 0)
+finish()

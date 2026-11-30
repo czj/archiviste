@@ -324,3 +324,12 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
     #expect(Day(noon).y == 2026)
     #expect(Day(noon, Calendar(identifier: .buddhist)).y == 2569)  // what `.current` would give there
 }
+
+@Test func `rules.json relu : chaque règle garde son id`() {
+    let old = [Rule(name: "A", filename: "a"), Rule(name: "B", filename: "b"), Rule(name: "C", filename: "c")]
+    var fresh = [old[2], old[0], old[1]].map { var r = $0; r.id = UUID(); return r }  // moved, as read from disk
+    fresh[2].folder = "~/B"  // B edited
+    let kept = fresh.carryingIDs(from: old)
+    #expect(kept.map(\.id) == [old[2].id, old[0].id, old[1].id])
+    #expect([Rule(name: "D", filename: "d")].carryingIDs(from: []).count == 1)  // a new rule: a new id
+}

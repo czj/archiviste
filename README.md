@@ -280,7 +280,8 @@ Apache-2.0), téléchargées dans `corpus/public/` (non versionné) :
     scripts/build-app.sh               # build release, signe ad hoc, installe dans /Applications
                                        # et la commande dans ~/.local/bin
     scripts/build-app.sh --no-install  # seulement build/Archiviste.app
-    scripts/release.sh 1.2.0 notes.md  # depuis main propre : tests, build, release GitHub (tag v1.2.0)
+    scripts/release.sh                 # depuis main propre : tests, build, release GitHub de la version
+                                       # d'Info.plist, notes tirées du CHANGELOG (tag v1.2.0)
     swift test
 
 Chaque pull request et chaque push sur `main` sont compilés et testés par GitHub Actions
@@ -290,7 +291,7 @@ Chaque pull request et chaque push sur `main` sont compilés et testés par GitH
 (`CFBundleShortVersionString`, et `CFBundleVersion` + 1) et renomme « Non publié » dans
 `CHANGELOG.md` en `## 1.2.1 — 30 novembre 2026`. Une fois fusionnée, GitHub Actions
 (`.github/workflows/release.yml`) teste, construit et publie la release `v1.2.1`, avec cette
-section du CHANGELOG pour notes. `scripts/release.sh` fait la même chose à la main.
+section du CHANGELOG pour notes (`scripts/release.sh`, qui marche aussi à la main).
 
 Xcode doit être sélectionné (`sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`) :
 le script compile l'icône (`Resources/AppIcon.icon`, format Icon Composer à calques

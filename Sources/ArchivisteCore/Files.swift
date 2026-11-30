@@ -46,8 +46,8 @@ public enum Files {
         if target.standardizedFileURL == url.standardizedFileURL { return url }  // already there: not "x - 1"
         // The same file under another case or Unicode form ("facture.PDF" → "Facture.pdf"): the
         // disk ignores the difference, so the name looks taken by the file itself. Just rename it.
-        // (Same name ignoring case only: another hard link to the file is another name, kept.)
-        if newName.compare(url.lastPathComponent, options: .caseInsensitive) == .orderedSame,
+        // (The same path ignoring case only: another hard link to the file is another name, kept.)
+        if target.path.compare(url.path, options: .caseInsensitive) == .orderedSame,
            let me = FileIdentity(url), FileIdentity(target) == me {
             if target.lastPathComponent == url.lastPathComponent { return url }  // same name, canonically
             // rename(2) itself, not FileManager, which can answer "already exists" for the file itself.
@@ -144,7 +144,7 @@ public enum Files {
                 let url = dir.appendingPathComponent(name)
                 guard name.hasPrefix(".") else { return !gone.contains(rel(url)) }
                 let v = try? url.resourceValues(forKeys: [.isRegularFileKey])
-                return v?.isRegularFile != true || !old(url) && name != ".DS_Store" && name != ".localized"
+                return v?.isRegularFile != true || !old(url) && !Config.isSystemFile(name)
             }
             if left.isEmpty && (emptied.contains(dir.standardizedFileURL.path) || old(dir)) {
                 // To the Trash, as the files: whatever hidden file remains can still be got back.

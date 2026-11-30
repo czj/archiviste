@@ -1,5 +1,13 @@
 import Foundation
 
+extension String {
+    /// "Camille Martin, Martin Conseil" → the items, trimmed, without empty ones: how a list is
+    /// typed in one text field (names, Finder tags).
+    public var commaList: [String] {
+        split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+    }
+}
+
 // Small helpers that reproduce Python's string semantics, so the naming rules
 // ported from pdf_namer.py give byte-identical results. Lengths and slices are
 // in UTF-16 units (= Python code points for everything outside emoji).
