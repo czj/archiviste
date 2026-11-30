@@ -283,6 +283,15 @@ Apache-2.0), téléchargées dans `corpus/public/` (non versionné) :
     scripts/release.sh 1.2.0 notes.md  # depuis main propre : tests, build, release GitHub (tag v1.2.0)
     swift test
 
+Chaque pull request et chaque push sur `main` sont compilés et testés par GitHub Actions
+(`.github/workflows/ci.yml`, macOS 27 et Xcode 27).
+
+**Publier une version** : une pull request qui change la version dans `Resources/Info.plist`
+(`CFBundleShortVersionString`, et `CFBundleVersion` + 1) et renomme « Non publié » dans
+`CHANGELOG.md` en `## 1.2.1 — 30 novembre 2026`. Une fois fusionnée, GitHub Actions
+(`.github/workflows/release.yml`) teste, construit et publie la release `v1.2.1`, avec cette
+section du CHANGELOG pour notes. `scripts/release.sh` fait la même chose à la main.
+
 Xcode doit être sélectionné (`sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`) :
 le script compile l'icône (`Resources/AppIcon.icon`, format Icon Composer à calques
 Liquid Glass, modifiable dans Icon Composer) avec `actool`. On peut aussi ouvrir

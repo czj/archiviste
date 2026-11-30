@@ -1,5 +1,7 @@
 #!/bin/zsh
 # Builds, packages and publishes a GitHub release (tag v<version>) from a clean, pushed main.
+# Usually run by GitHub Actions (.github/workflows/release.yml) when main gets a new version;
+# by hand:
 #
 #   scripts/release.sh 1.0.0 notes.md
 #
@@ -16,10 +18,12 @@ die() { print -P "%F{red}✗%f $*" >&2; exit 1; }
 VERSION=${1#v}
 NOTES=${2:A}
 [[ -f $NOTES ]] || die "notes introuvables : $2"
-[[ $(git branch --show-current) == main ]] || die "à lancer depuis main"
 [[ -z $(git status --porcelain) ]] || die "copie de travail non propre"
-git fetch -q origin main
-[[ $(git rev-parse HEAD) == $(git rev-parse origin/main) ]] || die "main n'est pas à jour avec origin/main"
+if [[ -z ${GITHUB_ACTIONS:-} ]]; then  # GitHub Actions checks out the pushed commit of main itself
+  [[ $(git branch --show-current) == main ]] || die "à lancer depuis main"
+  git fetch -q origin main
+  [[ $(git rev-parse HEAD) == $(git rev-parse origin/main) ]] || die "main n'est pas à jour avec origin/main"
+fi
 plist=$(defaults read "$ROOT/Resources/Info" CFBundleShortVersionString)
 [[ $plist == $VERSION ]] || die "Info.plist indique $plist, pas $VERSION"
 ! git rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null || die "le tag v$VERSION existe déjà"
@@ -36,4 +40,4 @@ tar -C "$BINDIR" -czf "$OUT/archiviste-cli.tar.gz" archiviste
 (cd "$OUT" && shasum -a 256 Archiviste.zip archiviste-cli.tar.gz > SHA256SUMS)
 
 gh release create "v$VERSION" "$OUT/Archiviste.zip" "$OUT/archiviste-cli.tar.gz" "$OUT/SHA256SUMS" \
-  --target main --title "Archiviste $VERSION" --notes-file "$NOTES"
+  --target "${GITHUB_SHA:-main}" --title "Archiviste $VERSION" --notes-file "$NOTES"

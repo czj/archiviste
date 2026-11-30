@@ -1,0 +1,46 @@
+# Publishes a release when main gets a version that has none yet: the version in
+# Resources/Info.plist, the notes from its "## <version>" section of CHANGELOG.md, the tag v<version>.
+# A release is then just a merged pull request that bumps both.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths: [Resources/Info.plist]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-tags: true
+          fetch-depth: 0
+      - name: Version
+        id: version
+        run: |
+          version=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" Resources/Info.plist)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+            echo "v$version is already released: nothing to do."
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Notes
+        if: steps.version.outputs.new == 'true'
+        run: scripts/release-notes.sh "${{ steps.version.outputs.version }}" > "$RUNNER_TEMP/notes.md"
+      - name: Test, build and publish
+        if: steps.version.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/release.sh "${{ steps.version.outputs.version }}" "$RUNNER_TEMP/notes.md"
