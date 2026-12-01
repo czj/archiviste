@@ -78,7 +78,8 @@ public enum Extractor {
     }
 
     static func extractImage(_ url: URL) async throws -> Extracted {
-        guard let src = CGImageSourceCreateWithURL(url as CFURL, nil) else {
+        let only = [kCGImageSourceAllowableTypes: Config.imageUTIs] as CFDictionary
+        guard let src = CGImageSourceCreateWithURL(url as CFURL, only) else {
             throw ExtractionError.unreadable(url.lastPathComponent)
         }
         let opts: [CFString: Any] = [
@@ -159,7 +160,7 @@ public enum Extractor {
         return Rules.fileDate(url)
     }
 
-    /// PNG bytes (the model takes images by URL, so they get written to a temporary file).
+    /// PNG bytes: compact while cached, decoded for the model when asked.
     static func png(_ image: CGImage) -> Data? {
         let data = NSMutableData()
         guard let dest = CGImageDestinationCreateWithData(data, UTType.png.identifier as CFString, 1, nil) else {

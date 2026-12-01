@@ -2,6 +2,15 @@
 
 Les versions précédentes sont décrites sur la [page des versions](https://github.com/czj/archiviste/releases).
 
+## Non publié
+
+### Sécurité
+
+- **Images : seuls les vrais formats attendus sont ouverts** (JPEG, PNG, HEIC/HEIF, WebP,
+  TIFF), quelle que soit l'extension du fichier. Un fichier piégé déposé dans un dossier
+  surveillé ne peut plus viser un décodeur d'image plus rare ; il est laissé tel quel
+  (« Impossible d'ouvrir »).
+
 ## 1.4.0 — 1er décembre 2026
 
 ### Nouveau

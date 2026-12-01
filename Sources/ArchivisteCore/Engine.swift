@@ -1,5 +1,7 @@
+import CoreGraphics
 import Foundation
 import FoundationModels
+import ImageIO
 
 public enum EngineError: LocalizedError {
     case unavailable(String)
@@ -66,20 +68,19 @@ public struct Engine: Sendable {
             if let base = await base { fields["amount"] = base["amount"] }
             return fields
         }
-        var imageURL: URL?
-        if let png = ex.imagePNG {
-            let url = FileManager.default.temporaryDirectory.appendingPathComponent("archiviste-\(UUID().uuidString).png")
-            try png.write(to: url)
-            imageURL = url
+        // Page 1 goes to the model straight from the PNG in memory, no temporary file: the same
+        // pixels as before, and the extraction cache keeps compact PNG bytes, not a raw bitmap.
+        let pageImage = ex.imagePNG.flatMap { png in
+            CGImageSourceCreateWithData(png as CFData, [kCGImageSourceAllowableTypes: ["public.png"]] as CFDictionary)
+                .flatMap { CGImageSourceCreateImageAtIndex($0, 0, nil) }
         }
-        defer { if let imageURL { try? FileManager.default.removeItem(at: imageURL) } }
 
         if strategy != .baseline {
             // Same fallback as below: without the page image if the model refuses it or overflows.
             do {
-                return try await ask(ex, isImage: isImage, myNames: myNames, strategy: strategy, imageURL: imageURL)
-            } catch let failure as Failure where failure.isRetryable && imageURL != nil {
-                return try await ask(ex, isImage: isImage, myNames: myNames, strategy: strategy, imageURL: nil)
+                return try await ask(ex, isImage: isImage, myNames: myNames, strategy: strategy, image: pageImage)
+            } catch let failure as Failure where failure.isRetryable && pageImage != nil {
+                return try await ask(ex, isImage: isImage, myNames: myNames, strategy: strategy, image: nil)
             } catch let failure as Failure {
                 throw EngineError.model(failure.message)
             }
@@ -104,9 +105,9 @@ public struct Engine: Sendable {
         }
         let body = ex.text?.pyStrip ?? "(aucun texte lisible, utilise l'image)"
         // Fallbacks: the model may refuse a page image or overflow its 8k context.
-        let attempts: [(URL?, String)] = switch (imageURL, ex.text) {
-        case (.some, nil): [(imageURL, body)]
-        case (.some, _): [(imageURL, body), (nil, body), (nil, body.pySlice(nil, 2000))]
+        let attempts: [(CGImage?, String)] = switch (pageImage, ex.text) {
+        case (.some, nil): [(pageImage, body)]
+        case (.some, _): [(pageImage, body), (nil, body), (nil, body.pySlice(nil, 2000))]
         case (nil, _): [(nil, body), (nil, body.pySlice(nil, 2000))]
         }
 
@@ -132,7 +133,7 @@ public struct Engine: Sendable {
         throw EngineError.model(last)
     }
 
-    func respond(instructions: String, prompt: String, image: URL?, fields: [Field]) async throws(Failure) -> [String: String] {
+    func respond(instructions: String, prompt: String, image: CGImage?, fields: [Field]) async throws(Failure) -> [String: String] {
         do {
             let properties = fields.map { f in
                 DynamicGenerationSchema.Property(
@@ -146,7 +147,7 @@ public struct Engine: Sendable {
             let response: LanguageModelSession.Response<GeneratedContent>
             if let image {
                 response = try await session.respond(schema: schema, options: options) {
-                    Attachment(imageURL: image)
+                    Attachment(image)
                     prompt
                 }
             } else {

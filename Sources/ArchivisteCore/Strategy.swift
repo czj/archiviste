@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 
 /// Ways of asking the model, to compare with `archiviste --strategy a+b --eval <corpus>`.
@@ -112,7 +113,7 @@ extension Engine {
     }
 
     func ask(_ ex: Extracted, isImage: Bool, myNames: [String], strategy s: Strategy,
-             imageURL: URL?) async throws -> [String: String] {
+             image: CGImage?) async throws -> [String: String] {
         let full = (ex.text ?? "").pyStrip
         let text = s.headTail ? Self.headTail(full) : full
         let body = ex.text == nil ? "(aucun texte lisible, utilise l'image)" : text
@@ -149,16 +150,16 @@ extension Engine {
                 + (s.reasoning ? "\n\n" + PromptParts.reasoning : "") + mine
             let fields = (s.reasoning ? [titre, auteur] : [])
                 + [Field(name: "nom", description: "Nom du fichier sans extension", choices: nil)]
-            let answer = try await respond(instructions: instructions, prompt: prompt, image: imageURL, fields: fields)
+            let answer = try await respond(instructions: instructions, prompt: prompt, image: image, fields: fields)
             return Naming.parseName(answer["nom"] ?? "", types: types)
         }
 
         if s.twoPass {
             var first = try await respond(
                 instructions: intro + typeRules + (s.reasoning ? "\n\n" + PromptParts.reasoning : ""),
-                prompt: prompt, image: imageURL, fields: (s.reasoning ? [titre] : []) + [type] + (s.other ? [typeLibre] : []))
+                prompt: prompt, image: image, fields: (s.reasoning ? [titre] : []) + [type] + (s.other ? [typeLibre] : []))
             first = try await guarded(first, s, text: full, choices: types) { narrowed in
-                try await respond(instructions: intro + typeRules, prompt: prompt, image: imageURL,
+                try await respond(instructions: intro + typeRules, prompt: prompt, image: image,
                                   fields: [Field(name: "type", description: type.description, choices: narrowed)] + (s.other ? [typeLibre] : []))
             }
             let known = Self.resolvedType(first)
@@ -166,7 +167,7 @@ extension Engine {
             var second = try await respond(
                 instructions: intro + "Ce document est: \(known).\(hint)\n\n" + rest.joined(separator: "\n\n")
                     + (s.reasoning ? "\n\n" + PromptParts.reasoning : "") + mine,
-                prompt: prompt, image: imageURL, fields: (s.reasoning ? [auteur] : []) + [issuer, date, detail, amount])
+                prompt: prompt, image: image, fields: (s.reasoning ? [auteur] : []) + [issuer, date, detail, amount])
             second["type"] = known
             return second
         }
@@ -175,11 +176,11 @@ extension Engine {
             + (s.reasoning ? "\n\n" + PromptParts.reasoning : "") + mine
         let fields = (s.reasoning ? [titre] : []) + [type] + (s.other ? [typeLibre] : [])
             + (s.reasoning ? [auteur] : []) + [issuer, date, detail, amount]
-        var answer = try await respond(instructions: instructions, prompt: prompt, image: imageURL, fields: fields)
+        var answer = try await respond(instructions: instructions, prompt: prompt, image: image, fields: fields)
         answer = try await guarded(answer, s, text: full, choices: types) { narrowed in
             var f = fields
             if let i = f.firstIndex(where: { $0.name == "type" }) { f[i] = Field(name: "type", description: type.description, choices: narrowed) }
-            return try await respond(instructions: instructions, prompt: prompt, image: imageURL, fields: f)
+            return try await respond(instructions: instructions, prompt: prompt, image: image, fields: f)
         }
         answer["type"] = Self.resolvedType(answer)
         return answer
