@@ -2,6 +2,19 @@
 
 Les versions précédentes sont décrites sur la [page des versions](https://github.com/czj/archiviste/releases).
 
+## Non publié
+
+### Nouveau
+
+- **Mises à jour automatiques** : Archiviste regarde au lancement, puis toutes les 12 heures,
+  si une nouvelle version est publiée, et propose de l'installer (menu de l'icône, Réglages ›
+  Général). L'app téléchargée n'est installée que si elle est signée avec la clé de publication
+  d'Archiviste ; elle se rouvre ensuite toute seule. Désactivable.
+- **Signature stable** : les versions sont signées avec un certificat Archiviste, plus en ad
+  hoc. macOS garde donc les autorisations (piloter Mail…) d'une version à l'autre. Cette
+  version-ci s'installe encore à la main, avec la commande d'installation ; les suivantes
+  arriveront seules.
+
 ## 1.3.0 — 1er décembre 2026
 
 ### Nouveau

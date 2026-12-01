@@ -1,6 +1,10 @@
 # Publishes a release when main gets a version that has none yet: the version in
 # Resources/Info.plist, the notes from its "## <version>" section of CHANGELOG.md, the tag
 # v<version> (scripts/release.sh). A release is then just a merged pull request that bumps both.
+#
+# The app is signed with the Archiviste Release key, kept in the "release" environment, which only
+# main can use: macOS keeps the app's permissions from one version to the next, and the app's
+# updater installs only what this key signed.
 name: Release
 
 on:
@@ -19,10 +23,22 @@ permissions:
 jobs:
   release:
     runs-on: xcode-27  # macOS 27, Xcode 27 (Swift 6.4), Apple Silicon
+    environment: release
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Test, build and publish (if this version is new)
+      - name: Signing key
+        env:
+          SIGNING_CERTIFICATE_P12: ${{ secrets.SIGNING_CERTIFICATE_P12 }}
+          SIGNING_CERTIFICATE_PASSWORD: ${{ secrets.SIGNING_CERTIFICATE_PASSWORD }}
+        run: scripts/import-certificate.sh
+      - name: Test, build, sign and publish (if this version is new)
         env:
           GH_TOKEN: ${{ github.token }}
         run: scripts/release.sh
+      - name: Forget the signing key
+        if: always()
+        run: |
+          if [ -n "${ARCHIVISTE_SIGN_KEYCHAIN:-}" ]; then
+            security delete-keychain "$ARCHIVISTE_SIGN_KEYCHAIN" || true
+          fi

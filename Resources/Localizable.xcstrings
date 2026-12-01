@@ -4197,6 +4197,226 @@
           }
         }
       }
+    },
+    "Installer Archiviste %@ ?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install Archiviste %@?"
+          }
+        }
+      }
+    },
+    "Archiviste télécharge la nouvelle version, vérifie qu’elle est bien signée avec sa clé de publication, la met à la place de celle-ci, puis se rouvre." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste downloads the new version, checks that it is signed with its release key, puts it in place of this one, then reopens."
+          }
+        }
+      }
+    },
+    "Installer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install"
+          }
+        }
+      }
+    },
+    "Plus tard" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Later"
+          }
+        }
+      }
+    },
+    "Voir les nouveautés" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See what’s new"
+          }
+        }
+      }
+    },
+    "Le téléchargement a échoué." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The download failed."
+          }
+        }
+      }
+    },
+    "L’archive téléchargée est abîmée." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The downloaded archive is damaged."
+          }
+        }
+      }
+    },
+    "L’archive ne contient pas l’app attendue." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The archive does not contain the expected app."
+          }
+        }
+      }
+    },
+    "L’app téléchargée n’est pas signée avec la clé de publication d’Archiviste." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The downloaded app is not signed with Archiviste’s release key."
+          }
+        }
+      }
+    },
+    "L’app téléchargée n’est pas la version attendue." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The downloaded app is not the expected version."
+          }
+        }
+      }
+    },
+    "Impossible d’écrire dans le dossier Applications." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cannot write to the Applications folder."
+          }
+        }
+      }
+    },
+    "La mise à jour n’a pas pu s’installer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The update could not be installed"
+          }
+        }
+      }
+    },
+    "Rien n’a été modifié." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing was changed."
+          }
+        }
+      }
+    },
+    "Installer Archiviste %@…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install Archiviste %@…"
+          }
+        }
+      }
+    },
+    "Rechercher les mises à jour automatiquement" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check for updates automatically"
+          }
+        }
+      }
+    },
+    "Version %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %@"
+          }
+        }
+      }
+    },
+    "Installer %@…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install %@…"
+          }
+        }
+      }
+    },
+    "Installation…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installing…"
+          }
+        }
+      }
+    },
+    "À jour" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up to date"
+          }
+        }
+      }
+    },
+    "Recherche impossible" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check failed"
+          }
+        }
+      }
+    },
+    "Mises à jour" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updates"
+          }
+        }
+      }
+    },
+    "Une seule requête anonyme à GitHub, au lancement puis toutes les 12 heures. Une nouvelle version n’est installée que si vous l’acceptez, et seulement si elle est signée avec la clé de publication d’Archiviste." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A single anonymous request to GitHub, at launch then every 12 hours. A new version is installed only if you accept it, and only if it is signed with Archiviste’s release key."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

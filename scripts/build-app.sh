@@ -1,7 +1,13 @@
 #!/bin/zsh
-# Build "Archiviste.app" (release), sign it ad hoc and install it in /Applications.
+# Build "Archiviste.app" (release), sign it and install it in /Applications.
 # Also installs the CLI as ~/.local/bin/archiviste.
 #   scripts/build-app.sh [--no-install]
+#
+# Signing identity: ARCHIVISTE_SIGN_IDENTITY, by default "Archiviste Dev" (a self-signed
+# certificate of your own, if you made one). A stable identity keeps the macOS permissions
+# (Automation of Mail) across builds; without one the app is signed ad hoc and loses them.
+#   ARCHIVISTE_SIGN_KEYCHAIN        look for the identity in this keychain only (the release's own)
+#   ARCHIVISTE_REQUIRE_SIGNATURE=1  fail instead of falling back to ad hoc
 set -euo pipefail
 ROOT="${0:A:h:h}"  # absolute: actool resolves relative paths against $PWD, not the cwd
 cd "$ROOT"
@@ -26,7 +32,19 @@ fi
 for catalog in Resources/Localizable.xcstrings Resources/InfoPlist.xcstrings; do
   xcrun xcstringstool compile "$catalog" --output-directory "$APP/Contents/Resources"
 done
-codesign --force --sign - --timestamp=none "$APP"
+identity=${ARCHIVISTE_SIGN_IDENTITY:-Archiviste Dev}
+keychain=()
+[[ -n ${ARCHIVISTE_SIGN_KEYCHAIN:-} ]] && keychain=("$ARCHIVISTE_SIGN_KEYCHAIN")
+if security find-identity -p codesigning "${keychain[@]}" | grep -qF "\"$identity\""; then
+  codesign --force --timestamp=none ${keychain:+--keychain} "${keychain[@]}" --sign "$identity" "$APP"
+elif [[ ${ARCHIVISTE_REQUIRE_SIGNATURE:-} == 1 ]]; then
+  echo "✗ pas d’identité de signature « $identity », et une signature est exigée" >&2
+  exit 1
+else
+  echo "(pas d’identité « $identity » : signature ad hoc, macOS redemandera les autorisations)" >&2
+  codesign --force --sign - --timestamp=none "$APP"
+fi
+codesign --verify --strict "$APP"
 echo "✓ $APP"
 
 if [[ "${1:-}" != "--no-install" ]]; then

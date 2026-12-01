@@ -6,7 +6,7 @@
 #   scripts/release.sh [<version> [<notes.md>]]
 #
 # Assets, with fixed names so that releases/latest/download/<name> always works (scripts/install.sh):
-#   Archiviste.zip         the app, signed ad hoc
+#   Archiviste.zip         the app, signed with the Archiviste Release key (scripts/import-certificate.sh)
 #   archiviste-cli.tar.gz  the command
 #   SHA256SUMS
 set -euo pipefail
@@ -38,7 +38,12 @@ fi
 [[ $plist == $VERSION ]] || die "Info.plist indique $plist, pas $VERSION"
 
 swift test
-scripts/build-app.sh --no-install
+ARCHIVISTE_SIGN_IDENTITY="Archiviste Release" ARCHIVISTE_REQUIRE_SIGNATURE=1 scripts/build-app.sh --no-install
+# The requirement the app's updater and install.sh check (ArchivisteCore/Release.swift).
+requirement=$(scripts/release-requirement.sh)
+codesign --verify --strict -R="$requirement" "$ROOT/build/Archiviste.app" \
+  || die "l’app n’est pas signée avec la clé Archiviste Release"
+grep -qF "REQUIREMENT='$requirement'" scripts/install.sh || die "install.sh n’exige pas $requirement"
 BINDIR=$(swift build -c release --show-bin-path)
 
 OUT="$ROOT/build/release"

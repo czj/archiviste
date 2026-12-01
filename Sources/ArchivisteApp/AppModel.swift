@@ -144,6 +144,8 @@ final class AppModel {
     @ObservationIgnored private let notifications = Notifications()
     /// Gmail labels read in Apple Mail (Réglages › Mail).
     @ObservationIgnored let mail = MailWatcher()
+    /// New versions on GitHub (Réglages › Général).
+    @ObservationIgnored let updater = Updater()
 
     init() {
         reloadConfig()
@@ -161,6 +163,7 @@ final class AppModel {
         syncWatchers()
         mail.model = self
         mail.start()
+        updater.start()
         housekeepingLoop = Task { [weak self] in  // at launch, then daily
             while !Task.isCancelled {
                 await self?.runHousekeeping()

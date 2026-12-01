@@ -103,6 +103,30 @@ struct GeneralPane: View {
                 Text("Le montant n’apparaît que pour les factures, reçus, devis, avoirs, quittances et notes de frais. Les photos et captures d’écran prennent la date de prise de vue.")
                     .font(.subheadline).foregroundStyle(.secondary)
             }
+            Section {
+                Toggle("Rechercher les mises à jour automatiquement", isOn: Bindable(model.updater).automatic)
+                HStack {
+                    Text("Version \(Updater.currentVersion)")
+                    Spacer()
+                    switch model.updater.state {
+                    case .available(let version):
+                        Button("Installer \(version)…") { model.updater.offerInstall(version) }
+                    case .installing:
+                        ProgressView().controlSize(.small)
+                        Text("Installation…").foregroundStyle(.secondary)
+                    default:
+                        if model.updater.state == .upToDate { Text("À jour").foregroundStyle(.secondary) }
+                        if model.updater.state == .failed { Text("Recherche impossible").foregroundStyle(.secondary) }
+                        Button("Rechercher") { Task { await model.updater.check() } }
+                            .disabled(model.updater.state == .checking)
+                    }
+                }
+            } header: {
+                Text("Mises à jour")
+            } footer: {
+                Text("Une seule requête anonyme à GitHub, au lancement puis toutes les 12 heures. Une nouvelle version n’est installée que si vous l’acceptez, et seulement si elle est signée avec la clé de publication d’Archiviste.")
+                    .font(.subheadline).foregroundStyle(.secondary)
+            }
             Section("Modèle") {
                 switch model.engineState {
                 case .loading: Text("Chargement…")

@@ -22,7 +22,19 @@ Installe la dernière [version publiée](https://github.com/czj/archiviste/relea
 l'app dans `/Applications`, la commande `archiviste` dans `~/.local/bin`, puis ouvre l'app.
 Relancer la même commande met à jour (`ARCHIVISTE_VERSION=1.2.0` pour une version précise).
 
-L'app n'est pas notarisée par Apple (signature ad hoc). Ce script la télécharge avec `curl`,
+### Mises à jour
+
+Archiviste regarde au lancement, puis toutes les 12 heures, si une nouvelle version est
+publiée : une seule requête anonyme à l'API de GitHub, désactivable dans Réglages › Général.
+Quand il y en a une, « Installer Archiviste x.y… » apparaît dans le menu de l'icône et dans les
+réglages. Si vous acceptez, l'app télécharge la version, vérifie sa somme de contrôle et
+qu'elle est signée avec la clé de publication d'Archiviste, la met à la place de l'ancienne,
+puis se rouvre. Rien de téléchargé n'est exécuté avant cette vérification. Toutes les versions
+sont signées avec la même clé, donc macOS garde les autorisations (piloter Mail…) d'une version
+à l'autre. Jusqu'à la 1.3.0, l'app était signée ad hoc : installez la version suivante une
+dernière fois avec la commande ci-dessus.
+
+L'app n'est pas notarisée par Apple (certificat auto-signé). Ce script la télécharge avec `curl`,
 qui ne la met pas en quarantaine : elle s'ouvre directement. Si vous téléchargez plutôt
 `Archiviste.zip` depuis la page des versions avec un navigateur, macOS la bloque au premier
 lancement : ouvrez-la une fois, puis Réglages Système › Confidentialité et sécurité ›
@@ -297,7 +309,7 @@ Apache-2.0), téléchargées dans `corpus/public/` (non versionné) :
 
 ## Compiler
 
-    scripts/build-app.sh               # build release, signe ad hoc, installe dans /Applications
+    scripts/build-app.sh               # build release, signe, installe dans /Applications
                                        # et la commande dans ~/.local/bin
     scripts/build-app.sh --no-install  # seulement build/Archiviste.app
     scripts/release.sh                 # depuis main propre : tests, build, release GitHub de la version
@@ -312,6 +324,16 @@ Chaque pull request et chaque push sur `main` sont compilés et testés par GitH
 `CHANGELOG.md` en `## 1.2.1 — 30 novembre 2026`. Une fois fusionnée, GitHub Actions
 (`.github/workflows/release.yml`) teste, construit et publie la release `v1.2.1`, avec cette
 section du CHANGELOG pour notes (`scripts/release.sh`, qui marche aussi à la main).
+
+**Signature** : les versions publiées sont signées avec le certificat auto-signé « Archiviste
+Release ». Sa clé est rangée, en `.p12` encodé en base64, avec son mot de passe, dans les
+secrets `SIGNING_CERTIFICATE_P12` et `SIGNING_CERTIFICATE_PASSWORD` de l'environnement GitHub
+`release`, réservé à `main`. Le workflow l'importe dans un trousseau jetable
+(`scripts/import-certificate.sh`), puis l'efface. L'empreinte SHA-1 du certificat est dans
+`Sources/ArchivisteCore/Release.swift` et `scripts/install.sh` : l'app et le script
+d'installation refusent toute autre signature. En local, `scripts/build-app.sh` signe avec
+l'identité « Archiviste Dev » si vous en créez une (un certificat auto-signé à vous), sinon
+ad hoc : macOS redemande alors les autorisations à chaque compilation.
 
 Xcode doit être sélectionné (`sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`) :
 le script compile l'icône (`Resources/AppIcon.icon`, format Icon Composer à calques
