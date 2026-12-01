@@ -6,7 +6,7 @@ public enum Release {
     public static let bundleID = "com.github.czj.archiviste"
     /// SHA-1 of the "Archiviste Release" certificate (self-signed), which signs every published app:
     /// macOS keeps its permissions (Automation of Mail…) from one version to the next.
-    public static let certificateSHA1 = "SHA1_DU_CERTIFICAT"
+    public static let certificateSHA1 = "dab2a6c1e10ea4f7b169bb54c60595183e37c439"
     /// Only an app meeting it is ever installed (same check as scripts/release.sh and install.sh).
     public static var requirement: String {
         #"identifier "\#(bundleID)" and certificate root = H"\#(certificateSHA1)""#

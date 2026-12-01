@@ -12,7 +12,7 @@ set -euo pipefail
 
 REPO=czj/archiviste
 # Same as ArchivisteCore/Release.swift (scripts/release.sh checks that they match).
-REQUIREMENT='identifier "com.github.czj.archiviste" and certificate root = H"SHA1_DU_CERTIFICAT"'
+REQUIREMENT='identifier "com.github.czj.archiviste" and certificate root = H"dab2a6c1e10ea4f7b169bb54c60595183e37c439"'
 VERSION=${ARCHIVISTE_VERSION:-latest}
 APPS=/Applications
 OLD_APPS=~/Applications  # up to 1.0: an older copy there would open instead of this one
