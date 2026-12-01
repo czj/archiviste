@@ -4,7 +4,7 @@ import Testing
 
 private func write(_ json: String, _ url: URL) throws { try Data(json.utf8).write(to: url) }
 
-@Test func `config partielle : valeurs par défaut pour le reste`() throws {
+@Test func `partial config: defaults for the rest`() throws {
     let json = #"{"backupDir": "~/Archives", "watchedFolders": [{"path": "~/Downloads"}]}"#
     let c = try JSONDecoder().decode(UserConfig.self, from: Data(json.utf8))
     #expect(c.backupDir == "~/Archives")
@@ -15,7 +15,7 @@ private func write(_ json: String, _ url: URL) throws { try Data(json.utf8).writ
     #expect(!c.confirmBeforeRename)
 }
 
-@Test func `config.local.json remplace config.json clé par clé`() throws {
+@Test func `config.local.json overrides config.json key by key`() throws {
     let dir = try tempDir()
     defer { try? FileManager.default.removeItem(at: dir) }
     let shared = dir.appendingPathComponent("config.json"), local = dir.appendingPathComponent("config.local.json")
@@ -27,7 +27,7 @@ private func write(_ json: String, _ url: URL) throws { try Data(json.utf8).writ
     #expect(c.watchedFolders.map(\.path) == ["~/Scans"])
 }
 
-@Test func `l’app n’écrit que les différences et jamais config.json`() throws {
+@Test func `the app writes only the differences and never config.json`() throws {
     let dir = try tempDir()
     defer { try? FileManager.default.removeItem(at: dir) }
     let shared = dir.appendingPathComponent("config.json"), local = dir.appendingPathComponent("config.local.json")
@@ -48,12 +48,12 @@ private func write(_ json: String, _ url: URL) throws { try Data(json.utf8).writ
     #expect(!FileManager.default.fileExists(atPath: local.path))
 }
 
-@Test func `sans fichier : valeurs par défaut`() throws {
+@Test func `no file: defaults`() throws {
     let none = URL(fileURLWithPath: "/nonexistent/config.json")
     #expect(try UserConfig.load(shared: none, local: none) == UserConfig())
 }
 
-@Test func `fichier invalide : erreur`() throws {
+@Test func `invalid file: error`() throws {
     let dir = try tempDir()
     defer { try? FileManager.default.removeItem(at: dir) }
     let bad = dir.appendingPathComponent("config.json")
@@ -61,7 +61,7 @@ private func write(_ json: String, _ url: URL) throws { try Data(json.utf8).writ
     #expect(throws: (any Error).self) { try UserConfig.load(shared: bad, local: dir.appendingPathComponent("x.json")) }
 }
 
-@Test func `migration PDF Namer : config déplacée, lien laissé, sauvegardes suivies`() throws {
+@Test func `PDF Namer migration: config moved, link left, backups follow`() throws {
     let root = try tempDir()
     defer { try? FileManager.default.removeItem(at: root) }
     let fm = FileManager.default
@@ -82,7 +82,7 @@ private func write(_ json: String, _ url: URL) throws { try Data(json.utf8).writ
     #expect(fm.fileExists(atPath: new.appendingPathComponent("rules.json").path))
 }
 
-@Test func `migration PDF Namer : un dossier de sauvegarde choisi ne bouge pas`() throws {
+@Test func `PDF Namer migration: a chosen backup folder stays put`() throws {
     let root = try tempDir()
     defer { try? FileManager.default.removeItem(at: root) }
     let fm = FileManager.default

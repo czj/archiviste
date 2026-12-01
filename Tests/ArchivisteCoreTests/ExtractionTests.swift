@@ -19,7 +19,7 @@ private func writePDF(_ text: String, to url: URL) throws {
     try (data as Data).write(to: url)
 }
 
-@Test func `extraction relue quand le fichier change`() async throws {
+@Test func `extraction redone when the file changes`() async throws {
     let dir = try tempDir()
     defer { try? FileManager.default.removeItem(at: dir) }
     let url = dir.appendingPathComponent("doc.pdf")

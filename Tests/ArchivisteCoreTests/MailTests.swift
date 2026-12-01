@@ -42,7 +42,7 @@ private func mail(_ pdf: Data, crlf: Bool = false) -> String {
 }
 
 @Test(arguments: [false, true])
-func `un mail MIME : en-têtes, PDF joint et texte du HTML`(crlf: Bool) throws {
+func `a MIME mail: headers, attached PDF and the HTML’s text`(crlf: Bool) throws {
     let pdf = MailImport.textPDF("Facture")
     let m = MailMessage(source: mail(pdf, crlf: crlf))
     #expect(m.subject == "Votre facture n°1")
@@ -56,7 +56,7 @@ func `un mail MIME : en-têtes, PDF joint et texte du HTML`(crlf: Bool) throws {
     #expect(MailImport.outcome(m, bodyAsPDF: true) == .files(m.pdfs))  // its PDFs, never the body as well
 }
 
-@Test func `un mail sans PDF : à récupérer, ou son texte en PDF`() throws {
+@Test func `a mail without a PDF: to fetch, or its text as a PDF`() throws {
     let source = """
         From: Boutique <shop@example.com>
         Subject: =?ISO-8859-1?Q?Votre_re=E7u?=
@@ -70,35 +70,35 @@ func `un mail MIME : en-têtes, PDF joint et texte du HTML`(crlf: Bool) throws {
     #expect(m.pdfs.isEmpty)
     #expect(m.text == "Merci pour votre achat, déjà payé.")
     #expect(MailImport.outcome(m, bodyAsPDF: false) == .toFetch)
-    guard case .files(let files) = MailImport.outcome(m, bodyAsPDF: true) else { Issue.record("pas de PDF"); return }
+    guard case .files(let files) = MailImport.outcome(m, bodyAsPDF: true) else { Issue.record("no PDF"); return }
     #expect(files.map(\.filename) == ["Votre reçu.pdf"])
     let text = try #require(PDFDocument(data: files[0].data)?.string)
     #expect(text.contains("Objet : Votre reçu"))
     #expect(text.contains("Merci pour votre achat"))
 }
 
-@Test func `un long mail en PDF tient sur plusieurs pages`() throws {
+@Test func `a long mail as a PDF spans several pages`() throws {
     let long = (1...400).map { "Ligne \($0)" }.joined(separator: "\n")
     let doc = try #require(PDFDocument(data: MailImport.textPDF(long)))
     #expect(doc.pageCount > 1)
     #expect(doc.string?.contains("Ligne 400") == true)
 }
 
-@Test func `nom de fichier d’une pièce jointe`() {
+@Test func `file name of an attachment`() {
     #expect(MailMessage.pdfName("a/b:c.PDF", index: 1) == "a-b-c.pdf")
     #expect(MailMessage.pdfName("", index: 2) == "Pièce jointe 2.pdf")
     #expect(MailMessage.pdfName(".pdf", index: 1) == "Pièce jointe 1.pdf")
     #expect(MailMessage.pdfName("..secret", index: 1) == "secret.pdf")
 }
 
-@Test func `paramètres MIME : guillemets et RFC 2231 en morceaux`() {
+@Test func `MIME parameters: quotes and RFC 2231 in pieces`() {
     let (type, p) = MailMessage.parameters(#"Application/PDF; name="a; b.pdf"; filename*0*=utf-8''Re%C3%A7u; filename*1=" final.pdf""#)
     #expect(type == "application/pdf")
     #expect(p["name"] == "a; b.pdf")
     #expect(p["filename"] == "Reçu final.pdf")
 }
 
-@Test func `config : libellés Gmail`() throws {
+@Test func `config: Gmail labels`() throws {
     let json = #"{"mailLabels": [{"label": "Achats", "folder": "~/Achats", "since": "2026-12-01"}], "mailBodyAsPDF": true}"#
     let c = try JSONDecoder().decode(UserConfig.self, from: Data(json.utf8))
     #expect(c.mailLabels == [UserConfig.MailLabel(label: "Achats", folder: "~/Achats", since: "2026-12-01")])

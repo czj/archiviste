@@ -23,7 +23,7 @@ private func writePDF(_ lines: [String], to url: URL) throws {
 
 // MARK: Already handled
 
-@Test func `un fichier renommé sans date reste reconnu comme déjà traité`() throws {
+@Test func `a file renamed without a date is still known as handled`() throws {
     let dir = try tempDir()
     defer { try? FileManager.default.removeItem(at: dir) }
     let scan = dir.appendingPathComponent("Scan 20261109.pdf")
@@ -44,7 +44,7 @@ private func writePDF(_ lines: [String], to url: URL) throws {
     #expect(!Marker.isMarked(edited))
 }
 
-@Test func `un fichier traité qui sort de son dossier puis y revient est à traiter de nouveau`() throws {
+@Test func `a handled file that leaves its folder and comes back is to handle again`() throws {
     let dir = try tempDir()
     defer { try? FileManager.default.removeItem(at: dir) }
     let inbox = dir.appendingPathComponent("inbox"), elsewhere = dir.appendingPathComponent("ailleurs")
@@ -72,7 +72,7 @@ private func writePDF(_ lines: [String], to url: URL) throws {
     #expect(Marker.isMarked(back))
 }
 
-@Test func `une marque d’avant la date d’ajout ne vaut que pour un fichier arrivé avant`() throws {
+@Test func `a mark from before Date Added only counts for a file that arrived before`() throws {
     let dir = try tempDir()
     defer { try? FileManager.default.removeItem(at: dir) }
     let file = dir.appendingPathComponent("a.pdf")
@@ -83,7 +83,7 @@ private func writePDF(_ lines: [String], to url: URL) throws {
     #expect(!Marker.isMarked(file))  // arrived now, after `undatedUntil`: an older version marked it elsewhere
 }
 
-@Test func `une règle reconnaît un fichier revenu par son nom d’avant`() async throws {
+@Test func `a rule recognises a file that came back by its earlier name`() async throws {
     let dir = try tempDir()
     defer { try? FileManager.default.removeItem(at: dir) }
     let file = dir.appendingPathComponent("2026-11-20 - Facture Bouygues Telecom.pdf")
@@ -95,7 +95,7 @@ private func writePDF(_ lines: [String], to url: URL) throws {
     #expect(match.folder.lastPathComponent == "Factures")
 }
 
-@Test func `la sauvegarde de l’original ne porte pas la marque`() throws {
+@Test func `the backup of the original does not carry the mark`() throws {
     let dir = try tempDir()
     defer { try? FileManager.default.removeItem(at: dir) }
     let file = dir.appendingPathComponent("a.pdf"), backup = dir.appendingPathComponent("backup")
@@ -106,7 +106,7 @@ private func writePDF(_ lines: [String], to url: URL) throws {
     #expect(!Marker.isMarked(copies[0]))
 }
 
-@Test func `un simple déplacement, même nom, ne copie pas l’original`() throws {
+@Test func `a plain move, same name, does not copy the original`() throws {
     let dir = try tempDir()
     defer { try? FileManager.default.removeItem(at: dir) }
     let file = dir.appendingPathComponent("Réunion 2026-11-19.m4a"), backup = dir.appendingPathComponent("backup")
@@ -119,7 +119,7 @@ private func writePDF(_ lines: [String], to url: URL) throws {
 
 // MARK: Matching
 
-@Test func `règle sur le nom : expression ICU, Unicode composé`() {
+@Test func `name rule: ICU expression, composed Unicode`() {
     let rule = Rule(filename: "^Facture_EDF_")
     #expect(rule.matches(filename: "Facture_EDF_123.pdf", text: nil))
     #expect(!rule.matches(filename: "facture_edf_123.pdf", text: nil))
@@ -128,7 +128,7 @@ private func writePDF(_ lines: [String], to url: URL) throws {
     #expect(Rule(filename: "Relevé").matches(filename: "Releve\u{301} CIC.pdf", text: nil))
 }
 
-@Test func `règle sur le contenu : toutes les expressions, sans casse ni accents`() {
+@Test func `content rule: every phrase, ignoring case and accents`() {
     let rule = Rule(contains: ["idealo internet GmbH", "Italie"])
     #expect(rule.matches(filename: "x.pdf", text: "IDEALO INTERNET GMBH\nPays : ITALIE"))
     #expect(!rule.matches(filename: "x.pdf", text: "idealo internet GmbH\nAllemagne"))
@@ -137,7 +137,7 @@ private func writePDF(_ lines: [String], to url: URL) throws {
     #expect(!rule.matches(filename: "x.pdf", text: nil))
 }
 
-@Test func `une règle sans condition, désactivée ou invalide ne prend rien`() {
+@Test func `a rule with no condition, disabled or invalid takes nothing`() {
     #expect(!Rule(folder: "~/Documents").matches(filename: "x.pdf", text: "tout"))
     #expect(!Rule(filename: "x", enabled: false).matches(filename: "x.pdf", text: nil))
     let broken = Rule(filename: "(")
@@ -147,7 +147,7 @@ private func writePDF(_ lines: [String], to url: URL) throws {
 
 // MARK: Destination
 
-@Test func `destination : dossier, sous-dossier daté, nom et préfixe`() {
+@Test func `destination: folder, dated subfolder, name and prefix`() {
     let file = URL(fileURLWithPath: "/tmp/Downloads/Invoice-34E86D02-0001.PDF")
     let rule = Rule(filename: "^Invoice-34E86D02-", folder: "/Factures/Achats", subfolder: .yearMonth, rename: "Facture Anthropic API")
     let d = rule.destination(for: file, date: "2026-11-05")
@@ -170,7 +170,7 @@ private func writePDF(_ lines: [String], to url: URL) throws {
     #expect(Rule(filename: "x", rename: "A/B").destination(for: file, date: "2026-11-05").name == "2026-11-05 - A-B.pdf")
 }
 
-@Test func `la première règle qui correspond gagne, date lue par le lecteur de date`() async throws {
+@Test func `the first matching rule wins, date read by the date reader`() async throws {
     let dir = try tempDir()
     defer { try? FileManager.default.removeItem(at: dir) }
     let pdf = dir.appendingPathComponent("document.pdf")
@@ -198,7 +198,7 @@ private func writePDF(_ lines: [String], to url: URL) throws {
     #expect(Marker.originalName(final) == "document.pdf")
 }
 
-@Test func `sans date lue, celle de création du fichier ; sans date utile, pas de lecture`() async throws {
+@Test func `no date read: the file’s creation date; no date needed: no reading`() async throws {
     let dir = try tempDir()
     defer { try? FileManager.default.removeItem(at: dir) }
     let file = dir.appendingPathComponent("DSN_123.pdf")
@@ -211,11 +211,11 @@ private func writePDF(_ lines: [String], to url: URL) throws {
 
     // Neither prefix nor dated subfolder: the model is not asked.
     let plain = Rule(filename: "^DSN_", folder: "/F", datePrefix: false)
-    let p = try #require(await Rules.firstMatch([plain], for: file, readDate: { _ in Issue.record("lu"); return nil }))
+    let p = try #require(await Rules.firstMatch([plain], for: file, readDate: { _ in Issue.record("read"); return nil }))
     #expect(p.dateSource == .unused && p.name == "DSN_123.pdf")
 }
 
-@Test func `nom déjà daté : la date du document d’abord, celle du nom à défaut`() async throws {
+@Test func `name already dated: the document’s date first, else the name’s`() async throws {
     let dir = try tempDir()
     defer { try? FileManager.default.removeItem(at: dir) }
     // An old renamer read the US 10/01/2026 (October 1) as January 10.
@@ -235,13 +235,13 @@ private func writePDF(_ lines: [String], to url: URL) throws {
     // Sorted live (a classeur, no preview): the name's date is kept, the document not even read.
     var live = dating
     live.keepsNameDate = true
-    let moved = try #require(await Rules.firstMatch([live], for: file, readDate: { _ in Issue.record("lu"); return "2026-10-31" }))
+    let moved = try #require(await Rules.firstMatch([live], for: file, readDate: { _ in Issue.record("read"); return "2026-10-31" }))
     #expect(moved.dateSource == .name && moved.name == file.lastPathComponent)
     #expect(moved.folder.path == dir.appendingPathComponent("2026-01").path)
     #expect(Rules.nameDate("2025-13-40 - x.pdf") == nil)  // not a real date
 }
 
-@Test func `dates américaines : mois d’abord quand le document l’écrit ainsi`() {
+@Test func `US dates: month first when the document writes them that way`() {
     let today = Day(2026, 11, 19)!
     // solute-style English invoice: 10/31 can only be month first, so 10/01 is October 1.
     let us = "Date\n10/31/2026\nPeriod 10/01/2026 - 10/31/2026\nDue on 11/14/2026"
@@ -254,7 +254,7 @@ private func writePDF(_ lines: [String], to url: URL) throws {
     #expect(Candidates.dates("Invoice date: October 31, 2026. Paid 1st Nov 2026", today: today) == ["2026-11-01", "2026-10-31"])
 }
 
-@Test func `boîte « règles seulement » : rulesOnly lu, écrit seulement s’il est posé`() throws {
+@Test func `“rules only” inbox: rulesOnly read, written only when set`() throws {
     let downloads = try JSONDecoder().decode(UserConfig.Folder.self, from: Data(#"{"path": "~/Downloads", "rulesOnly": true}"#.utf8))
     #expect(!downloads.usesModel)
     let plain = UserConfig.Folder(path: "~/Desktop")
@@ -262,7 +262,7 @@ private func writePDF(_ lines: [String], to url: URL) throws {
     #expect(!String(decoding: try JSONEncoder().encode(plain), as: UTF8.self).contains("rulesOnly"))
 }
 
-@Test func `dossier relais : moveTo lu, écrit seulement s’il existe`() throws {
+@Test func `relay folder: moveTo read, written only when present`() throws {
     let relay = try JSONDecoder().decode(UserConfig.Folder.self, from: Data(#"{"path": "~/Scans", "moveTo": "~/Desktop"}"#.utf8))
     #expect(relay.relay?.path == UserConfig.expand("~/Desktop").path)
     let plain = UserConfig.Folder(path: "~/Downloads")
@@ -270,7 +270,7 @@ private func writePDF(_ lines: [String], to url: URL) throws {
     #expect(!String(decoding: try JSONEncoder().encode(plain), as: UTF8.self).contains("moveTo"))
 }
 
-@Test func `les règles sur le nom passent avant celles sur le contenu`() async throws {
+@Test func `name rules go before content rules`() async throws {
     let dir = try tempDir()
     defer { try? FileManager.default.removeItem(at: dir) }
     let pdf = dir.appendingPathComponent("Facture_EDF_2026.pdf")
@@ -288,7 +288,7 @@ private func writePDF(_ lines: [String], to url: URL) throws {
     #expect(try #require(await Rules.firstMatch(rules, for: other)).rule.name == "Contenu")
 }
 
-@Test func `le sous-dossier est celui du classeur de destination`() {
+@Test func `the subfolder is the destination classeur’s`() {
     let file = URL(fileURLWithPath: "/tmp/Downloads/x.pdf")
     let sorted = [UserConfig.DatedFolder(path: "/F/Achats", subfolder: .yearMonth),
                   UserConfig.DatedFolder(path: "/F/Off", subfolder: .year, enabled: false)]
@@ -305,7 +305,7 @@ private func writePDF(_ lines: [String], to url: URL) throws {
     #expect(!Rule(filename: "x", folder: "/F/Ventes", datePrefix: false).usesDate(for: file, sorted: sorted))
 }
 
-@Test func `migration : le sous-dossier des règles passe à leur dossier`() throws {
+@Test func `migration: the rules’ subfolder moves to their folder`() throws {
     var config = UserConfig()
     config.datedFolders = [UserConfig.DatedFolder(path: "/F/Achats", subfolder: .yearMonth, datePrefix: true),
                            UserConfig.DatedFolder(path: "/F/Off", subfolder: .year, enabled: false)]
@@ -333,7 +333,7 @@ private func writePDF(_ lines: [String], to url: URL) throws {
     #expect(decoded.datedFolders.first?.subfolder == .year && decoded.datedFolders.first?.datePrefix == true)
 }
 
-@Test func `un dossier est une boîte d’arrivée ou un classeur`() {
+@Test func `a folder is an inbox or a classeur`() {
     var config = UserConfig()
     config.watchedFolders = [UserConfig.Folder(path: "/Users/x/Downloads", enabled: false)]
     config.datedFolders = [UserConfig.DatedFolder(path: "/F/Achats")]
@@ -342,7 +342,7 @@ private func writePDF(_ lines: [String], to url: URL) throws {
     #expect(!config.isListed(URL(fileURLWithPath: "/F/Ventes")))
 }
 
-@Test func `règle tirée d’un fichier : nombres généralisés, type et émetteur du nom proposé`() {
+@Test func `rule drawn from a file: numbers generalised, type and issuer from the suggested name`() {
     let r = Rule.draft(from: "Invoice-DE84E1D9-0026 (1).pdf",
                        suggestedName: "2026-09-17 - Facture Replicate - Calcul GPU - 12.40 USD.pdf")
     #expect(r.nameMatch == NameMatch(words: ["Invoice DE84E1D9"], atStart: true, extensions: ["pdf"]))
@@ -370,7 +370,7 @@ private func writePDF(_ lines: [String], to url: URL) throws {
     #expect(NameMatch(words: ["x"], extensions: ["p+f"]).pattern == #"(?i)x.*\.p\+f\z"#)  // always literal
 }
 
-@Test func `nom en mots : l’expression écrite, puis relue`() {
+@Test func `name as words: the expression written, then read back`() {
     let m = NameMatch(words: ["Facture", "Power UP"], extensions: ["pdf"])
     #expect(m.pattern == #"(?i)Facture.*Power[ _.-]*UP.*\.pdf\z"#)
     #expect(NameMatch(pattern: m.pattern) == m)
@@ -389,7 +389,7 @@ private func writePDF(_ lines: [String], to url: URL) throws {
     #expect(NameMatch(pattern: #"(?i)a\.b\+c"#)?.words == ["a.b+c"])
 }
 
-@Test func `nom en mots : les expressions écrites à la main, relues quand c’est possible`() {
+@Test func `name as words: hand-written expressions, read back when possible`() {
     let simple: [(String, NameMatch)] = [
         ("Facture.+ Power UP", NameMatch(words: ["Facture", "Power UP"])),
         ("Alan.+Facture Prevoyance", NameMatch(words: ["Alan", "Facture Prevoyance"])),
@@ -409,7 +409,7 @@ private func writePDF(_ lines: [String], to url: URL) throws {
     #expect(NameMatch(words: ["x"], extensions: ["mp3", "m4a"]).kind == .custom)
 }
 
-@Test func `xlsx : texte lu, nom de fichier pris tel quel`() throws {
+@Test func `xlsx: text read, file name taken as is`() throws {
     let dir = try tempDir()
     defer { try? FileManager.default.removeItem(at: dir) }
     let xl = dir.appendingPathComponent("xl")
@@ -439,7 +439,7 @@ private func writePDF(_ lines: [String], to url: URL) throws {
 
 // MARK: rules.json
 
-@Test func `rules.json : aller-retour, clés facultatives, ids non stockés`() throws {
+@Test func `rules.json: round trip, optional keys, ids not stored`() throws {
     let dir = try tempDir()
     defer { try? FileManager.default.removeItem(at: dir) }
     let url = dir.appendingPathComponent("rules.json")
