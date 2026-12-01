@@ -81,6 +81,44 @@ final class Updater {
         }
     }
 
+    /// What the menus' update item says: the version found, or a check to run.
+    var menuTitle: String {
+        if let available { String(localized: "Installer Archiviste \(available)…") }
+        else { String(localized: "Rechercher les mises à jour…") }
+    }
+
+    /// Whether the menus' update item can be used (not while a check or an install runs).
+    var menuEnabled: Bool { state != .checking && state != .installing }
+
+    /// The menus' update item: checks now and always answers, with the install dialog, "up to
+    /// date" or "check failed". A check already running (the automatic one) is waited for.
+    func checkFromMenu() {
+        Task {
+            while state == .checking { try? await Task.sleep(for: .milliseconds(200)) }
+            await check()
+            switch state {
+            case .available(let version):
+                offerInstall(version)
+            case .upToDate:
+                inform(String(localized: "Archiviste est à jour"),
+                       String(localized: "La version \(Self.currentVersion) est la plus récente."))
+            case .failed:
+                inform(String(localized: "Recherche impossible"),
+                       String(localized: "Vérifiez la connexion à Internet, puis réessayez."))
+            default:
+                break
+            }
+        }
+    }
+
+    private func inform(_ title: String, _ text: String) {
+        let alert = NSAlert()
+        alert.messageText = title
+        alert.informativeText = text
+        NSApp.activate()
+        alert.runModal()
+    }
+
     /// Asks, then installs `version` and reopens Archiviste.
     func offerInstall(_ version: String) {
         guard Release.isVersion(version) else { return }

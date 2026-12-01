@@ -4338,6 +4338,46 @@
         }
       }
     },
+    "Rechercher les mises à jour…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check for Updates…"
+          }
+        }
+      }
+    },
+    "Archiviste est à jour" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste is up to date"
+          }
+        }
+      }
+    },
+    "La version %@ est la plus récente." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %@ is the latest."
+          }
+        }
+      }
+    },
+    "Vérifiez la connexion à Internet, puis réessayez." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check your internet connection, then try again."
+          }
+        }
+      }
+    },
     "Rechercher les mises à jour automatiquement" : {
       "localizations" : {
         "en" : {

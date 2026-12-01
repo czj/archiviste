@@ -2,6 +2,21 @@
 
 Les versions précédentes sont décrites sur la [page des versions](https://github.com/czj/archiviste/releases).
 
+## Non publié
+
+### Nouveau
+
+- **Rechercher les mises à jour…** dans le menu Archiviste (sous « À propos ») et dans celui
+  de l'icône : la recherche se fait tout de suite et répond toujours, par la proposition
+  d'installer, « Archiviste est à jour » ou « Recherche impossible ». Une version déjà trouvée
+  s'y annonce directement (« Installer Archiviste 1.5.0… »).
+
+### Corrections
+
+- **Menus** : « Réglages… » n'apparaît plus deux fois dans le menu Archiviste, et l'entrée
+  « Activer/Désactiver la règle » du menu Règles perd son « (Espace) », qui reste indiqué sur
+  l'interrupteur de chaque règle.
+
 ## 1.4.1 — 1er décembre 2026
 
 ### Sécurité
@@ -10,12 +25,6 @@ Les versions précédentes sont décrites sur la [page des versions](https://git
   TIFF), quelle que soit l'extension du fichier. Un fichier piégé déposé dans un dossier
   surveillé ne peut plus viser un décodeur d'image plus rare ; il est laissé tel quel
   (« Impossible d'ouvrir »).
-
-### Corrections
-
-- **Menus** : « Réglages… » n'apparaît plus deux fois dans le menu Archiviste, et l'entrée
-  « Activer/Désactiver la règle » du menu Règles perd son « (Espace) », qui reste indiqué sur
-  l'interrupteur de chaque règle.
 
 ## 1.4.0 — 1er décembre 2026
 

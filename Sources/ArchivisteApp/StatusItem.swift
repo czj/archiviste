@@ -107,12 +107,12 @@ final class StatusItem: NSObject, NSMenuDelegate {
         menu.addItem(entry(String(localized: "Règles…"), "") { [weak self] in self?.show(.rules) })
         menu.addItem(entry(String(localized: "Réglages…"), ",") { [weak self] in self?.showSettings() })
         menu.addItem(.separator())
-        if let version = model.updater.available {
-            menu.addItem(entry(String(localized: "Installer Archiviste \(version)…"), "") { [weak self] in
-                self?.model.updater.offerInstall(version)
-            })
-        }
         menu.addItem(entry(String(localized: "À propos d’Archiviste"), "") { About.show() })
+        let update = entry(model.updater.menuTitle, "") { [weak self] in self?.model.updater.checkFromMenu() }
+        // An item with a target and an action is enabled unless the menu reads isEnabled.
+        menu.autoenablesItems = false
+        update.isEnabled = model.updater.menuEnabled
+        menu.addItem(update)
         menu.addItem(entry(String(localized: "Aide d’Archiviste"), "") { NSWorkspace.shared.open(About.readme) })
         menu.addItem(entry(String(localized: "Quitter Archiviste"), "q") {
             AppDelegate.quitting = true
