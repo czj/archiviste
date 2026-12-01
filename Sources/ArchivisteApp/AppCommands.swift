@@ -29,6 +29,9 @@ struct AppCommands: Commands {
     var body: some Commands {
         CommandGroup(replacing: .appInfo) {
             Button("À propos d’Archiviste") { About.show() }
+            // Where Mac apps put it, right under À propos.
+            Button(model.updater.menuTitle) { model.updater.checkFromMenu() }
+                .disabled(!model.updater.menuEnabled)
         }
 
         CommandGroup(replacing: .help) {
