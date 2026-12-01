@@ -142,6 +142,8 @@ final class AppModel {
     var backupDir: URL { settings.backupURL }
     var hasBundle: Bool { Bundle.main.bundleIdentifier != nil }
     @ObservationIgnored private let notifications = Notifications()
+    /// Gmail labels read in Apple Mail (Réglages › Mail).
+    @ObservationIgnored let mail = MailWatcher()
 
     init() {
         reloadConfig()
@@ -157,6 +159,8 @@ final class AppModel {
             engineState = .unavailable(error.localizedDescription)
         }
         syncWatchers()
+        mail.model = self
+        mail.start()
         housekeepingLoop = Task { [weak self] in  // at launch, then daily
             while !Task.isCancelled {
                 await self?.runHousekeeping()
@@ -851,6 +855,13 @@ final class AppModel {
                 }
             }
         }
+    }
+
+    /// The PDFs of a mail, just written to its label's folder: a watched folder takes them itself;
+    /// any other has them named here, like files dropped on the window.
+    func mailArrived(_ urls: [URL], label: UserConfig.MailLabel) {
+        guard !urls.isEmpty else { return }
+        if case .none = role(for: label.url.path) { add(urls, source: label.label) }
     }
 
     /// Everything in the relay folders, passed on (where their destination is there).

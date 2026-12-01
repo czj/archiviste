@@ -4017,6 +4017,186 @@
           }
         }
       }
+    },
+    "Ajouter un libellé…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a label…"
+          }
+        }
+      }
+    },
+    "Archiviste n’a pas le droit de piloter Mail : autorisez-le dans Réglages Système › Confidentialité et sécurité › Automatisation." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste may not control Mail: allow it in System Settings › Privacy & Security › Automation."
+          }
+        }
+      }
+    },
+    "Ces mails reçoivent le libellé « %@ » : la facture est à télécharger sur le site de l’expéditeur. Retrouvez-les dans Gmail sous ce libellé." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These mails get the “%@” label: the invoice is to be downloaded from the sender’s site. Find them in Gmail under that label."
+          }
+        }
+      }
+    },
+    "Dossier où enregistrer les PDF de ce libellé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folder to save this label’s PDFs in"
+          }
+        }
+      }
+    },
+    "En attente : Mail n’est pas ouvert." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting: Mail is not open."
+          }
+        }
+      }
+    },
+    "Enregistrer en PDF les mails sans pièce jointe PDF" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save mails without a PDF attachment as PDF"
+          }
+        }
+      }
+    },
+    "Le texte du mail devient un PDF, nommé et rangé comme une facture : utile pour les reçus envoyés dans le corps du mail." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The mail’s text becomes a PDF, named and filed like an invoice: useful for receipts sent in the body of the mail."
+          }
+        }
+      }
+    },
+    "Libellé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Label"
+          }
+        }
+      }
+    },
+    "Libellé non ajouté dans Mail : %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Label not added in Mail: %@"
+          }
+        }
+      }
+    },
+    "Libellés Gmail" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gmail labels"
+          }
+        }
+      }
+    },
+    "Mail" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mail"
+          }
+        }
+      }
+    },
+    "Relever maintenant" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check now"
+          }
+        }
+      }
+    },
+    "Relevé à %@ : %lld PDF enregistré(s), %lld mail(s) à récupérer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checked at %1$@: %2$lld PDF(s) saved, %3$lld mail(s) to fetch."
+          }
+        }
+      }
+    },
+    "Retirer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove"
+          }
+        }
+      }
+    },
+    "Toutes les 5 minutes, quand Mail est ouvert : Archiviste ne l’ouvre jamais lui-même. La première fois, macOS demande d’autoriser Archiviste à piloter Mail." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every 5 minutes, while Mail is open: Archiviste never opens it itself. The first time, macOS asks to allow Archiviste to control Mail."
+          }
+        }
+      }
+    },
+    "Vos filtres Gmail posent les libellés ; Archiviste lit leurs mails dans Apple Mail, où chaque libellé est un dossier du compte. Les PDF joints vont dans le dossier choisi, nommés comme les autres fichiers (ou par vos règles si ce dossier est surveillé). Le mail reçoit ensuite le libellé « %@ » et n’est plus relu, sur aucun Mac. Seuls les mails reçus depuis la date indiquée sont lus." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Gmail filters set the labels; Archiviste reads their mails in Apple Mail, where each label is a folder of the account. Attached PDFs go to the chosen folder, named like other files (or by your rules if that folder is watched). The mail then gets the “%@” label and is not read again, on any Mac. Only mails received since the date shown are read."
+          }
+        }
+      }
+    },
+    "depuis le %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "since %@"
+          }
+        }
+      }
+    },
+    "ex. Achats, Factures/EDF" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. Purchases, Invoices/EDF"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

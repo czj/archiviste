@@ -109,6 +109,24 @@ Réglages Système › Général › Langue et région). Les noms de fichiers re
   `com.github.czj.pdf-namer.renamed`, du nom d’avant de l’app, qui garde le nom d’origine) le signale. Le modèle ne
   renomme pas non plus les fichiers déjà nommés `AAAA-MM-JJ - …`. Un classeur, lui, range tout fichier posé à sa racine ; en direct, un nom déjà daté garde sa date (seul « Ranger maintenant », avec son aperçu, la corrige d'après le document).
 
+### Les factures reçues par mail (Gmail dans Apple Mail)
+
+Vos filtres Gmail posent déjà des libellés (« Achats », « Factures/EDF »…) ; dans Apple Mail,
+chaque libellé est un dossier du compte. Dans Réglages › Mail, associez un libellé à un
+dossier : toutes les 5 minutes, tant que Mail est ouvert, Archiviste lit les mails de ce
+libellé reçus depuis la date indiquée (celle de l'ajout), et enregistre leurs PDF dans ce
+dossier. Ils y sont nommés comme tout fichier déposé, ou pris par les règles et le modèle si le
+dossier est une boîte d'arrivée, ou datés si c'est un classeur.
+
+- Le mail reçoit ensuite le libellé **`Archiviste/Traité`**, visible dans Gmail partout : il
+  n'est plus jamais relu, sur aucun Mac.
+- Un mail sans PDF (la facture est sur le site de l'expéditeur) reçoit
+  **`Archiviste/À récupérer`** : la liste de ce qui reste à télécharger. Ou, au choix, son
+  texte est enregistré en PDF (reçus envoyés dans le corps du mail).
+- Archiviste pilote Mail par AppleScript (`osascript`) : macOS demande une fois de l'autoriser
+  (Réglages Système › Confidentialité et sécurité › Automatisation). Il n'ouvre jamais Mail
+  lui-même. Les règles Gmail restent le seul endroit où dire ce qui est une facture.
+
 ## Les règles de rangement
 
 Avant tout passage par le modèle, chaque fichier est confronté aux **règles** : d'abord
@@ -235,6 +253,8 @@ recharge toute seule quand l'un des deux change. Toutes les clés sont facultati
 | `confirmBeforeRename` | `false` | fichiers déposés : attendre « Renommer » |
 | `myNames` | `[]` | vous et vos sociétés : le destinataire, jamais pris pour l’émetteur (Réglages › Général) |
 | `tagDocumentType` | `false` | étiquette du Finder au type de document sur les fichiers que le modèle nomme |
+| `mailLabels` | `[]` | libellés Gmail lus dans Apple Mail : `label`, `folder` (où vont les PDF), `since` (`AAAA-MM-JJ`), `enabled` |
+| `mailBodyAsPDF` | `false` | mail sans PDF : son texte en PDF, plutôt que le libellé `Archiviste/À récupérer` |
 
 ## Qualité des noms
 

@@ -2,6 +2,16 @@
 
 Les versions précédentes sont décrites sur la [page des versions](https://github.com/czj/archiviste/releases).
 
+## Non publié
+
+### Nouveau
+
+- **Factures reçues par mail** (Réglages › Mail) : les mails de vos libellés Gmail, lus dans
+  Apple Mail, voient leurs PDF enregistrés dans le dossier de votre choix, où ils sont nommés
+  et rangés comme les autres fichiers. Le mail reçoit ensuite le libellé `Archiviste/Traité`.
+  Un mail sans PDF reçoit `Archiviste/À récupérer` (la facture est sur le site), ou est
+  enregistré lui-même en PDF si vous le préférez.
+
 ## 1.2.1 — 30 novembre 2026
 
 ### Corrections
