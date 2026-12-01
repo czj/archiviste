@@ -435,12 +435,12 @@
         }
       }
     },
-    "Activer la règle (Espace)" : {
+    "Activer la règle" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enable Rule (Space)"
+            "value" : "Enable Rule"
           }
         }
       }
@@ -1285,12 +1285,12 @@
         }
       }
     },
-    "Désactiver la règle (Espace)" : {
+    "Désactiver la règle" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Disable Rule (Space)"
+            "value" : "Disable Rule"
           }
         }
       }

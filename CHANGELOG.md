@@ -11,6 +11,12 @@ Les versions précédentes sont décrites sur la [page des versions](https://git
   surveillé ne peut plus viser un décodeur d'image plus rare ; il est laissé tel quel
   (« Impossible d'ouvrir »).
 
+### Corrections
+
+- **Menus** : « Réglages… » n'apparaît plus deux fois dans le menu Archiviste, et l'entrée
+  « Activer/Désactiver la règle » du menu Règles perd son « (Espace) », qui reste indiqué sur
+  l'interrupteur de chaque règle.
+
 ## 1.4.0 — 1er décembre 2026
 
 ### Nouveau
