@@ -484,7 +484,7 @@ public enum RuleText {
         let opts: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true,
                                      kCGImageSourceThumbnailMaxPixelSize: Config.imageMaxPx]
         guard let data = zipMember(url, "preview.jpg"),
-              let src = CGImageSourceCreateWithData(data as CFData, nil),
+              let src = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceAllowableTypes: ["public.jpeg"]] as CFDictionary),
               let image = CGImageSourceCreateThumbnailAtIndex(src, 0, opts as CFDictionary) else { return nil }
         return await Extractor.ocr(image)
     }

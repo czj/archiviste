@@ -9,6 +9,10 @@ public enum Config {
     public static let imageMaxPx = 1600
     public static let pdfExts: Set<String> = ["pdf"]
     public static let imageExts: Set<String> = ["jpg", "jpeg", "png", "heic", "heif", "webp", "tif", "tiff"]
+    /// The only formats ImageIO may decode for us, whatever a file's extension claims: a crafted
+    /// file in a watched folder can't reach a rarer, less hardened decoder (macOS 27).
+    public static let imageUTIs = ["public.jpeg", "public.png", "public.heic", "public.heif",
+                                   "org.webmproject.webp", "public.tiff"]
     public static let backupPrefix = "RENAME BACKUP"
 
     public static func isSupported(_ url: URL) -> Bool {
