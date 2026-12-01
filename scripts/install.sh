@@ -4,11 +4,15 @@
 #   curl -fsSL https://raw.githubusercontent.com/czj/archiviste/main/scripts/install.sh | zsh
 #
 # A given version: ARCHIVISTE_VERSION=1.2.0 (default: the latest release). Running it again updates.
-# The app is signed ad hoc, not notarized: a file fetched by curl carries no quarantine, so macOS
-# opens it without the "unidentified developer" block a browser download would get.
+# The app is signed with the Archiviste Release key (self-signed), not notarized: a file fetched by
+# curl carries no quarantine, so macOS opens it without the "unidentified developer" block a
+# browser download would get. The latest release must meet REQUIREMENT (versions up to 1.3.0,
+# signed ad hoc, only when asked for by number).
 set -euo pipefail
 
 REPO=czj/archiviste
+# Same as ArchivisteCore/Release.swift (scripts/release.sh checks that they match).
+REQUIREMENT='identifier "com.github.czj.archiviste" and certificate root = H"dab2a6c1e10ea4f7b169bb54c60595183e37c439"'
 VERSION=${ARCHIVISTE_VERSION:-latest}
 APPS=/Applications
 OLD_APPS=~/Applications  # up to 1.0: an older copy there would open instead of this one
@@ -42,6 +46,10 @@ done
 ditto -x -k "$tmp/Archiviste.zip" "$tmp/app"
 tar -xzf "$tmp/archiviste-cli.tar.gz" -C "$tmp"
 [[ -d "$tmp/app/Archiviste.app" && -x "$tmp/archiviste" ]] || die "Archive inattendue."
+if ! codesign --verify --strict -R="$REQUIREMENT" "$tmp/app/Archiviste.app" 2>/dev/null; then
+  [[ $VERSION != latest ]] || die "L’app téléchargée n’est pas signée avec la clé de publication d’Archiviste."
+  print "   (version $VERSION : antérieure à la signature de publication)"
+fi
 
 # A running copy is quit first (an Apple event: no "keep running in the background?" question).
 if pgrep -xq ArchivisteApp; then

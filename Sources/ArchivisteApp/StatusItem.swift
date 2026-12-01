@@ -107,6 +107,11 @@ final class StatusItem: NSObject, NSMenuDelegate {
         menu.addItem(entry(String(localized: "Règles…"), "") { [weak self] in self?.show(.rules) })
         menu.addItem(entry(String(localized: "Réglages…"), ",") { [weak self] in self?.showSettings() })
         menu.addItem(.separator())
+        if let version = model.updater.available {
+            menu.addItem(entry(String(localized: "Installer Archiviste \(version)…"), "") { [weak self] in
+                self?.model.updater.offerInstall(version)
+            })
+        }
         menu.addItem(entry(String(localized: "À propos d’Archiviste"), "") { About.show() })
         menu.addItem(entry(String(localized: "Aide d’Archiviste"), "") { NSWorkspace.shared.open(About.readme) })
         menu.addItem(entry(String(localized: "Quitter Archiviste"), "q") {
