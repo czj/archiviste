@@ -4338,6 +4338,26 @@
         }
       }
     },
+    "Archiviste %@ est disponible" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste %@ is available"
+          }
+        }
+      }
+    },
+    "Installez-la maintenant, ou plus tard depuis le menu Archiviste." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install it now, or later from the Archiviste menu."
+          }
+        }
+      }
+    },
     "Rechercher les mises à jour…" : {
       "localizations" : {
         "en" : {
