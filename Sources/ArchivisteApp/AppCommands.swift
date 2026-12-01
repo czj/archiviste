@@ -23,7 +23,6 @@ extension FocusedValues {
 struct AppCommands: Commands {
     let model: AppModel
     @Environment(\.openWindow) private var openWindow
-    @Environment(\.openSettings) private var openSettings
     @FocusedValue(\.rules) private var rules
     @FocusedValue(\.search) private var search
 
@@ -40,14 +39,9 @@ struct AppCommands: Commands {
             Button("Ouvrir le dossier de configuration") { model.openConfigFolder() }
         }
 
-        // Réglages… (⌘,) opens the Settings window, in front even when another app is active.
-        CommandGroup(replacing: .appSettings) {
-            Button("Réglages…") {
-                NSApp.activate()
-                openSettings()
-            }
-            .keyboardShortcut(",")
-        }
+        // Réglages… (⌘,) is the Settings scene's own item: on macOS 27 replacing .appSettings
+        // no longer removes it, and a custom one showed twice. The app menu only shows while the
+        // app is active, so the system item needs no activation of its own.
 
         CommandGroup(replacing: .newItem) {
             Button("Choisir des fichiers à renommer…") {
@@ -102,8 +96,9 @@ struct AppCommands: Commands {
             Button("Dupliquer la règle") { rules?.duplicate() }
                 .keyboardShortcut("d")
                 .disabled(rules?.hasSelection != true)
-            // Espace in the list; not a menu shortcut, which would take the space bar from text fields.
-            Button(rules?.selectionEnabled == false ? String(localized: "Activer la règle (Espace)") : String(localized: "Désactiver la règle (Espace)")) { rules?.toggle() }
+            // Espace in the list (its switch says so); not a menu shortcut, which would take the
+            // space bar from text fields, nor written in the title, where no other item has one.
+            Button(rules?.selectionEnabled == false ? String(localized: "Activer la règle") : String(localized: "Désactiver la règle")) { rules?.toggle() }
                 .disabled(rules?.hasSelection != true)
             Divider()
             Button("Monter") { rules?.move(-1) }
