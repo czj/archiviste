@@ -31,6 +31,8 @@
 	<string>27.0</string>
 	<key>LSUIElement</key>
 	<true/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Archiviste lit dans Mail les mails de vos libellés Gmail pour en ranger les PDF, et leur ajoute un libellé une fois traités.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 Clément Joubert · Licence MIT</string>
 </dict>

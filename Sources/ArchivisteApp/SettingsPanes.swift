@@ -8,6 +8,7 @@ struct SettingsWindow: View {
     var body: some View {
         TabView {
             Tab("Général", systemImage: "gearshape") { GeneralPane() }
+            Tab("Mail", systemImage: "envelope") { MailPane() }
             Tab("Sauvegardes et ménage", systemImage: "archivebox") { CleanupPane() }
         }
         .scenePadding(.minimum, edges: .top)
@@ -192,5 +193,87 @@ struct CleanupPane: View {
 
     private func chooseBackupDir() {
         if let url = chooseFolders(canCreate: true).first { model.settings.backupDir = UserConfig.abbreviate(url.path) }
+    }
+}
+
+/// Gmail labels read in Apple Mail: each one's PDFs to a folder.
+struct MailPane: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        @Bindable var model = model
+        let mail = model.mail
+        Form {
+            Section {
+                ForEach(model.settings.mailLabels.indices, id: \.self) { i in
+                    // Read through the index only while it exists: a row removed is still drawn once.
+                    MailLabelRow(label: Binding(
+                        get: { i < model.settings.mailLabels.count ? model.settings.mailLabels[i] : UserConfig.MailLabel(label: "", folder: "") },
+                        set: { if i < model.settings.mailLabels.count { model.settings.mailLabels[i] = $0 } })) {
+                        model.settings.mailLabels.remove(at: i)
+                    }
+                }
+                Button("Ajouter un libellé…", systemImage: "plus") {
+                    guard let folder = chooseFolders(canCreate: true, message: String(localized: "Dossier où enregistrer les PDF de ce libellé")).first else { return }
+                    model.settings.mailLabels.append(UserConfig.MailLabel(label: "", folder: folder.path, since: Day.today().iso))
+                }
+            } header: {
+                Text("Libellés Gmail")
+            } footer: {
+                Text("Vos filtres Gmail posent les libellés ; Archiviste lit leurs mails dans Apple Mail, où chaque libellé est un dossier du compte. Les PDF joints vont dans le dossier choisi, nommés comme les autres fichiers (ou par vos règles si ce dossier est surveillé). Le mail reçoit ensuite le libellé « \(MailImport.doneLabel) » et n’est plus relu, sur aucun Mac. Seuls les mails reçus depuis la date indiquée sont lus.")
+                    .font(.subheadline).foregroundStyle(.secondary)
+            }
+            Section {
+                Toggle("Enregistrer en PDF les mails sans pièce jointe PDF", isOn: $model.settings.mailBodyAsPDF)
+            } footer: {
+                Group {
+                    if model.settings.mailBodyAsPDF {
+                        Text("Le texte du mail devient un PDF, nommé et rangé comme une facture : utile pour les reçus envoyés dans le corps du mail.")
+                    } else {
+                        Text("Ces mails reçoivent le libellé « \(MailImport.toFetchLabel) » : la facture est à télécharger sur le site de l’expéditeur. Retrouvez-les dans Gmail sous ce libellé.")
+                    }
+                }
+                .font(.subheadline).foregroundStyle(.secondary)
+            }
+            Section {
+                HStack {
+                    Button("Relever maintenant") { Task { await mail.check() } }
+                        .disabled(mail.checking || model.settings.mailLabels.isEmpty)
+                    if mail.checking { ProgressView().controlSize(.small) }
+                    Spacer()
+                    if let status = mail.status { Text(status).font(.subheadline).foregroundStyle(.secondary) }
+                }
+                if let error = mail.error { Text(error).font(.subheadline).foregroundStyle(.red) }
+            } footer: {
+                Text("Toutes les 5 minutes, quand Mail est ouvert : Archiviste ne l’ouvre jamais lui-même. La première fois, macOS demande d’autoriser Archiviste à piloter Mail.")
+                    .font(.subheadline).foregroundStyle(.secondary)
+            }
+        }
+        .formStyle(.grouped)
+    }
+}
+
+private struct MailLabelRow: View {
+    @Binding var label: UserConfig.MailLabel
+    var remove: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Toggle("", isOn: $label.enabled).labelsHidden()
+                TextField("Libellé", text: $label.label, prompt: Text("ex. Achats, Factures/EDF"))
+                Button("Retirer", systemImage: "minus.circle", action: remove).labelStyle(.iconOnly).buttonStyle(.borderless)
+            }
+            HStack {
+                Image(systemName: "folder").foregroundStyle(.secondary)
+                Text(label.folder).foregroundStyle(.secondary).lineLimit(1).truncationMode(.head).help(label.folder)
+                Button("Changer…") {
+                    if let url = chooseFolders(canCreate: true).first { label.folder = UserConfig.abbreviate(url.path) }
+                }
+                Spacer()
+                if let since = label.since { Text("depuis le \(since)").font(.subheadline).foregroundStyle(.secondary) }
+            }
+        }
+        .padding(.vertical, 2)
     }
 }

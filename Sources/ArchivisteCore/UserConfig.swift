@@ -18,7 +18,9 @@ import Foundation
 ///                          { "path": "~/Desktop", "rulesOnly": true }],
 ///       "confirmBeforeRename": false,
 ///       "myNames": ["Camille Martin", "Martin Conseil"],
-///       "tagDocumentType": true
+///       "tagDocumentType": true,
+///       "mailLabels": [{ "label": "Achats", "folder": "~/Documents/Achats", "since": "2026-12-01" }],
+///       "mailBodyAsPDF": false
 ///     }
 public struct UserConfig: Codable, Equatable, Sendable {
     public struct Folder: Codable, Equatable, Hashable, Sendable, Identifiable {
@@ -73,6 +75,41 @@ public struct UserConfig: Codable, Equatable, Sendable {
     /// to its year (or month) subfolder, dated. Watched like the inboxes; "Ranger maintenant" sorts
     /// the files already there. Only these: never a folder that is not listed.
     public var datedFolders: [DatedFolder] = []
+
+    /// Gmail labels (folders of the account in Apple Mail): the PDFs of their mails go to
+    /// `folder`, which Archiviste watches like an inbox. Read while Mail is open.
+    public var mailLabels: [MailLabel] = []
+    /// A labelled mail without a PDF: saved as a PDF of its text (true), or given the
+    /// "Archiviste/À récupérer" label, as the invoice is on the sender's site (false).
+    public var mailBodyAsPDF = false
+
+    public struct MailLabel: Codable, Equatable, Hashable, Sendable, Identifiable {
+        public var label: String
+        public var folder: String
+        public var enabled = true
+        /// "AAAA-MM-JJ": mails received earlier are left alone (those filed before Archiviste).
+        public var since: String?
+        public var id: String { label }
+        public var url: URL { UserConfig.expand(folder) }
+
+        public init(label: String, folder: String, enabled: Bool = true, since: String? = nil) {
+            self.label = label
+            self.folder = UserConfig.abbreviate(folder)
+            self.enabled = enabled
+            self.since = since
+        }
+
+        public init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            label = try c.decode(String.self, forKey: .label)
+            folder = try c.decode(String.self, forKey: .folder)
+            enabled = try c.decodeIfPresent(Bool.self, forKey: .enabled) ?? true
+            since = try c.decodeIfPresent(String.self, forKey: .since)
+        }
+
+        /// Midnight, local time, of `since`; nil if not set or not a date.
+        public var sinceDate: Date? { since.flatMap { Day(iso: $0) }?.date() }
+    }
 
     public struct DatedFolder: Codable, Equatable, Hashable, Sendable, Identifiable {
         public var path: String
@@ -158,6 +195,8 @@ public struct UserConfig: Codable, Equatable, Sendable {
         datedFolders = try c.decodeIfPresent([DatedFolder].self, forKey: .datedFolders) ?? d.datedFolders
         myNames = try c.decodeIfPresent([String].self, forKey: .myNames) ?? d.myNames
         tagDocumentType = try c.decodeIfPresent(Bool.self, forKey: .tagDocumentType) ?? d.tagDocumentType
+        mailLabels = try c.decodeIfPresent([MailLabel].self, forKey: .mailLabels) ?? d.mailLabels
+        mailBodyAsPDF = try c.decodeIfPresent(Bool.self, forKey: .mailBodyAsPDF) ?? d.mailBodyAsPDF
     }
 
     public var backupURL: URL { Self.expand(backupDir) }
