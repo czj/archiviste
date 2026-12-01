@@ -10,6 +10,10 @@ Les versions précédentes sont décrites sur la [page des versions](https://git
   de l'icône : la recherche se fait tout de suite et répond toujours, par la proposition
   d'installer, « Archiviste est à jour » ou « Recherche impossible ». Une version déjà trouvée
   s'y annonce directement (« Installer Archiviste 1.5.0… »).
+- **Une notification annonce chaque nouvelle version**, une seule fois : « Archiviste 1.5.0
+  est disponible », avec un bouton Installer. La recherche automatique (au lancement, puis
+  toutes les 12 heures) passait jusqu'ici inaperçue tant qu'on n'ouvrait ni un menu ni les
+  Réglages.
 
 ### Corrections
 
