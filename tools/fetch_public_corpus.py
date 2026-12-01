@@ -18,7 +18,7 @@ dest = sys.argv[2] if len(sys.argv) > 2 else "corpus/public/french-invoices-synt
 root = snapshot_download(REPO, repo_type="dataset", allow_patterns=[f"data/{split}*", f"*/{split}*"])
 files = sorted(os.path.join(d, f) for d, _, fs in os.walk(root) for f in fs if f.endswith(".parquet") and split in f)
 if not files:
-    sys.exit(f"Aucun fichier parquet « {split} » dans {root}")
+    sys.exit(f"No \"{split}\" parquet file in {root}")
 os.makedirs(dest, exist_ok=True)
 
 
@@ -71,4 +71,4 @@ for path in files:
 with open(os.path.join(dest, "corpus.json"), "w", encoding="utf-8") as f:
     json.dump({"source": f"https://huggingface.co/datasets/{REPO} (Apache-2.0)", "documents": documents},
               f, ensure_ascii=False, indent=2)
-print(f"✓ {len(documents)} factures dans {dest}")
+print(f"✓ {len(documents)} invoices in {dest}")

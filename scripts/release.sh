@@ -14,36 +14,36 @@ ROOT="${0:A:h:h}"
 cd "$ROOT"
 
 die() { print -P "%F{red}✗%f $*" >&2; exit 1; }
-(( $# <= 2 )) || die "usage : scripts/release.sh [<version> [<notes.md>]]"
+(( $# <= 2 )) || die "usage: scripts/release.sh [<version> [<notes.md>]]"
 plist=$(defaults read "$ROOT/Resources/Info" CFBundleShortVersionString)
 VERSION=${${1:-$plist}#v}
 if git ls-remote --exit-code -q --tags origin "refs/tags/v$VERSION" >/dev/null; then
-  [[ -n ${GITHUB_ACTIONS:-} ]] || die "le tag v$VERSION existe déjà"
-  print "v$VERSION est déjà publiée : rien à faire."; exit 0
+  [[ -n ${GITHUB_ACTIONS:-} ]] || die "tag v$VERSION already exists"
+  print "v$VERSION is already published: nothing to do."; exit 0
 fi
 if (( $# == 2 )); then
   NOTES=${2:A}
-  [[ -f $NOTES ]] || die "notes introuvables : $2"
+  [[ -f $NOTES ]] || die "notes not found: $2"
 else
   mkdir -p "$ROOT/build"
   NOTES="$ROOT/build/notes-$VERSION.md"
   "$ROOT/scripts/release-notes.sh" "$VERSION" > "$NOTES"
 fi
-[[ -z $(git status --porcelain) ]] || die "copie de travail non propre"
+[[ -z $(git status --porcelain) ]] || die "working copy not clean"
 if [[ -z ${GITHUB_ACTIONS:-} ]]; then  # GitHub Actions checks out the pushed commit of main itself
-  [[ $(git branch --show-current) == main ]] || die "à lancer depuis main"
+  [[ $(git branch --show-current) == main ]] || die "run it from main"
   git fetch -q origin main
-  [[ $(git rev-parse HEAD) == $(git rev-parse origin/main) ]] || die "main n'est pas à jour avec origin/main"
+  [[ $(git rev-parse HEAD) == $(git rev-parse origin/main) ]] || die "main is not up to date with origin/main"
 fi
-[[ $plist == $VERSION ]] || die "Info.plist indique $plist, pas $VERSION"
+[[ $plist == $VERSION ]] || die "Info.plist says $plist, not $VERSION"
 
 swift test
 ARCHIVISTE_SIGN_IDENTITY="Archiviste Release" ARCHIVISTE_REQUIRE_SIGNATURE=1 scripts/build-app.sh --no-install
 # The requirement the app's updater and install.sh check (ArchivisteCore/Release.swift).
 requirement=$(scripts/release-requirement.sh)
 codesign --verify --strict -R="$requirement" "$ROOT/build/Archiviste.app" \
-  || die "l’app n’est pas signée avec la clé Archiviste Release"
-grep -qF "REQUIREMENT='$requirement'" scripts/install.sh || die "install.sh n’exige pas $requirement"
+  || die "the app is not signed with the Archiviste Release key"
+grep -qF "REQUIREMENT='$requirement'" scripts/install.sh || die "install.sh does not require $requirement"
 BINDIR=$(swift build -c release --show-bin-path)
 
 OUT="$ROOT/build/release"

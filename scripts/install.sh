@@ -21,11 +21,11 @@ BIN=~/.local/bin
 say() { print -P "%F{green}==>%f $*"; }
 die() { print -P "%F{red}✗%f $*" >&2; exit 1; }
 
-[[ $(uname -s) == Darwin ]] || die "Archiviste est une app macOS."
-[[ $(uname -m) == arm64 ]] || die "Archiviste demande un Mac Apple silicon (Apple Intelligence)."
+[[ $(uname -s) == Darwin ]] || die "Archiviste is a macOS app."
+[[ $(uname -m) == arm64 ]] || die "Archiviste needs an Apple silicon Mac (Apple Intelligence)."
 major=$(sw_vers -productVersion | cut -d. -f1)
-(( major >= 27 )) || die "Archiviste demande macOS 27 ou plus récent (ce Mac : $(sw_vers -productVersion))."
-[[ -w $APPS ]] || die "Impossible d’écrire dans $APPS : un compte administrateur est nécessaire."
+(( major >= 27 )) || die "Archiviste needs macOS 27 or later (this Mac: $(sw_vers -productVersion))."
+[[ -w $APPS ]] || die "Cannot write to $APPS: an administrator account is needed."
 
 if [[ -n ${ARCHIVISTE_BASE_URL:-} ]]; then  # tests: a folder of assets (file://…)
   base=$ARCHIVISTE_BASE_URL
@@ -37,23 +37,23 @@ fi
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-say "Téléchargement d’Archiviste ($VERSION)…"
+say "Downloading Archiviste ($VERSION)…"
 for asset in Archiviste.zip archiviste-cli.tar.gz SHA256SUMS; do
-  curl -fsSL --retry 2 "$base/$asset" -o "$tmp/$asset" || die "Impossible de télécharger $asset depuis $base"
+  curl -fsSL --retry 2 "$base/$asset" -o "$tmp/$asset" || die "Cannot download $asset from $base"
 done
-(cd "$tmp" && shasum -a 256 -c SHA256SUMS >/dev/null) || die "Somme de contrôle incorrecte : téléchargement abîmé."
+(cd "$tmp" && shasum -a 256 -c SHA256SUMS >/dev/null) || die "Wrong checksum: the download is damaged."
 
 ditto -x -k "$tmp/Archiviste.zip" "$tmp/app"
 tar -xzf "$tmp/archiviste-cli.tar.gz" -C "$tmp"
-[[ -d "$tmp/app/Archiviste.app" && -x "$tmp/archiviste" ]] || die "Archive inattendue."
+[[ -d "$tmp/app/Archiviste.app" && -x "$tmp/archiviste" ]] || die "Unexpected archive."
 if ! codesign --verify --strict -R="$REQUIREMENT" "$tmp/app/Archiviste.app" 2>/dev/null; then
-  [[ $VERSION != latest ]] || die "L’app téléchargée n’est pas signée avec la clé de publication d’Archiviste."
-  print "   (version $VERSION : antérieure à la signature de publication)"
+  [[ $VERSION != latest ]] || die "The downloaded app is not signed with Archiviste's release key."
+  print "   (version $VERSION: older than the release signature)"
 fi
 
 # A running copy is quit first (an Apple event: no "keep running in the background?" question).
 if pgrep -xq ArchivisteApp; then
-  say "Arrêt de la version en cours…"
+  say "Quitting the running version…"
   osascript -e 'tell application id "com.github.czj.archiviste" to quit' >/dev/null 2>&1 || true
   for _ in {1..20}; do pgrep -xq ArchivisteApp || break; sleep 0.5; done
 fi
@@ -61,7 +61,7 @@ fi
 # Up to 1.0 the app was "PDF Namer": quit and remove it. Its settings, rules and history move over
 # on Archiviste's first launch; if it opened at login, Archiviste takes its place.
 if [[ -d "$APPS/PDF Namer.app" || -d "$OLD_APPS/PDF Namer.app" || -x "$BIN/pdf-namer" ]]; then
-  say "Remplacement de PDF Namer, l'ancien nom d'Archiviste…"
+  say "Replacing PDF Namer, Archiviste's former name…"
   if osascript -e 'tell application "System Events" to get the name of every login item' 2>/dev/null | grep -q "PDF Namer"; then
     defaults write com.github.czj.archiviste replaceLoginItem -bool true
     osascript -e 'tell application "System Events" to delete login item "PDF Namer"' >/dev/null 2>&1 || true
@@ -78,7 +78,7 @@ install -m 755 "$tmp/archiviste" "$BIN/archiviste"
 xattr -dr com.apple.quarantine "$APPS/Archiviste.app" 2>/dev/null || true
 
 installed=$(defaults read "$APPS/Archiviste.app/Contents/Info" CFBundleShortVersionString 2>/dev/null || echo "?")
-say "Archiviste $installed installé : $APPS/Archiviste.app et $BIN/archiviste"
-[[ ":$PATH:" == *":$BIN:"* ]] || print "   Ajoutez $BIN à votre PATH pour la commande archiviste."
-print "   Apple Intelligence doit être activé (Réglages Système › Apple Intelligence et Siri)."
+say "Archiviste $installed installed: $APPS/Archiviste.app and $BIN/archiviste"
+[[ ":$PATH:" == *":$BIN:"* ]] || print "   Add $BIN to your PATH for the archiviste command."
+print "   Apple Intelligence must be turned on (System Settings › Apple Intelligence & Siri)."
 open "$APPS/Archiviste.app"
