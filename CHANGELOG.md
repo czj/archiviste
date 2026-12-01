@@ -2,7 +2,7 @@
 
 Les versions précédentes sont décrites sur la [page des versions](https://github.com/czj/archiviste/releases).
 
-## Non publié
+## 1.4.1 — 1er décembre 2026
 
 ### Sécurité
 
