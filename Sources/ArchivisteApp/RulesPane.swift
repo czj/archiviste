@@ -135,7 +135,7 @@ struct RulesPane: View {
     private func subtitle(_ rule: Rule) -> String {
         let folder = RuleStyle.folderTitle(rule)
         if sort != .folder, !rule.label.localizedStandardContains(folder) {
-            return rule.folder.isEmpty ? String(localized: "stays in place") : "→ " + folder
+            return rule.folder.isEmpty ? String(localized: "stays in place") : String(localized: "→ \(folder)")
         }
         if !rule.contains.isEmpty {
             return String(localized: "contains \(rule.contains.map(RuleStyle.quoted).joined(separator: " + "))")
@@ -502,7 +502,7 @@ private struct TesterPanel: View {
                         RuleIcon(rule: match.rule, size: 20)
                         Text("Rule \(match.index + 1) · \(match.rule.label)").lineLimit(1)
                         Spacer(minLength: 0)
-                        Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+                        Image(systemName: "chevron.forward").foregroundStyle(.tertiary)
                     }
                     .contentShape(Rectangle())
                 }

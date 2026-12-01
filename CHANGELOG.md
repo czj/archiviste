@@ -6,6 +6,9 @@ Earlier versions are described on the [releases page](https://github.com/czj/arc
 
 ### New
 
+- **The app is available in 34 languages**, all those macOS offers, and follows the system
+  language; English is now the default. The `archiviste` command answers in English. File
+  names stay in French.
 - **Check for Updates…** in the Archiviste menu (under "About Archiviste") and in the icon's
   menu: the check runs right away and always answers, with an offer to install,
   "Archiviste is up to date" or "Check failed". A version already found shows up there

@@ -143,7 +143,7 @@ private struct FlowDiagram: View {
     }
 
     private struct Arrow: View {
-        var body: some View { Image(systemName: "arrow.right").font(.subheadline).foregroundStyle(.secondary) }
+        var body: some View { Image(systemName: "arrow.forward").font(.subheadline).foregroundStyle(.secondary) }
     }
 }
 
@@ -167,7 +167,7 @@ private struct InboxRow: View {
 
     var body: some View {
         HStack {
-            Image(systemName: folder.relay == nil ? "tray.and.arrow.down" : "arrow.right.circle")
+            Image(systemName: folder.relay == nil ? "tray.and.arrow.down" : "arrow.forward.circle")
                 .foregroundStyle(.tint).frame(width: 20)
             FolderLabel(name: folder.name, path: folder.path)
             Spacer()

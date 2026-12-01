@@ -314,7 +314,7 @@ final class AppModel {
             || waitingForVolume.contains { $0.url == url }
     }
 
-    /// The folders listed under "Classement par date", and only those.
+    /// The folders listed under "Sort by date" (the binders), and only those.
     private func datedFolders() -> [(URL, Rule)] {
         settings.datedFolders.filter(\.enabled).map { ($0.url.standardizedFileURL, $0.rule) }
     }
@@ -714,7 +714,7 @@ final class AppModel {
 
     /// A new rule drafted from a file ("files named like this go there, named so"), selected in the
     /// Rules window with the file under test, for the user to adjust.
-    /// `dated`: the suggestion comes from "Classement par date", not from one of the rules.
+    /// `dated`: the suggestion comes from "Sort by date" (a binder), not from one of the rules.
     func makeRule(from url: URL, suggestion: Suggestion? = nil, originalName: String? = nil, dated: Bool = false) {
         var rule = Rule.draft(from: originalName ?? Marker.originalName(url) ?? url.lastPathComponent,
                               suggestedName: suggestion?.match == nil ? suggestion?.name : nil)

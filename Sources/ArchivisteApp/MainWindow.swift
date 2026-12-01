@@ -160,7 +160,7 @@ private struct InboxRow: View {
             Label {
                 Text(folder.name).lineLimit(1).truncationMode(.middle)
             } icon: {
-                Image(systemName: folder.relay != nil ? "arrow.right.circle" : "tray.and.arrow.down")
+                Image(systemName: folder.relay != nil ? "arrow.forward.circle" : "tray.and.arrow.down")
                     .foregroundStyle(live ? Color.accentColor : .secondary)
             }
             .badge(Text(Image(systemName: "circle.fill")).font(.system(size: 7)).foregroundStyle(color))

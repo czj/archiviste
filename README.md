@@ -54,9 +54,12 @@ run as `@concurrent`.
 
 ## The menu bar app
 
-The app speaks English, French, German, Italian, Spanish, Portuguese, Dutch, Danish and Polish:
-it follows the system language (per-app choice in System Settings › General › Language &
-Region). File names stay in French.
+The app is available in 34 languages, all those macOS offers (English, French, German,
+Spanish, Italian, Brazilian and European Portuguese, Dutch, Danish, Swedish, Norwegian,
+Finnish, Polish, Czech, Slovak, Croatian, Hungarian, Romanian, Greek, Catalan, Russian,
+Ukrainian, Turkish, Arabic, Hebrew, Hindi, Thai, Vietnamese, Indonesian, Malay, Japanese,
+Korean, Simplified and Traditional Chinese): it follows the system language (per-app choice
+in System Settings › General › Language & Region). File names stay in French.
 
 - Clicking the menu bar icon opens the Archiviste window: Activity (drop files, rename
   history with search, which you can clear), Rules, Folders (⌘1 to ⌘3). Preferences have
