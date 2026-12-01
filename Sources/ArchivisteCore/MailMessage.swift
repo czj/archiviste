@@ -255,7 +255,7 @@ public struct MailMessage: Sendable {
     static let cellTags = Rx(#"(?i)<\s*/t[dh]\s*>"#)
     static let listItem = Rx(#"(?i)<\s*li\b[^>]*>"#)
     static let tags = Rx(#"<[^>]*>"#)
-    static let spaces = Rx(#"[ \t\u{00A0}]+"#)
+    static let spaces = Rx(#"[ \t\u00A0]+"#)
     static let blankLines = Rx(#"\n\s*\n(\s*\n)+"#)
     static let numericEntity = Rx(#"&#(x[0-9a-fA-F]+|[0-9]+);"#)
 
