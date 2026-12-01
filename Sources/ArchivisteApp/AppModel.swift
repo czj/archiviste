@@ -112,7 +112,7 @@ final class AppModel {
     private(set) var rules: [Rule] = [] {
         didSet {
             guard rules != oldValue, loaded, rulesError == nil else { return }
-            do { try Rules.save(rules) } catch { rulesError = String(localized: "Enregistrement impossible : \(error.localizedDescription)") }
+            do { try Rules.save(rules) } catch { rulesError = String(localized: "Couldn’t save: \(error.localizedDescription)") }
         }
     }
     /// rules.json exists but can't be read: shown, and nothing is written.
@@ -142,9 +142,9 @@ final class AppModel {
     var backupDir: URL { settings.backupURL }
     var hasBundle: Bool { Bundle.main.bundleIdentifier != nil }
     @ObservationIgnored private let notifications = Notifications()
-    /// Gmail labels read in Apple Mail (Réglages › Mail).
+    /// Gmail labels read in Apple Mail (Settings › Mail).
     @ObservationIgnored let mail = MailWatcher()
-    /// New versions on GitHub (Réglages › Général).
+    /// New versions on GitHub (Settings › General).
     @ObservationIgnored let updater = Updater()
 
     init() {
@@ -156,7 +156,7 @@ final class AppModel {
             engineState = .ready
         } catch EngineError.unavailable(let reason) {
             // ArchivisteCore's message stays French (the CLI's); this one follows the app's language.
-            engineState = .unavailable(String(localized: "Modèle Apple indisponible (\(reason)). Activez Apple Intelligence dans Réglages Système › Apple Intelligence et Siri."))
+            engineState = .unavailable(String(localized: "Apple model unavailable (\(reason)). Turn on Apple Intelligence in System Settings › Apple Intelligence & Siri."))
         } catch {
             engineState = .unavailable(error.localizedDescription)
         }
@@ -214,7 +214,7 @@ final class AppModel {
         for url in files where (Config.isSupported(url) && !rulesOnly || !rules.isEmpty) && Config.isFileForRules(url) {
             guard !isQueued(url) else { continue }
             if Marker.isMarked(url) {  // renamed or filed by Archiviste before, whatever its name now
-                if source == nil { items.append(Item(url: url, source: nil, phase: .skipped(String(localized: "déjà traité")))) }
+                if source == nil { items.append(Item(url: url, source: nil, phase: .skipped(String(localized: "already handled")))) }
                 continue
             }
             items.removeAll { $0.url == url && $0.phase == Self.stuckPhase }  // a stalled copy that came through after all
@@ -391,18 +391,18 @@ final class AppModel {
                 return
             }
             // 2. The model, for PDFs and images not named "AAAA-MM-JJ - …" yet.
-            guard Config.isSupported(item.url), !item.rulesOnly else { leave(item, String(localized: "aucune règle")); return }
+            guard Config.isSupported(item.url), !item.rulesOnly else { leave(item, String(localized: "no rule")); return }
             guard !Naming.isNamed(item.url.lastPathComponent) else {
-                leave(item, String(localized: "déjà nommé (« AAAA-MM-JJ - … »)")); return
+                leave(item, String(localized: "already named (“YYYY-MM-DD - …”)")); return
             }
             let extraction = startExtraction(item)
             // Overlap the next file's OCR with this file's model call: one file ahead, never more.
             if let next = items.first(where: { $0.phase == .waiting }) { _ = startExtraction(next) }
             let ex = try await extraction.value
-            guard let engine else { throw EngineError.unavailable("non chargé") }
+            guard let engine else { throw EngineError.unavailable("not loaded") }
             item.phase = .analyzing
             guard let s = try await Namer.suggest(item.url, ex, engine: engine, myNames: settings.myNames) else {
-                item.phase = .skipped(String(localized: "rien de lisible")); return
+                item.phase = .skipped(String(localized: "nothing readable")); return
             }
             item.suggestion = s
             item.took = Date().timeIntervalSince(t0)
@@ -431,7 +431,7 @@ final class AppModel {
         let moves = firstRename && item.suggestion?.match.map { $0.folder.standardizedFileURL != item.url.deletingLastPathComponent().standardizedFileURL } == true
         guard name != item.url.lastPathComponent || moves, !name.contains("/") else { return }
         if firstRename, let folder = item.suggestion?.match?.folder, let volume = Volumes.missing(for: folder) {
-            item.phase = .failed(String(localized: "Disque « \(volume) » non connecté"))
+            item.phase = .failed(String(localized: "Disk “\(volume)” not connected"))
             return
         }
         let previous = item.url.path  // a later edit replaces the history entry of this path
@@ -445,7 +445,7 @@ final class AppModel {
             if firstRename { item.addedTags = addTags(to: final, for: item) }
             item.identity = FileIdentity(final)
             var history = recent  // one change, so one write to UserDefaults
-            // By path, not by original name: other files arrived as « Scan.pdf » keep their entries.
+            // By path, not by original name: other files arrived as "Scan.pdf" keep their entries.
             // A later edit keeps the entry's id: the notification already shown still undoes it.
             let kept = firstRename ? nil : history.first { $0.path == previous }?.id
             history.removeAll { $0.path == final.path || !firstRename && $0.path == previous }
@@ -509,16 +509,16 @@ final class AppModel {
     private func undoProblem(_ url: URL, identity: FileIdentity?, backTo folder: URL) -> String? {
         // Its own disk first: a file on a share not mounted now has not gone, it comes back with it.
         if let volume = Volumes.missing(for: url.deletingLastPathComponent()) {
-            return String(localized: "Disque « \(volume) » non connecté")
+            return String(localized: "Disk “\(volume)” not connected")
         }
         guard let now = FileIdentity(url) else {
-            return String(localized: "« \(url.lastPathComponent) » n’est plus là : déplacé ou supprimé depuis, rien n’est annulé")
+            return String(localized: "“\(url.lastPathComponent)” is no longer there: moved or deleted since, nothing was undone")
         }
         if let identity, identity != now {
-            return String(localized: "« \(url.lastPathComponent) » est maintenant un autre fichier : rien n’est annulé")
+            return String(localized: "“\(url.lastPathComponent)” is now a different file: nothing was undone")
         }
         if let volume = Volumes.missing(for: folder) {
-            return String(localized: "Disque « \(volume) » non connecté")
+            return String(localized: "Disk “\(volume)” not connected")
         }
         return nil
     }
@@ -535,7 +535,7 @@ final class AppModel {
         return restored
     }
 
-    func skip(_ item: Item) { item.phase = .skipped(String(localized: "ignoré")) }
+    func skip(_ item: Item) { item.phase = .skipped(String(localized: "skipped")) }
 
     /// The Finder tags a file gets as it is filed: its rule's, or its type when the model named it
     /// and the setting asks. Returns those actually added (the file may already have some).
@@ -550,7 +550,7 @@ final class AppModel {
         do {
             return try FinderTags.add(tags, to: url)
         } catch {
-            log.error("Étiquettes : \(error.localizedDescription, privacy: .public)")
+            log.error("Tags: \(error.localizedDescription, privacy: .public)")
             return []
         }
     }
@@ -560,7 +560,7 @@ final class AppModel {
     /// A rule files this one to a volume that is not there: it waits, with one notification per
     /// volume, and goes as soon as a volume is mounted (the next pass parks it again if it is not that one).
     private func park(_ item: Item, on volume: String) {
-        item.phase = .skipped(String(localized: "en attente du disque « \(volume) »"))
+        item.phase = .skipped(String(localized: "waiting for disk “\(volume)”"))
         // The same file dropped again while it waits: one wait (and one card) per file, or the
         // second would try to file a file the first one already moved.
         let stale = waitingForVolume.filter { $0 !== item && $0.url == item.url }
@@ -575,8 +575,8 @@ final class AppModel {
     private func notifyMissing(_ volume: String) {
         if missingVolumes.insert(volume).inserted, hasBundle {
             let content = UNMutableNotificationContent()
-            content.title = String(localized: "Disque « \(volume) » non connecté")
-            content.body = String(localized: "Les fichiers à y ranger attendent : ils partiront dès qu’il sera branché.")
+            content.title = String(localized: "Disk “\(volume)” not connected")
+            content.body = String(localized: "Files to be filed there are waiting: they will go as soon as it is connected.")
             UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "volume-" + volume, content: content, trigger: nil))
         }
     }
@@ -620,13 +620,13 @@ final class AppModel {
     }
 
     /// The card of a file a watched folder left because it stayed marked as being copied.
-    static var stuckPhase: Item.Phase { .skipped(String(localized: "copie interrompue ? laissé de côté")) }
+    static var stuckPhase: Item.Phase { .skipped(String(localized: "copy cut short? left aside")) }
 
     /// A file a watched folder left because it stayed marked as being copied (a copy cut short?).
     /// The watcher takes it again if it changes; its card then goes.
     private func leaveStuck(_ urls: [URL], source: String) {
         for url in urls where !isQueued(url) {
-            log.warning("Copie interrompue ? \(url.path, privacy: .private)")
+            log.warning("Copy interrupted? \(url.path, privacy: .private)")
             items.append(Item(url: url, source: source, phase: Self.stuckPhase))
         }
         trimFinished()
@@ -653,15 +653,15 @@ final class AppModel {
     var selectedRuleID: Rule.ID?
     /// A file the Rules window tests as soon as it appears.
     var pendingTest: URL?
-    /// Fichier › Nouvelle règle from another page: the Rules page adds one as it appears.
+    /// File › New Rule from another page: the Rules page adds one as it appears.
     var pendingNewRule = false
 
-    /// Fichier › Tester un fichier sur les règles: the Rules page shows the result.
+    /// File › Test a File Against the Rules…: the Rules page shows the result.
     func chooseTestFile() {
         NSApp.activate()
         let panel = NSOpenPanel()
         panel.allowsMultipleSelection = false
-        panel.prompt = String(localized: "Tester")
+        panel.prompt = String(localized: "Test")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         section = .rules
         pendingTest = url
@@ -697,7 +697,7 @@ final class AppModel {
         rules[i] = rule
         if editingRule == id, rulesUndo?.canUndo == true { return }  // the same edit going on
         editingRule = id
-        registerRestore(before, String(localized: "Modifier la règle"))
+        registerRestore(before, String(localized: "Edit Rule"))
     }
 
     private func registerRestore(_ old: [Rule], _ action: String) {
@@ -723,7 +723,7 @@ final class AppModel {
             // As it is now, where it is now: the list may have changed since the file was filed or tested.
             let now = rules.firstIndex { $0.id == match.rule.id }
             rule = now.map { rules[$0] } ?? match.rule
-            rule.name = String(localized: "\(rule.label) (variante)")
+            rule.name = String(localized: "\(rule.label) (variant)")
             at = now.map { $0 + 1 } ?? rules.count
         } else if let match = suggestion?.match {
             // Sorted by a classeur, whose inner rule takes any name: keep only where it files and
@@ -732,7 +732,7 @@ final class AppModel {
             rule.datePrefix = match.rule.datePrefix
         }
         rule.id = UUID()
-        changeRules(String(localized: "Nouvelle règle")) { $0.insert(rule, at: min(at, $0.count)) }
+        changeRules(String(localized: "New Rule")) { $0.insert(rule, at: min(at, $0.count)) }
         selectedRuleID = rule.id
         pendingTest = url
         section = .rules
@@ -742,7 +742,7 @@ final class AppModel {
     func stop() {
         for item in items where !item.tidy && item.phase == .waiting {
             item.extraction?.cancel()
-            item.phase = .skipped(String(localized: "arrêté"))
+            item.phase = .skipped(String(localized: "stopped"))
         }
     }
 
@@ -891,7 +891,7 @@ final class AppModel {
             do {
                 moved.append(try Files.move(url, to: url.lastPathComponent, in: folder))
             } catch {
-                log.error("Relais \(url.lastPathComponent, privacy: .public) : \(error.localizedDescription, privacy: .public)")
+                log.error("Relay \(url.lastPathComponent, privacy: .public): \(error.localizedDescription, privacy: .public)")
             }
         }
         return moved
@@ -923,14 +923,14 @@ final class AppModel {
         return already
     }
 
-    /// A file from a watched folder was renamed: say so, with Annuler and Afficher dans le Finder.
+    /// A file from a watched folder was renamed: say so, with Undo and Show in Finder.
     private func notify(_ entry: RecentEntry, source: String, filed: Bool) {
         guard hasBundle else { return }
         let content = UNMutableNotificationContent()
-        content.title = String(localized: "Archiviste · dossier \(source)")
+        content.title = String(localized: "Archiviste · \(source) folder")
         content.body = filed
-            ? String(localized: "Rangé dans \(entry.url.deletingLastPathComponent().lastPathComponent) : « \(entry.newName) »")
-            : String(localized: "Nouveau fichier renommé : « \(entry.newName) »")
+            ? String(localized: "Filed in \(entry.url.deletingLastPathComponent().lastPathComponent): “\(entry.newName)”")
+            : String(localized: "New file renamed: “\(entry.newName)”")
         content.categoryIdentifier = Notifications.renamed
         content.userInfo = [Notifications.entry: entry.id.uuidString]
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: entry.id.uuidString, content: content, trigger: nil))
@@ -941,16 +941,16 @@ final class AppModel {
     func runHousekeeping() async {
         let r = await Files.housekeeping(backupDir, backupMaxAgeDays: settings.backupMaxAge,
                                          expireMaxAgeDays: settings.expireMaxAge)
-        lastHousekeeping = String(localized: "\(r.purged.count) sauvegarde(s) supprimée(s)") + ", "
-            + String(localized: "\(r.trashed.count) élément(s) mis à la corbeille")
-        log.info("Ménage : \(r.purged.count) sauvegarde(s), \(r.trashed.count) élément(s) à la corbeille")
+        lastHousekeeping = String(localized: "\(r.purged.count) backups deleted") + ", "
+            + String(localized: "\(r.trashed.count) items moved to the Trash")
+        log.info("Cleanup: \(r.purged.count) backup(s), \(r.trashed.count) item(s) to the Trash")
     }
 
     func setLaunchAtLogin(_ on: Bool) {
         do {
             if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
         } catch {
-            log.error("Ouverture au démarrage : \(error.localizedDescription, privacy: .public)")
+            log.error("Open at login: \(error.localizedDescription, privacy: .public)")
         }
     }
 
@@ -963,7 +963,7 @@ final class AppModel {
             try settings.saveLocal()
             localKeys = UserConfig.localKeys()
         } catch {
-            configError = String(localized: "Enregistrement impossible : \(error.localizedDescription)")
+            configError = String(localized: "Couldn’t save: \(error.localizedDescription)")
         }
     }
 
@@ -985,7 +985,7 @@ final class AppModel {
                 editingRule = nil
             }
         } catch {
-            rulesError = String(localized: "rules.json illisible : \(error.localizedDescription)")
+            rulesError = String(localized: "Unreadable rules.json: \(error.localizedDescription)")
         }
         do {
             let fresh = try UserConfig.load()
@@ -994,7 +994,7 @@ final class AppModel {
             localKeys = UserConfig.localKeys()
             if fresh != settings { settings = fresh }  // its didSet follows a change of watched folders
         } catch {
-            configError = String(localized: "Configuration illisible : \(error.localizedDescription)")
+            configError = String(localized: "Unreadable configuration: \(error.localizedDescription)")
             configReadable = false
         }
     }
@@ -1008,7 +1008,7 @@ final class AppModel {
         // The old file, as it was, in case an older Archiviste (or another Mac) still needs it.
         let copy = Rules.fileURL.deletingLastPathComponent().appendingPathComponent("rules.before-classeurs.json")
         if !FileManager.default.fileExists(atPath: copy.path) { try? FileManager.default.copyItem(at: Rules.fileURL, to: copy) }
-        log.info("Sous-dossiers des règles déplacés vers les classeurs")
+        log.info("Rule subfolders moved to the binders")
         settings = newSettings  // config.local.json first: no rule loses its subfolder meanwhile
         rules = newRules
     }

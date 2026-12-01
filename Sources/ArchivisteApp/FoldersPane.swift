@@ -22,32 +22,32 @@ struct FoldersPane: View {
             }
             Section {
                 if model.settings.watchedFolders.isEmpty {
-                    Text("Aucune boîte d’arrivée").foregroundStyle(.secondary)
+                    Text("No inboxes").foregroundStyle(.secondary)
                 }
                 ForEach($model.settings.watchedFolders) { $folder in
                     InboxRow(folder: $folder)
                 }
-                Button("Ajouter une boîte d’arrivée…") { report(model.addFolder()) }
+                Button("Add an Inbox…") { report(model.addFolder()) }
             } header: {
-                Label("Boîtes d’arrivée", systemImage: "tray.and.arrow.down")
+                Label("Inboxes", systemImage: "tray.and.arrow.down")
             } footer: {
-                Text("Chaque fichier qui arrive passe par les règles : d’abord celles sur le nom, puis celles sur le contenu. La première qui convient le renomme et le range. Sans règle, le modèle nomme les PDF et les images sur place (« Date - Type Émetteur - Détail »). Un relais déplace ses fichiers tels quels vers un autre dossier, par exemple les scans d’une app vers le Bureau.")
+                Text("Each file that arrives goes through the rules: first those on the name, then those on the content. The first that fits renames and files it. With no rule, the model names PDFs and images in place (“Date - Type Issuer - Detail”). A relay moves its files as is to another folder, for example a scanning app’s scans to the Desktop.")
                     .font(.subheadline).foregroundStyle(.secondary)
-                Text("En « Règles seulement », ce qu’aucune règle ne prend garde son nom : pour Téléchargements ou le Bureau, pleins de fichiers à laisser tels quels.")
+                Text("With “Rules only”, what no rule takes keeps its name: for Downloads or the Desktop, full of files to leave as they are.")
                     .font(.subheadline).foregroundStyle(.secondary)
             }
             Section {
                 if model.settings.datedFolders.isEmpty {
-                    Text("Aucun classeur").foregroundStyle(.secondary)
+                    Text("No binders").foregroundStyle(.secondary)
                 }
                 ForEach($model.settings.datedFolders) { $folder in
                     ClasseurRow(folder: $folder, rules: ruleCount(folder.url))
                 }
-                Button("Ajouter un classeur…") { report(model.addClasseur()) }
+                Button("Add a Binder…") { report(model.addClasseur()) }
             } header: {
-                Label("Classeurs", systemImage: "calendar")
+                Label("Binders", systemImage: "calendar")
             } footer: {
-                Text("Tout fichier posé à la racine d’un classeur, à la main ou par une règle, part dans son sous-dossier d’année ou de mois : date du document, sinon celle du nom, sinon celle du fichier. Une règle qui range ici y dépose directement le fichier, au bon endroit. Pour les fichiers déjà en vrac, utilisez « Ranger maintenant » (⇧⌘R) : un aperçu s’affiche avant de déplacer quoi que ce soit.")
+                Text("Any file put at the top of a binder, by hand or by a rule, goes to its year or month subfolder: the document’s date, else the name’s, else the file’s. A rule filing here puts the file straight in the right place. For files already lying loose, use “Tidy Up Now” (⇧⌘R): a preview shows before anything moves.")
                     .font(.subheadline).foregroundStyle(.secondary)
             }
             if let notice {
@@ -62,15 +62,15 @@ struct FoldersPane: View {
                             FolderLabel(name: dest.url.lastPathComponent, path: UserConfig.abbreviate(dest.url.path),
                                         detail: rulesText(dest.count))
                             Spacer()
-                            Button("En faire un classeur") {
+                            Button("Make It a Binder") {
                                 model.settings.datedFolders.append(UserConfig.DatedFolder(path: dest.url.path))
                             }
                         }
                     }
                 } header: {
-                    Text("Autres destinations des règles")
+                    Text("Other Rule Destinations")
                 } footer: {
-                    Text("Ces dossiers reçoivent des fichiers par les règles, tels quels, sans sous-dossier. Un classeur les rangerait par année.")
+                    Text("These folders receive files from your rules as is, with no subfolder. A binder would sort them by year.")
                         .font(.subheadline).foregroundStyle(.secondary)
                 }
             }
@@ -80,7 +80,7 @@ struct FoldersPane: View {
 
     private func report(_ already: [String]) {
         notice = already.isEmpty ? nil
-            : String(localized: "Déjà dans la liste : \(already.joined(separator: ", ")). Un dossier est soit une boîte d’arrivée, soit un classeur.")
+            : String(localized: "Already listed: \(already.joined(separator: ", ")). A folder is either an inbox or a binder.")
     }
 
     /// How many enabled rules file into this folder.
@@ -104,9 +104,9 @@ struct FoldersPane: View {
 
 func rulesText(_ n: Int) -> String {
     switch n {
-    case 0: String(localized: "aucune règle n’y range")
-    case 1: String(localized: "1 règle y range")
-    default: String(localized: "\(n) règles y rangent")
+    case 0: String(localized: "no rule files here")
+    case 1: String(localized: "1 rule files here")
+    default: String(localized: "\(n) rules file here")
     }
 }
 
@@ -115,21 +115,21 @@ private struct FlowDiagram: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
-                Step(icon: "tray.and.arrow.down", text: "Boîte d’arrivée")
+                Step(icon: "tray.and.arrow.down", text: "Inbox")
                 Arrow()
-                Step(icon: "textformat", text: "Règle sur le nom")
-                Text("sinon").font(.subheadline).foregroundStyle(.secondary)
-                Step(icon: "doc.text.magnifyingglass", text: "sur le contenu")
+                Step(icon: "textformat", text: "Rule on the name")
+                Text("else").font(.subheadline).foregroundStyle(.secondary)
+                Step(icon: "doc.text.magnifyingglass", text: "on the content")
                 Arrow()
-                Step(icon: "calendar", text: "Classeur › 2026")
+                Step(icon: "calendar", text: "Binder › 2026")
             }
             HStack(spacing: 6) {
-                Text("Aucune règle :").font(.subheadline).foregroundStyle(.secondary)
-                Step(icon: "sparkles", text: "le modèle nomme le fichier sur place")
+                Text("No rule:").font(.subheadline).foregroundStyle(.secondary)
+                Step(icon: "sparkles", text: "the model names the file in place")
             }
             HStack(spacing: 6) {
-                Text("Posé à la main dans un classeur :").font(.subheadline).foregroundStyle(.secondary)
-                Step(icon: "calendar", text: "rangé dans 2026 ou 2026-11")
+                Text("Put in a binder by hand:").font(.subheadline).foregroundStyle(.secondary)
+                Step(icon: "calendar", text: "filed in 2026 or 2026-11")
             }
         }
         .padding(.vertical, 2)
@@ -172,26 +172,26 @@ private struct InboxRow: View {
             FolderLabel(name: folder.name, path: folder.path)
             Spacer()
             Menu {
-                Toggle("Règles, puis le modèle", isOn: mode(usesModel: true))
-                Toggle("Règles seulement", isOn: mode(usesModel: false))
+                Toggle("Rules, Then the Model", isOn: mode(usesModel: true))
+                Toggle("Rules only", isOn: mode(usesModel: false))
                 Divider()
-                Button("Seulement déplacer vers…", action: chooseRelay)
+                Button("Only Move To…", action: chooseRelay)
             } label: {
-                Text(folder.relay.map { String(localized: "Déplacer vers \($0.lastPathComponent)") }
-                     ?? (folder.usesModel ? String(localized: "Règles, puis le modèle") : String(localized: "Règles seulement")))
+                Text(folder.relay.map { String(localized: "Move to \($0.lastPathComponent)") }
+                     ?? (folder.usesModel ? String(localized: "Rules, Then the Model") : String(localized: "Rules only")))
             }
             .fixedSize()
-            .help(folder.relay.map { String(localized: "Relais : chaque fichier qui arrive est déplacé vers \(UserConfig.abbreviate($0.path)), sans autre traitement") }
-                  ?? (folder.usesModel ? String(localized: "Les règles (nom, puis contenu), sinon le modèle, sur chaque fichier qui arrive")
-                                       : String(localized: "Les règles (nom, puis contenu) sur chaque fichier qui arrive ; ce qu’aucune règle ne prend garde son nom")))
-            Toggle("Actif", isOn: $folder.enabled).labelsHidden().toggleStyle(.switch)
-                .help(folder.enabled ? String(localized: "Surveillé : décocher pour suspendre ce dossier seulement") : String(localized: "Suspendu : rien n’y est renommé"))
+            .help(folder.relay.map { String(localized: "Relay: each file that arrives is moved to \(UserConfig.abbreviate($0.path)), with no other processing") }
+                  ?? (folder.usesModel ? String(localized: "The rules (name, then content), else the model, on each file that arrives")
+                                       : String(localized: "The rules (name, then content) on each file that arrives; what no rule takes keeps its name")))
+            Toggle("Active", isOn: $folder.enabled).labelsHidden().toggleStyle(.switch)
+                .help(folder.enabled ? String(localized: "Watched: turn off to pause this folder only") : String(localized: "Paused: nothing is renamed there"))
             Button {
                 model.settings.watchedFolders.removeAll { $0.path == folder.path }
             } label: { Image(systemName: "minus.circle") }
             .buttonStyle(.borderless)
-            .help("Ne plus surveiller ce dossier (ses fichiers ne bougent pas)")
-            .accessibilityLabel("Retirer \(folder.name)")
+            .help("Stop watching this folder (its files stay where they are)")
+            .accessibilityLabel("Remove \(folder.name)")
         }
     }
 
@@ -205,7 +205,7 @@ private struct InboxRow: View {
     }
 
     private func chooseRelay() {
-        let message = String(localized: "Où déplacer les fichiers qui arrivent dans « \(folder.name) » ?")
+        let message = String(localized: "Where should files arriving in “\(folder.name)” go?")
         guard let url = chooseFolders(canCreate: true, message: message).first,
               !UserConfig.same(url, folder.url) else { return }
         folder.moveTo = UserConfig.abbreviate(url.path)
@@ -222,25 +222,25 @@ private struct ClasseurRow: View {
             Image(systemName: "calendar").foregroundStyle(.tint).frame(width: 20)
             FolderLabel(name: folder.name, path: folder.path, detail: rulesText(rules))
             Spacer()
-            Picker("Sous-dossier", selection: $folder.subfolder) {
-                Text("Par année").tag(Rule.Subfolder.year)
-                Text("Par mois").tag(Rule.Subfolder.yearMonth)
-                Text("Par trimestre").tag(Rule.Subfolder.quarter)
-                Text("Sans sous-dossier").tag(Rule.Subfolder.none)
+            Picker("Subfolder", selection: $folder.subfolder) {
+                Text("By Year").tag(Rule.Subfolder.year)
+                Text("By Month").tag(Rule.Subfolder.yearMonth)
+                Text("By quarter").tag(Rule.Subfolder.quarter)
+                Text("No Subfolder").tag(Rule.Subfolder.none)
             }
             .labelsHidden().fixedSize()
-            .help("2026, 2026-11, 2026-T4, ou à la racine (seulement le préfixe de date)")
-            Toggle("Dater les noms", isOn: $folder.datePrefix)
+            .help("2026, 2026-11, 2026-T4, or at the top (date prefix only)")
+            Toggle("Date the names", isOn: $folder.datePrefix)
                 .toggleStyle(.checkbox).fixedSize()
-                .help("Fichiers posés à la main : mettre « AAAA-MM-JJ - » devant leur nom. Ceux qu’une règle range gardent le nom qu’elle leur donne.")
-            Toggle("Actif", isOn: $folder.enabled).labelsHidden().toggleStyle(.switch)
-                .help(folder.enabled ? String(localized: "Surveillé : chaque fichier posé à la racine est rangé") : String(localized: "Non surveillé : les règles y rangent toujours par année ou par mois, mais rien de posé à la main n’est rangé"))
+                .help("Files put here by hand: add “YYYY-MM-DD - ” before their name. Files a rule puts here keep the name it gives them.")
+            Toggle("Active", isOn: $folder.enabled).labelsHidden().toggleStyle(.switch)
+                .help(folder.enabled ? String(localized: "Watched: each file put at the top is sorted") : String(localized: "Not watched: rules still file here by year or by month, but nothing put here by hand is sorted"))
             Button {
                 model.settings.datedFolders.removeAll { $0.path == folder.path }
             } label: { Image(systemName: "minus.circle") }
             .buttonStyle(.borderless)
-            .help("Retirer ce classeur (ses fichiers ne bougent pas)")
-            .accessibilityLabel("Retirer \(folder.name)")
+            .help("Remove this binder (its files stay where they are)")
+            .accessibilityLabel("Remove \(folder.name)")
         }
     }
 }
@@ -256,19 +256,19 @@ struct ClasseurPicker: View {
     var body: some View {
         let url = UserConfig.expand(folder)
         if model.settings.isInbox(url) {
-            LabeledContent("Classement du dossier") {
-                Text("aucun : c’est une boîte d’arrivée").foregroundStyle(.secondary)
+            LabeledContent("Folder sorting") {
+                Text("none: it is an inbox").foregroundStyle(.secondary)
             }
         } else {
             let choice = current(url)
-            Picker("Classement du dossier", selection: Binding(get: { choice }, set: { set($0, url) })) {
-                Text("Aucun").tag(Choice.off)
-                Text("Par année (2026)").tag(Choice.year)
-                Text("Par mois (2026-11)").tag(Choice.month)
-                Text("Par trimestre (2026-T4)").tag(Choice.quarter)
-                if choice == .flat { Text("Sans sous-dossier").tag(Choice.flat) }
+            Picker("Folder sorting", selection: Binding(get: { choice }, set: { set($0, url) })) {
+                Text("None").tag(Choice.off)
+                Text("By Year (2026)").tag(Choice.year)
+                Text("By Month (2026-11)").tag(Choice.month)
+                Text("By quarter (2026-T4)").tag(Choice.quarter)
+                if choice == .flat { Text("No Subfolder").tag(Choice.flat) }
             }
-            .help("Réglage du dossier « \(url.lastPathComponent) » (page Dossiers) : vaut pour toutes les règles qui y rangent et pour les fichiers posés là à la main.")
+            .help("Setting of the “\(url.lastPathComponent)” folder (Folders page): applies to every rule filing there and to files put there by hand.")
         }
     }
 

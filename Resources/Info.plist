@@ -3,11 +3,18 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
-	<string>fr</string>
+	<string>en</string>
 	<key>CFBundleLocalizations</key>
 	<array>
-		<string>fr</string>
 		<string>en</string>
+		<string>fr</string>
+		<string>de</string>
+		<string>it</string>
+		<string>es</string>
+		<string>pt</string>
+		<string>nl</string>
+		<string>da</string>
+		<string>pl</string>
 	</array>
 	<key>CFBundleDisplayName</key>
 	<string>Archiviste</string>
@@ -32,8 +39,8 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>Archiviste lit dans Mail les mails de vos libellés Gmail pour en ranger les PDF, et leur ajoute un libellé une fois traités.</string>
+	<string>Archiviste reads the mails of your Gmail labels in Mail to file their PDFs, and labels them once done.</string>
 	<key>NSHumanReadableCopyright</key>
-	<string>© 2026 Clément Joubert · Licence MIT</string>
+	<string>© 2026 Clément Joubert · MIT License</string>
 </dict>
 </plist>

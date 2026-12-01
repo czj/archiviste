@@ -1,6 +1,6 @@
 import Foundation
 
-/// Scores the model's fields against a labelled corpus (`archiviste --eval <dossier>`), to see
+/// Scores the model's fields against a labelled corpus (`archiviste --eval <folder>`), to see
 /// whether a change to the prompt or the cleanup helps or hurts.
 ///
 /// A corpus is a folder with its files and a `corpus.json`:

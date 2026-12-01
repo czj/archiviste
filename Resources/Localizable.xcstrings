@@ -1,34 +1,28 @@
 {
-  "sourceLanguage" : "fr",
+  "sourceLanguage" : "en",
   "strings" : {
-    "%@ (copie)" : {
+    "%@ (copy)" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ (copy)"
+            "value" : "%@ (copie)"
           }
         }
       }
     },
-    "%@ (variante)" : {
+    "%@ (variant)" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ (variant)"
+            "value" : "%@ (variante)"
           }
         }
       }
     },
-    "%lld déjà traités ou en place" : {
+    "%lld already handled or in place" : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld already handled or in place"
-          }
-        },
         "fr" : {
           "variations" : {
             "plural" : {
@@ -49,7 +43,87 @@
         }
       }
     },
-    "%lld fichier(s) dans %@" : {
+    "%lld backups deleted" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld backup deleted"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld backups deleted"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld sauvegarde supprimée"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld sauvegardes supprimées"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld days" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld jour"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld jours"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld files in %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -109,7 +183,7 @@
         }
       }
     },
-    "%lld fichier(s) à ranger" : {
+    "%lld files ready to file" : {
       "localizations" : {
         "en" : {
           "variations" : {
@@ -149,153 +223,7 @@
         }
       }
     },
-    "%lld passé(s) par un dossier relais" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld passed on by a relay folder"
-          }
-        },
-        "fr" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld passé par un dossier relais"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld passés par un dossier relais"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "%lld règles y rangent" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld rules file here"
-          }
-        }
-      }
-    },
-    "%lld règles · sur le nom, puis sur le contenu : la première qui correspond gagne" : {
-      "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld rule · by name, then by content: the first match wins"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld rules · by name, then by content: the first match wins"
-                }
-              }
-            }
-          }
-        },
-        "fr" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld règle · sur le nom, puis sur le contenu : la première qui correspond gagne"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld règles · sur le nom, puis sur le contenu : la première qui correspond gagne"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "%lld sans règle, laissés en place" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld without a rule, left in place"
-          }
-        },
-        "fr" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld sans règle, laissé en place"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld sans règle, laissés en place"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "%lld sauvegarde(s) supprimée(s)" : {
-      "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld backup deleted"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld backups deleted"
-                }
-              }
-            }
-          }
-        },
-        "fr" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld sauvegarde supprimée"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld sauvegardes supprimées"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "%lld élément(s) mis à la corbeille" : {
+    "%lld items moved to the Trash" : {
       "localizations" : {
         "en" : {
           "variations" : {
@@ -335,289 +263,485 @@
         }
       }
     },
-    "1 an" : {
+    "%lld passed on by a relay folder" : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 year"
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld passé par un dossier relais"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld passés par un dossier relais"
+                }
+              }
+            }
           }
         }
       }
     },
-    "1 règle y range" : {
+    "%lld rules file here" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 rule files here"
+            "value" : "%lld règles y rangent"
           }
         }
       }
     },
-    "18 mois" : {
+    "%lld rules · by name, then by content: the first match wins" : {
       "localizations" : {
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "18 months"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld rule · by name, then by content: the first match wins"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld rules · by name, then by content: the first match wins"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld règle · sur le nom, puis sur le contenu : la première qui correspond gagne"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld règles · sur le nom, puis sur le contenu : la première qui correspond gagne"
+                }
+              }
+            }
           }
         }
       }
     },
-    "2 ans" : {
+    "%lld today" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "2 years"
+            "value" : "%lld aujourd’hui"
           }
         }
       }
     },
-    "6 mois" : {
+    "%lld without a rule, left in place" : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "6 months"
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld sans règle, laissé en place"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld sans règle, laissés en place"
+                }
+              }
+            }
           }
         }
       }
     },
-    "Actif" : {
+    "1 rule files here" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Active"
+            "value" : "1 règle y range"
           }
         }
       }
     },
-    "Actif, mettre en pause" : {
+    "1 year" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Active, pause"
+            "value" : "1 an"
+          }
+        }
+      }
+    },
+    "18 months" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "18 mois"
+          }
+        }
+      }
+    },
+    "2 years" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 ans"
+          }
+        }
+      }
+    },
+    "2026, 2026-11, 2026-T4, or at the top (date prefix only)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2026, 2026-11, 2026-T4, ou à la racine (seulement le préfixe de date)"
+          }
+        }
+      }
+    },
+    "6 months" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6 mois"
+          }
+        }
+      }
+    },
+    "A Finder tag, to find them again in the Finder or Spotlight. Rules give their own. Removed if you undo the rename." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une étiquette du Finder, pour les retrouver dans le Finder ou Spotlight. Les règles donnent les leurs. Retirée si vous annulez le renommage."
+          }
+        }
+      }
+    },
+    "A rule files and renames a file based on its name or content, before the model sees it." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une règle range et renomme un fichier d’après son nom ou son contenu, avant tout passage par le modèle."
+          }
+        }
+      }
+    },
+    "A rule for files named like this one: where to file them and how to name them" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une règle pour les fichiers nommés comme celui-ci : où les ranger et comment les nommer"
+          }
+        }
+      }
+    },
+    "A single anonymous request to GitHub, at launch then every 12 hours. A new version is installed only if you accept it, and only if it is signed with Archiviste’s release key." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une seule requête anonyme à GitHub, au lancement puis toutes les 12 heures. Une nouvelle version n’est installée que si vous l’acceptez, et seulement si elle est signée avec la clé de publication d’Archiviste."
+          }
+        }
+      }
+    },
+    "About Archiviste" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À propos d’Archiviste"
           }
         }
       }
     },
     "Active" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enabled"
+            "value" : "Actif"
           }
         }
       }
     },
-    "Active (Espace dans la liste pour basculer)" : {
+    "Active, pause" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enabled (Space in the list to toggle)"
+            "value" : "Actif, mettre en pause"
           }
         }
       }
     },
-    "Activer" : {
+    "Activity" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enable"
+            "value" : "Activité"
           }
         }
       }
     },
-    "Activer la règle" : {
+    "Add a Binder…" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enable Rule"
+            "value" : "Ajouter un classeur…"
           }
         }
       }
     },
-    "Activité" : {
+    "Add a label…" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activity"
+            "value" : "Ajouter un libellé…"
           }
         }
       }
     },
-    "Afficher" : {
+    "Add a name, a phrase or an origin: with no condition, the rule never applies." : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show in Finder"
+            "value" : "Ajoutez un nom, une expression ou une provenance : sans condition, la règle ne s’applique jamais."
           }
         }
       }
     },
-    "Afficher cette règle" : {
+    "Add a word" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show this rule"
+            "value" : "Ajouter un mot"
           }
         }
       }
     },
-    "Afficher dans le Finder" : {
+    "Add a word of the name, e.g. Invoice" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show in Finder"
+            "value" : "Ajouter un mot du nom, ex. Facture"
           }
         }
       }
     },
-    "Afficher le dossier dans le Finder" : {
+    "Add an Inbox…" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show Folder in Finder"
+            "value" : "Ajouter une boîte d’arrivée…"
           }
         }
       }
     },
-    "Afficher le fichier dans le Finder" : {
+    "All files" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show the file in the Finder"
+            "value" : "Tous les fichiers"
           }
         }
       }
     },
-    "Afficher le testeur" : {
+    "Allow it in System Settings › General › Login Items & Extensions." : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show Tester"
+            "value" : "À autoriser dans Réglages Système › Général › Ouverture."
           }
         }
       }
     },
-    "Afficher les sauvegardes" : {
+    "Almost" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show Backups"
+            "value" : "Presque"
           }
         }
       }
     },
-    "Aide d’Archiviste" : {
+    "already handled" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste Help"
+            "value" : "déjà traité"
           }
         }
       }
     },
-    "Ajouter un classeur…" : {
+    "Already handled by Archiviste (was “%@”): the app leaves it alone, only the archiviste --force command takes it again" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add a Binder…"
+            "value" : "Déjà traité par Archiviste (avant : « %@ ») : l’app le laisse de côté, seule la commande archiviste --force le reprend"
           }
         }
       }
     },
-    "Ajouter une boîte d’arrivée…" : {
+    "Already listed: %@. A folder is either an inbox or a binder." : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add an Inbox…"
+            "value" : "Déjà dans la liste : %@. Un dossier est soit une boîte d’arrivée, soit un classeur."
           }
         }
       }
     },
-    "Alors" : {
+    "already named (“YYYY-MM-DD - …”)" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Then"
+            "value" : "déjà nommé (« AAAA-MM-JJ - … »)"
           }
         }
       }
     },
-    "Annuler" : {
+    "already well named" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cancel"
+            "value" : "déjà bien nommé"
           }
         }
       }
     },
-    "Annuler ces %lld renommages" : {
+    "Always" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Undo These %lld Renames"
+            "value" : "Toujours"
           }
         }
       }
     },
-    "Annuler le renommage" : {
+    "Amount" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Undo Rename"
+            "value" : "Montant"
           }
         }
       }
     },
-    "Aperçu (Espace)" : {
+    "analyzing…" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quick Look (Space)"
+            "value" : "analyse…"
           }
         }
       }
     },
-    "Appliquer ce nom (l’original est sauvegardé)" : {
+    "and %lld more" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apply this name (the original is backed up)"
+            "value" : "et %lld autre(s)"
+          }
+        }
+      }
+    },
+    "Any file put at the top of a binder, by hand or by a rule, goes to its year or month subfolder: the document’s date, else the name’s, else the file’s. A rule filing here puts the file straight in the right place. For files already lying loose, use “Tidy Up Now” (⇧⌘R): a preview shows before anything moves." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout fichier posé à la racine d’un classeur, à la main ou par une règle, part dans son sous-dossier d’année ou de mois : date du document, sinon celle du nom, sinon celle du fichier. Une règle qui range ici y dépose directement le fichier, au bon endroit. Pour les fichiers déjà en vrac, utilisez « Ranger maintenant » (⇧⌘R) : un aperçu s’affiche avant de déplacer quoi que ce soit."
+          }
+        }
+      }
+    },
+    "Apple model unavailable (%@). Turn on Apple Intelligence in System Settings › Apple Intelligence & Siri." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modèle Apple indisponible (%@). Activez Apple Intelligence dans Réglages Système › Apple Intelligence et Siri."
+          }
+        }
+      }
+    },
+    "Apple model: %@" : {
+      "comment" : "ArchivisteCore",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "modèle Apple : %@"
+          }
+        }
+      }
+    },
+    "Apple on-device model, ready" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modèle Apple sur l’appareil, prêt"
+          }
+        }
+      }
+    },
+    "Apply this name (the original is backed up)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appliquer ce nom (l’original est sauvegardé)"
           }
         }
       }
     },
     "Archiviste" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Archiviste"
@@ -625,379 +749,475 @@
         }
       }
     },
-    "Archiviste · clic droit : menu · déposez des fichiers ici" : {
+    "Archiviste downloads the new version, checks that it is signed with its release key, puts it in place of this one, then reopens." : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · right-click: menu · drop files here"
+            "value" : "Archiviste télécharge la nouvelle version, vérifie qu’elle est bien signée avec sa clé de publication, la met à la place de celle-ci, puis se rouvre."
           }
         }
       }
     },
-    "Archiviste · dossier %@" : {
+    "Archiviste Help" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · %@ folder"
+            "value" : "Aide d’Archiviste"
           }
         }
       }
     },
-    "Arrêter" : {
+    "Archiviste is up to date" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stop"
+            "value" : "Archiviste est à jour"
           }
         }
       }
     },
-    "Aucun" : {
+    "Archiviste may not control Mail: allow it in System Settings › Privacy & Security › Automation." : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "None"
+            "value" : "Archiviste n’a pas le droit de piloter Mail : autorisez-le dans Réglages Système › Confidentialité et sécurité › Automatisation."
           }
         }
       }
     },
-    "Aucun classeur" : {
+    "Archiviste · %@ folder" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No binders"
+            "value" : "Archiviste · dossier %@"
           }
         }
       }
     },
-    "Aucun fichier ne contient « %@ »." : {
+    "Archiviste · right-click: menu · drop files here" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No file contains “%@”."
+            "value" : "Archiviste · clic droit : menu · déposez des fichiers ici"
           }
         }
       }
     },
-    "Aucune boîte d’arrivée" : {
+    "Ask" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No inboxes"
+            "value" : "Demander"
           }
         }
       }
     },
-    "Aucune condition : la règle ne s’applique jamais" : {
+    "Audio" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No condition: the rule never applies"
+            "value" : "Audio"
           }
         }
       }
     },
-    "Aucune règle :" : {
+    "Backups and Cleanup" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No rule:"
+            "value" : "Sauvegardes et ménage"
           }
         }
       }
     },
-    "Aucune règle : le fichier ne sera pas touché" : {
+    "Binder › 2026" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No rule: the file won’t be touched"
+            "value" : "Classeur › 2026"
           }
         }
       }
     },
-    "Aucune règle : le modèle le nommera" : {
+    "Binders" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No rule: the model will name it"
+            "value" : "Classeurs"
           }
         }
       }
     },
-    "Aucune règle choisie" : {
+    "By content" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No Rule Selected"
+            "value" : "D’après le contenu"
           }
         }
       }
     },
-    "Aucune règle ne contient « %@ »" : {
+    "By Month" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No rule contains “%@”"
+            "value" : "Par mois"
           }
         }
       }
     },
-    "Autres destinations des règles" : {
+    "By Month (2026-11)" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Other Rule Destinations"
+            "value" : "Par mois (2026-11)"
           }
         }
       }
     },
-    "Boîte d’arrivée" : {
+    "By name" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inbox"
+            "value" : "D’après le nom"
           }
         }
       }
     },
-    "Boîtes d’arrivée" : {
+    "By quarter" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inboxes"
+            "value" : "Par trimestre"
           }
         }
       }
     },
-    "Ce Mac suit config.json." : {
+    "By quarter (2026-T4)" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This Mac follows config.json."
+            "value" : "Par trimestre (2026-T4)"
           }
         }
       }
     },
-    "Ces dossiers reçoivent des fichiers par les règles, tels quels, sans sous-dossier. Un classeur les rangerait par année." : {
+    "By Year" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "These folders receive files from your rules as is, with no subfolder. A binder would sort them by year."
+            "value" : "Par année"
           }
         }
       }
     },
-    "Cette règle range encore elle-même dans un sous-dossier de mois (ancien format). Choisissez un classement du dossier pour le remplacer." : {
+    "By Year (2026)" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This rule still files into a month subfolder itself (old format). Choose a sorting for the folder to replace it."
+            "value" : "Par année (2026)"
           }
         }
       }
     },
-    "Cette règle range encore elle-même dans un sous-dossier d’année (ancien format). Choisissez un classement du dossier pour le remplacer." : {
+    "Cancel" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This rule still files into a year subfolder itself (old format). Choose a sorting for the folder to replace it."
+            "value" : "Annuler"
           }
         }
       }
     },
-    "Changer la priorité (⌥⌘↑ / ⌥⌘↓)" : {
+    "Cannot write to the Applications folder." : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Change the priority (⌥⌘↑ / ⌥⌘↓)"
+            "value" : "Impossible d’écrire dans le dossier Applications."
           }
         }
       }
     },
-    "Changer le nom donné" : {
+    "Case and accents ignored. PDFs (scans too), images, Word, Excel, PowerPoint, OpenDocument, Pages, Numbers, Keynote, text files." : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Change the name given"
+            "value" : "Majuscules et accents ignorés. PDF (scans compris), images, Word, Excel, PowerPoint, OpenDocument, Pages, Numbers, Keynote, fichiers texte."
           }
         }
       }
     },
-    "Changer le nom proposé avant de renommer" : {
+    "Case ignored; space, _ and - are the same. Anything may come between the words." : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Change the proposed name before renaming"
+            "value" : "Majuscules ignorées ; espace, _ et - se valent. N’importe quoi peut se trouver entre les mots."
           }
         }
       }
     },
-    "Changer…" : {
+    "Change the name given" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Change…"
+            "value" : "Changer le nom donné"
           }
         }
       }
     },
-    "Chaque fichier qui arrive passe par les règles : d’abord celles sur le nom, puis celles sur le contenu. La première qui convient le renomme et le range. Sans règle, le modèle nomme les PDF et les images sur place (« Date - Type Émetteur - Détail »). Un relais déplace ses fichiers tels quels vers un autre dossier, par exemple les scans d’une app vers le Bureau." : {
+    "Change the priority (⌥⌘↑ / ⌥⌘↓)" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Each file that arrives goes through the rules: first those on the name, then those on the content. The first that fits renames and files it. With no rule, the model names PDFs and images in place (“Date - Type Issuer - Detail”). A relay moves its files as is to another folder, for example a scanning app’s scans to the Desktop."
+            "value" : "Changer la priorité (⌥⌘↑ / ⌥⌘↓)"
           }
         }
       }
     },
-    "Chaque original est copié sous le nom « RENAME BACKUP <date> - … » avant d’être renommé. Les autres fichiers de ce dossier (rangés là à la main) peuvent aussi être mis à la corbeille après un temps, d’après leur date d’ajout." : {
+    "Change the proposed name before renaming" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Each original is copied as “RENAME BACKUP <date> - …” before it is renamed. Other files in this folder (put there by hand) can also be moved to the Trash after a while, based on their date added."
+            "value" : "Changer le nom proposé avant de renommer"
           }
         }
       }
     },
-    "Chargement du modèle…" : {
+    "Change…" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Loading the model…"
+            "value" : "Changer…"
           }
         }
       }
     },
-    "Chargement…" : {
+    "Check failed" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Loading…"
+            "value" : "Recherche impossible"
           }
         }
       }
     },
-    "Choisir des fichiers (⌘O)" : {
+    "Check for updates automatically" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose files (⌘O)"
+            "value" : "Rechercher les mises à jour automatiquement"
           }
         }
       }
     },
-    "Choisir des fichiers à renommer (⌘O)" : {
+    "Check for Updates…" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose files to rename (⌘O)"
+            "value" : "Rechercher les mises à jour…"
           }
         }
       }
     },
-    "Choisir des fichiers à renommer…" : {
+    "Check now" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose Files to Rename…"
+            "value" : "Relever maintenant"
           }
         }
       }
     },
-    "Choisir des fichiers…" : {
+    "Check your internet connection, then try again." : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose Files…"
+            "value" : "Vérifiez la connexion à Internet, puis réessayez."
           }
         }
       }
     },
-    "Choisir…" : {
+    "Checked at %@: %lld PDF(s) saved, %lld mail(s) to fetch." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose…"
+            "value" : "Checked at %1$@: %2$lld PDF(s) saved, %3$lld mail(s) to fetch."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relevé à %@ : %lld PDF enregistré(s), %lld mail(s) à récupérer."
           }
         }
       }
     },
-    "Classement du dossier" : {
+    "Choose files (⌘O)" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Folder sorting"
+            "value" : "Choisir des fichiers (⌘O)"
           }
         }
       }
     },
-    "Classeur › 2026" : {
+    "Choose files to rename (⌘O)" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Binder › 2026"
+            "value" : "Choisir des fichiers à renommer (⌘O)"
           }
         }
       }
     },
-    "Classeurs" : {
+    "Choose Files to Rename…" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Binders"
+            "value" : "Choisir des fichiers à renommer…"
           }
         }
       }
     },
-    "Code source sur GitHub" : {
+    "Choose Files…" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Source code on GitHub"
+            "value" : "Choisir des fichiers…"
+          }
+        }
+      }
+    },
+    "Choose…" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir…"
+          }
+        }
+      }
+    },
+    "Clean Up Now" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faire le ménage maintenant"
+          }
+        }
+      }
+    },
+    "Clear" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effacer"
+          }
+        }
+      }
+    },
+    "Clear History" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effacer l’historique"
+          }
+        }
+      }
+    },
+    "Clear History…" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effacer l’historique…"
+          }
+        }
+      }
+    },
+    "Clear the expression" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effacer l’expression"
+          }
+        }
+      }
+    },
+    "Clear the history?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effacer l’historique ?"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer"
+          }
+        }
+      }
+    },
+    "config.json is the shared configuration (to keep with your dotfiles); the app never changes it. What you change here goes to config.local.json, which only applies to this Mac. The archiviste command reads both." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "config.json est la configuration commune (à versionner avec vos dotfiles) ; l’app ne la modifie jamais. Ce que vous changez ici va dans config.local.json, qui ne concerne que ce Mac. La commande archiviste lit les deux."
           }
         }
       }
     },
     "Configuration" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Configuration"
@@ -1005,79 +1225,221 @@
         }
       }
     },
-    "Configuration illisible : %@" : {
+    "Confirm each name before renaming (dropped files)" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unreadable configuration: %@"
+            "value" : "Valider chaque nom avant de renommer (fichiers déposés)"
           }
         }
       }
     },
-    "Copier le chemin" : {
+    "contains %@" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copy Path"
+            "value" : "contient %@"
           }
         }
       }
     },
-    "Copier le nom" : {
+    "Content unreadable: a format with no text, only rules on the name or origin apply" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copy Name"
+            "value" : "Contenu illisible : format sans texte, seules les règles sur le nom ou la provenance s’appliquent"
           }
         }
       }
     },
-    "Créer une règle depuis ce fichier" : {
+    "Content unreadable: no text found (blank page, iWork document saved without a preview…)" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Create Rule from This File"
+            "value" : "Contenu illisible : aucun texte trouvé (page vide, document iWork enregistré sans aperçu…)"
           }
         }
       }
     },
-    "Créer une règle pour ce type de fichier…" : {
+    "Content: image read by OCR (%lld characters)" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Create Rule for This Kind of File…"
+            "value" : "Contenu : image lue par OCR (%lld caractères)"
           }
         }
       }
     },
-    "Créer une règle…" : {
+    "Content: iWork document preview (%lld characters)" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Create Rule…"
+            "value" : "Contenu : aperçu du document iWork (%lld caractères)"
           }
         }
       }
     },
-    "Créer une variante pour ce fichier" : {
+    "Content: PDF text (%lld characters)" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Create Variant for This File"
+            "value" : "Contenu : texte du PDF (%lld caractères)"
+          }
+        }
+      }
+    },
+    "Content: presentation (%lld characters)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenu : présentation (%lld caractères)"
+          }
+        }
+      }
+    },
+    "Content: scanned PDF, read by OCR (%lld characters)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenu : PDF scanné, lu par OCR (%lld caractères)"
+          }
+        }
+      }
+    },
+    "Content: spreadsheet (%lld characters)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenu : tableur (%lld caractères)"
+          }
+        }
+      }
+    },
+    "Content: text document (%lld characters)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenu : document texte (%lld caractères)"
+          }
+        }
+      }
+    },
+    "Content: text file (%lld characters)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenu : fichier texte (%lld caractères)"
+          }
+        }
+      }
+    },
+    "copy cut short? left aside" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "copie interrompue ? laissé de côté"
+          }
+        }
+      }
+    },
+    "Copy Name" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier le nom"
+          }
+        }
+      }
+    },
+    "Copy Path" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier le chemin"
+          }
+        }
+      }
+    },
+    "Couldn’t open %@" : {
+      "comment" : "ArchivisteCore",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d’ouvrir %@"
+          }
+        }
+      }
+    },
+    "Couldn’t save: %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrement impossible : %@"
+          }
+        }
+      }
+    },
+    "Create Rule for This Kind of File…" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créer une règle pour ce type de fichier…"
+          }
+        }
+      }
+    },
+    "Create Rule from This File" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créer une règle depuis ce fichier"
+          }
+        }
+      }
+    },
+    "Create Rule…" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créer une règle…"
+          }
+        }
+      }
+    },
+    "Create Variant for This File" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créer une variante pour ce fichier"
           }
         }
       }
     },
     "Date" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Date"
@@ -1085,473 +1447,683 @@
         }
       }
     },
-    "Date du document, lue par le modèle : %@" : {
+    "Date already in the name: %@" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Document date, read by the model: %@"
+            "value" : "Date déjà dans le nom : %@"
           }
         }
       }
     },
-    "Date déjà dans le nom : %@" : {
+    "Date the names" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Date already in the name: %@"
+            "value" : "Dater les noms"
           }
         }
       }
     },
-    "Dater les noms" : {
+    "Delete" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Date the names"
+            "value" : "Supprimer"
           }
         }
       }
     },
-    "Demander" : {
+    "Delete backups after" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ask"
+            "value" : "Supprimer les sauvegardes après"
           }
         }
       }
     },
-    "Dernier lot" : {
+    "Delete Rule" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Last Batch"
+            "value" : "Supprimer la règle"
           }
         }
       }
     },
-    "Descendre" : {
+    "Delete the rule (⌫, undo with ⌘Z)" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Move Down"
+            "value" : "Supprimer la règle (⌫, annulable par ⌘Z)"
           }
         }
       }
     },
-    "Dossier de destination" : {
+    "Delete “%@”" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Destination Folder"
+            "value" : "Supprimer « %@ »"
           }
         }
       }
     },
-    "Dossier des originaux" : {
+    "Destination Folder" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Originals folder"
+            "value" : "Dossier de destination"
           }
         }
       }
     },
-    "Dossiers" : {
+    "Detail" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Folders"
+            "value" : "Détail"
           }
         }
       }
     },
-    "Dupliquer" : {
+    "Disable" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duplicate"
+            "value" : "Désactiver"
           }
         }
       }
     },
-    "Dupliquer la règle" : {
+    "Disable Rule" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duplicate Rule"
+            "value" : "Désactiver la règle"
           }
         }
       }
     },
-    "Dupliquer la règle (⌘D)" : {
+    "Disabled" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duplicate the rule (⌘D)"
+            "value" : "Désactivée"
           }
         }
       }
     },
-    "Déjà dans la liste : %@. Un dossier est soit une boîte d’arrivée, soit un classeur." : {
+    "Disk “%@” not connected" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Already listed: %@. A folder is either an inbox or a binder."
+            "value" : "Disque « %@ » non connecté"
           }
         }
       }
     },
-    "Déjà traité par Archiviste (avant : « %@ ») : l’app le laisse de côté, seule la commande archiviste --force le reprend" : {
+    "Dock icon" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Already handled by Archiviste (was “%@”): the app leaves it alone, only the archiviste --force command takes it again"
+            "value" : "Icône dans le Dock"
           }
         }
       }
     },
-    "Démarrage et affichage" : {
+    "Document date, read by the model: %@" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Startup and Appearance"
+            "value" : "Date du document, lue par le modèle : %@"
           }
         }
       }
     },
-    "Déplacer" : {
+    "Don’t ask again (can be changed in Settings › General)" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Move"
+            "value" : "Ne plus demander (modifiable dans Réglages › Général)"
           }
         }
       }
     },
-    "Déplacer vers %@" : {
+    "Downloaded from" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Move to %@"
+            "value" : "Téléchargé depuis"
           }
         }
       }
     },
-    "Déposez des PDF ou des images" : {
+    "downloaded from %@" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Drop PDFs or images"
+            "value" : "téléchargé depuis %@"
           }
         }
       }
     },
-    "Déposez un fichier" : {
+    "Downloaded from %@" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Drop a file"
+            "value" : "Téléchargé depuis %@"
           }
         }
       }
     },
-    "Désactiver" : {
+    "Drag to widen the list · double-click: default width" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Disable"
+            "value" : "Glisser pour élargir la liste · double-clic : largeur par défaut"
           }
         }
       }
     },
-    "Désactiver la règle" : {
+    "Drop a file" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Disable Rule"
+            "value" : "Déposez un fichier"
           }
         }
       }
     },
-    "Désactivée" : {
+    "Drop PDFs or images" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Disabled"
+            "value" : "Déposez des PDF ou des images"
           }
         }
       }
     },
-    "Détail" : {
+    "Duplicate" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Detail"
+            "value" : "Dupliquer"
           }
         }
       }
     },
-    "D’après le contenu" : {
+    "Duplicate Rule" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "By content"
+            "value" : "Dupliquer la règle"
           }
         }
       }
     },
-    "D’après le nom" : {
+    "Duplicate the rule (⌘D)" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "By name"
+            "value" : "Dupliquer la règle (⌘D)"
           }
         }
       }
     },
-    "Effacer" : {
+    "e.g. Camille Martin, Martin Consulting" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clear"
+            "value" : "ex. Camille Martin, Martin Conseil"
           }
         }
       }
     },
-    "ex. Camille Martin, Martin Conseil" : {
+    "e.g. impots.gouv.fr" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "e.g. Camille Martin, Martin Consulting"
+            "value" : "ex. impots.gouv.fr"
           }
         }
       }
     },
-    "Effacer l’historique" : {
+    "e.g. Invoices, To pay" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clear History"
+            "value" : "ex. Factures, À payer"
           }
         }
       }
     },
-    "Effacer l’historique ?" : {
+    "e.g. OVH invoices" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clear the history?"
+            "value" : "ex. Factures OVH"
           }
         }
       }
     },
-    "Effacer l’historique…" : {
+    "e.g. Purchases, Invoices/EDF" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clear History…"
+            "value" : "ex. Achats, Factures/EDF"
           }
         }
       }
     },
-    "En « Règles seulement », ce qu’aucune règle ne prend garde son nom : pour Téléchargements ou le Bureau, pleins de fichiers à laisser tels quels." : {
+    "Each file that arrives goes through the rules: first those on the name, then those on the content. The first that fits renames and files it. With no rule, the model names PDFs and images in place (“Date - Type Issuer - Detail”). A relay moves its files as is to another folder, for example a scanning app’s scans to the Desktop." : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "With “Rules only”, what no rule takes keeps its name: for Downloads or the Desktop, full of files to leave as they are."
+            "value" : "Chaque fichier qui arrive passe par les règles : d’abord celles sur le nom, puis celles sur le contenu. La première qui convient le renomme et le range. Sans règle, le modèle nomme les PDF et les images sur place (« Date - Type Émetteur - Détail »). Un relais déplace ses fichiers tels quels vers un autre dossier, par exemple les scans d’une app vers le Bureau."
           }
         }
       }
     },
-    "En arrière-plan, il continue de surveiller vos dossiers, sans fenêtre. Quitté, il rattrapera au prochain lancement ce qui sera arrivé entre-temps." : {
+    "Each original is copied as “RENAME BACKUP <date> - …” before it is renamed. Other files in this folder (put there by hand) can also be moved to the Trash after a while, based on their date added." : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In the background, it keeps watching your folders, with no window. If it quits, it catches up at the next launch on whatever arrived in the meantime."
+            "value" : "Chaque original est copié sous le nom « RENAME BACKUP <date> - … » avant d’être renommé. Les autres fichiers de ce dossier (rangés là à la main) peuvent aussi être mis à la corbeille après un temps, d’après leur date d’ajout."
           }
         }
       }
     },
-    "En cours · %lld sur %lld" : {
+    "Edit" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier"
+          }
+        }
+      }
+    },
+    "Edit Rule" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier la règle"
+          }
+        }
+      }
+    },
+    "else" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sinon"
+          }
+        }
+      }
+    },
+    "Empty this list: the files stay where they are" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vider cette liste : les fichiers restent où ils sont"
+          }
+        }
+      }
+    },
+    "Empty: any name matches. (?i) at the start ignores case." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vide : tout nom convient. (?i) au début ignore la casse."
+          }
+        }
+      }
+    },
+    "Enable" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activer"
+          }
+        }
+      }
+    },
+    "Enable Rule" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activer la règle"
+          }
+        }
+      }
+    },
+    "Enabled" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Active"
+          }
+        }
+      }
+    },
+    "Enabled (Space in the list to toggle)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Active (Espace dans la liste pour basculer)"
+          }
+        }
+      }
+    },
+    "error" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "erreur"
+          }
+        }
+      }
+    },
+    "Every 5 minutes, while Mail is open: Archiviste never opens it itself. The first time, macOS asks to allow Archiviste to control Mail." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toutes les 5 minutes, quand Mail est ouvert : Archiviste ne l’ouvre jamais lui-même. La première fois, macOS demande d’autoriser Archiviste à piloter Mail."
+          }
+        }
+      }
+    },
+    "Example" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exemple"
+          }
+        }
+      }
+    },
+    "Example: 2026-03-14 - Facture Kiné Durand - Séances de rééducation genou - 180.00 EUR.pdf" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exemple : 2026-03-14 - Facture Kiné Durand - Séances de rééducation genou - 180.00 EUR.pdf"
+          }
+        }
+      }
+    },
+    "Expression: %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expression : %@"
+          }
+        }
+      }
+    },
+    "File" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ranger"
+          }
+        }
+      }
+    },
+    "File All" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout ranger"
+          }
+        }
+      }
+    },
+    "File All (%lld)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout ranger (%lld)"
+          }
+        }
+      }
+    },
+    "File each one as proposed below (⌘↩). Each can still be undone." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ranger chaque fichier comme proposé ci-dessous (⌘↩). Chacun reste annulable."
+          }
+        }
+      }
+    },
+    "File in" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ranger dans"
+          }
+        }
+      }
+    },
+    "File name" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom du fichier"
+          }
+        }
+      }
+    },
+    "file tested" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fichier testé"
+          }
+        }
+      }
+    },
+    "Filed in %@: “%@”" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In Progress · %1$lld of %2$lld"
+            "value" : "Filed in %1$@: “%2$@”"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "En cours · %1$lld sur %2$lld"
+            "state" : "translated",
+            "value" : "Rangé dans %1$@ : « %2$@ »"
           }
         }
       }
     },
-    "En faire un classeur" : {
+    "filed in 2026 or 2026-11" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Make It a Binder"
+            "value" : "rangé dans 2026 ou 2026-11"
           }
         }
       }
     },
-    "En pause" : {
+    "Files put here by hand: add “YYYY-MM-DD - ” before their name. Files a rule puts here keep the name it gives them." : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paused"
+            "value" : "Fichiers posés à la main : mettre « AAAA-MM-JJ - » devant leur nom. Ceux qu’une règle range gardent le nom qu’elle leur donne."
           }
         }
       }
     },
-    "En pause, reprendre" : {
+    "Files renamed or filed today" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paused, resume"
+            "value" : "Fichiers renommés ou rangés aujourd’hui"
           }
         }
       }
     },
-    "Enregistrement impossible : %@" : {
+    "Files to be filed there are waiting: they will go as soon as it is connected." : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Couldn’t save: %@"
+            "value" : "Les fichiers à y ranger attendent : ils partiront dès qu’il sera branché."
           }
         }
       }
     },
-    "Exemple" : {
+    "Find" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Example"
+            "value" : "Rechercher"
           }
         }
       }
     },
-    "Exemple : 2026-03-14 - Facture Kiné Durand - Séances de rééducation genou - 180.00 EUR.pdf" : {
+    "Finder tags" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Example: 2026-03-14 - Facture Kiné Durand - Séances de rééducation genou - 180.00 EUR.pdf"
+            "value" : "Étiquettes du Finder"
           }
         }
       }
     },
-    "Expression invalide" : {
+    "Folder settings…" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invalid expression"
+            "value" : "Réglages des dossiers…"
           }
         }
       }
     },
-    "Faire le ménage maintenant" : {
+    "Folder sorting" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clean Up Now"
+            "value" : "Classement du dossier"
           }
         }
       }
     },
-    "Fermer" : {
+    "Folder to save this label’s PDFs in" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Close"
+            "value" : "Dossier où enregistrer les PDF de ce libellé"
           }
         }
       }
     },
-    "Fichiers posés à la main : mettre « AAAA-MM-JJ - » devant leur nom. Ceux qu’une règle range gardent le nom qu’elle leur donne." : {
+    "Folders" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Files put here by hand: add “YYYY-MM-DD - ” before their name. Files a rule puts here keep the name it gives them."
+            "value" : "Dossiers"
           }
         }
       }
     },
-    "Format du nom" : {
+    "Forget these proposals: the files stay where they are" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Name Format"
+            "value" : "Oublier ces propositions : les fichiers restent où ils sont"
           }
         }
       }
     },
-    "Glisser pour élargir la liste · double-clic : largeur par défaut" : {
+    "General" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Drag to widen the list · double-click: default width"
+            "value" : "Général"
           }
         }
       }
     },
-    "Général" : {
+    "Gmail labels" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "General"
+            "value" : "Libellés Gmail"
           }
         }
       }
     },
-    "Historique · %lld fichier(s)" : {
+    "History · %lld files" : {
       "localizations" : {
         "en" : {
           "variations" : {
@@ -1591,399 +2163,731 @@
         }
       }
     },
-    "Icône dans la barre des menus" : {
+    "Images" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Menu bar icon"
+            "value" : "Images"
           }
         }
       }
     },
-    "Icône dans le Dock" : {
+    "In Place" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dock icon"
+            "value" : "Sur place"
           }
         }
       }
     },
-    "Ignorer" : {
+    "In Progress · %lld of %lld" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skip"
+            "value" : "In Progress · %1$lld of %2$lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En cours · %1$lld sur %2$lld"
           }
         }
       }
     },
-    "Jamais" : {
+    "In the background, it keeps watching your folders, with no window. If it quits, it catches up at the next launch on whatever arrived in the meantime." : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Never"
+            "value" : "En arrière-plan, il continue de surveiller vos dossiers, sans fenêtre. Quitté, il rattrapera au prochain lancement ce qui sera arrivé entre-temps."
           }
         }
       }
     },
-    "Laisser ce fichier tel quel" : {
+    "in the window, or ⌥⌘O" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leave this file as is"
+            "value" : "dans la fenêtre, ou ⌥⌘O"
           }
         }
       }
     },
-    "Laisser le fichier sur place" : {
+    "Inbox" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leave the file where it is"
+            "value" : "Boîte d’arrivée"
           }
         }
       }
     },
-    "Laisser tourner" : {
+    "Inboxes" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keep Running"
+            "value" : "Boîtes d’arrivée"
           }
         }
       }
     },
-    "Laisser tourner en arrière-plan" : {
+    "Install" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keep running in the background"
+            "value" : "Installer"
           }
         }
       }
     },
-    "Le classement par année ou par mois est celui du dossier : il vaut pour toutes les règles qui y rangent et pour les fichiers posés là à la main (page Dossiers). La date est celle du document, lue par le modèle ; à défaut, celle de création du fichier. L’original est sauvegardé comme pour un renommage." : {
+    "Install %@…" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sorting by year or by month belongs to the folder: it applies to every rule filing there and to files put there by hand (Folders page). The date is the document’s, read by the model; failing that, the file’s creation date. The original is backed up as for a rename."
+            "value" : "Installer %@…"
           }
         }
       }
     },
-    "Le montant n’apparaît que pour les factures, reçus, devis, avoirs, quittances et notes de frais. Les photos et captures d’écran prennent la date de prise de vue." : {
+    "Install Archiviste %@?" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The amount only appears for invoices, receipts, quotes, credit notes, rent receipts and expense reports. Photos and screenshots take the date they were taken."
+            "value" : "Installer Archiviste %@ ?"
           }
         }
       }
     },
-    "Le texte contient" : {
+    "Install Archiviste %@…" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The text contains"
+            "value" : "Installer Archiviste %@…"
           }
         }
       }
     },
-    "Lecture de %@" : {
+    "Installing…" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reading %@"
+            "value" : "Installation…"
           }
         }
       }
     },
-    "Lecture des fichiers… encore %lld" : {
+    "Invalid expression" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reading files… %lld left"
+            "value" : "Expression invalide"
           }
         }
       }
     },
-    "Les fichiers restent où ils sont, sous leur nouveau nom, et leurs originaux dans les sauvegardes. Seule la possibilité de les annuler d’ici disparaît." : {
+    "Issuer" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The files stay where they are, under their new name, and their originals in the backups. Only the option to undo them from here goes away."
+            "value" : "Émetteur"
           }
         }
       }
     },
-    "Les règles (nom, puis contenu) sur chaque fichier qui arrive ; ce qu’aucune règle ne prend garde son nom" : {
+    "Keep Running" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The rules (name, then content) on each file that arrives; what no rule takes keeps its name"
+            "value" : "Laisser tourner"
           }
         }
       }
     },
-    "Les règles (nom, puis contenu), sinon le modèle, sur chaque fichier qui arrive" : {
+    "Keep running in the background" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The rules (name, then content), else the model, on each file that arrives"
+            "value" : "Laisser tourner en arrière-plan"
           }
         }
       }
     },
-    "Mes noms" : {
+    "keep the file name" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "My names"
+            "value" : "garder le nom du fichier"
           }
         }
       }
     },
-    "Mettre en pause" : {
+    "Kind of file" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pause"
+            "value" : "Type de fichier"
           }
         }
       }
     },
-    "Mettre en pause : les fichiers déposés ou arrivés attendent, rien n’est renommé (⌥⌘P)" : {
+    "Label" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pause: dropped or arriving files wait, nothing is renamed (⌥⌘P)"
+            "value" : "Libellé"
           }
         }
       }
     },
-    "Mettre à la corbeille les autres fichiers après" : {
+    "Label not added in Mail: %@" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Move other files to the Trash after"
+            "value" : "Libellé non ajouté dans Mail : %@"
           }
         }
       }
     },
-    "Modifier" : {
+    "Last Batch" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Edit"
+            "value" : "Dernier lot"
           }
         }
       }
     },
-    "Modèle" : {
+    "Later" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Model"
+            "value" : "Plus tard"
           }
         }
       }
     },
-    "Modèle Apple indisponible (%@). Activez Apple Intelligence dans Réglages Système › Apple Intelligence et Siri." : {
+    "Leave the file where it is" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple model unavailable (%@). Turn on Apple Intelligence in System Settings › Apple Intelligence & Siri."
+            "value" : "Laisser le fichier sur place"
           }
         }
       }
     },
-    "Modèle Apple sur l’appareil, prêt" : {
+    "Leave this file as is" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple on-device model, ready"
+            "value" : "Laisser ce fichier tel quel"
           }
         }
       }
     },
-    "Modèle prêt, sur l’appareil" : {
+    "Loading the model…" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Model ready, on device"
+            "value" : "Chargement du modèle…"
           }
         }
       }
     },
-    "Montant" : {
+    "Loading…" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Amount"
+            "value" : "Chargement…"
           }
         }
       }
     },
-    "Monter" : {
+    "Mail" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Move Up"
+            "value" : "Mail"
           }
         }
       }
     },
-    "Ne plus demander (modifiable dans Réglages › Général)" : {
+    "Make It a Binder" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Don’t ask again (can be changed in Settings › General)"
+            "value" : "En faire un classeur"
           }
         }
       }
     },
-    "Ne plus surveiller ce dossier (ses fichiers ne bougent pas)" : {
+    "Menu bar icon" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stop watching this folder (its files stay where they are)"
+            "value" : "Icône dans la barre des menus"
           }
         }
       }
     },
-    "Nom de la règle" : {
+    "Mode" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rule name"
+            "value" : "Mode"
           }
         }
       }
     },
-    "Nom de règle" : {
+    "Model" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rule Name"
+            "value" : "Modèle"
           }
         }
       }
     },
-    "Nom du fichier" : {
+    "Model ready, on device" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "File name"
+            "value" : "Modèle prêt, sur l’appareil"
           }
         }
       }
     },
-    "Nom, ancien nom, règle…" : {
+    "Move" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Name, old name, rule…"
+            "value" : "Déplacer"
           }
         }
       }
     },
-    "Nom, dossier, expression…" : {
+    "Move Down" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Name, folder, phrase…"
+            "value" : "Descendre"
           }
         }
       }
     },
-    "Non surveillé : les règles y rangent toujours par année ou par mois, mais rien de posé à la main n’est rangé" : {
+    "Move other files to the Trash after" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Not watched: rules still file here by year or by month, but nothing put here by hand is sorted"
+            "value" : "Mettre à la corbeille les autres fichiers après"
           }
         }
       }
     },
-    "Nouveau fichier renommé : « %@ »" : {
+    "Move to %@" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "New file renamed: “%@”"
+            "value" : "Déplacer vers %@"
           }
         }
       }
     },
-    "Nouveau nom" : {
+    "Move Up" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "New name"
+            "value" : "Monter"
           }
         }
       }
     },
-    "Nouvelle règle" : {
+    "My names" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "New Rule"
+            "value" : "Mes noms"
           }
         }
       }
     },
-    "Nouvelle règle, après celle choisie (⌘N)" : {
+    "Name Format" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Format du nom"
+          }
+        }
+      }
+    },
+    "Name, folder, phrase…" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom, dossier, expression…"
+          }
+        }
+      }
+    },
+    "Name, old name, rule…" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom, ancien nom, règle…"
+          }
+        }
+      }
+    },
+    "name: %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nom : %@"
+          }
+        }
+      }
+    },
+    "Never" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jamais"
+          }
+        }
+      }
+    },
+    "New file renamed: “%@”" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveau fichier renommé : « %@ »"
+          }
+        }
+      }
+    },
+    "New name" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveau nom"
+          }
+        }
+      }
+    },
+    "New Rule" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelle règle"
+          }
+        }
+      }
+    },
+    "New rule, after the selected one (⌘N)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelle règle, après celle choisie (⌘N)"
+          }
+        }
+      }
+    },
+    "No binders" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun classeur"
+          }
+        }
+      }
+    },
+    "no condition" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "aucune condition"
+          }
+        }
+      }
+    },
+    "No condition: the rule never applies" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune condition : la règle ne s’applique jamais"
+          }
+        }
+      }
+    },
+    "No date in the document: file date, %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas de date dans le document : date du fichier, %@"
+          }
+        }
+      }
+    },
+    "No file contains “%@”." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun fichier ne contient « %@ »."
+          }
+        }
+      }
+    },
+    "No inboxes" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune boîte d’arrivée"
+          }
+        }
+      }
+    },
+    "no rule" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "aucune règle"
+          }
+        }
+      }
+    },
+    "No rule contains “%@”" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune règle ne contient « %@ »"
+          }
+        }
+      }
+    },
+    "no rule files here" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "aucune règle n’y range"
+          }
+        }
+      }
+    },
+    "No Rule Selected" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune règle choisie"
+          }
+        }
+      }
+    },
+    "No rule:" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune règle :"
+          }
+        }
+      }
+    },
+    "No rule: the file won’t be touched" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune règle : le fichier ne sera pas touché"
+          }
+        }
+      }
+    },
+    "No rule: the model will name it" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune règle : le modèle le nommera"
+          }
+        }
+      }
+    },
+    "No Subfolder" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans sous-dossier"
+          }
+        }
+      }
+    },
+    "No word nor kind: any name matches." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans mot ni type : tout nom convient."
+          }
+        }
+      }
+    },
+    "None" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun"
+          }
+        }
+      }
+    },
+    "None of the last %lld files has such a name" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun des %lld derniers fichiers n’a un tel nom"
+          }
+        }
+      }
+    },
+    "none: it is an inbox" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "aucun : c’est une boîte d’arrivée"
+          }
+        }
+      }
+    },
+    "Not watched: rules still file here by year or by month, but nothing put here by hand is sorted" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non surveillé : les règles y rangent toujours par année ou par mois, mais rien de posé à la main n’est rangé"
+          }
+        }
+      }
+    },
+    "nothing readable" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rien de lisible"
+          }
+        }
+      }
+    },
+    "Nothing renamed yet." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien de renommé pour l’instant."
+          }
+        }
+      }
+    },
+    "Nothing to file" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien à ranger"
+          }
+        }
+      }
+    },
+    "Nothing was changed." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien n’a été modifié."
+          }
+        }
+      }
+    },
+    "Of the last %lld files, %lld have such a name" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "New rule, after the selected one (⌘N)"
+            "value" : "Of the last %1$lld files, %2$lld have such a name"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parmi les %lld derniers fichiers, %lld ont un tel nom"
           }
         }
       }
     },
     "OK" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
@@ -1991,203 +2895,247 @@
         }
       }
     },
-    "Oublier ces propositions : les fichiers restent où ils sont" : {
+    "on the content" : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Forget these proposals: the files stay where they are"
-          }
-        }
-      }
-    },
-    "Ouvrir" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open"
-          }
-        }
-      }
-    },
-    "Ouvrir Archiviste" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Archiviste"
-          }
-        }
-      }
-    },
-    "Ouvrir le dossier de configuration" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Configuration Folder"
-          }
-        }
-      }
-    },
-    "Ouvrir le dossier des originaux" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open the originals folder"
-          }
-        }
-      }
-    },
-    "Ouvrir les Réglages" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Settings"
-          }
-        }
-      }
-    },
-    "Ouvrir à l’ouverture de session" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open at login"
-          }
-        }
-      }
-    },
-    "Où déplacer les fichiers qui arrivent dans « %@ » ?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Where should files arriving in “%@” go?"
-          }
-        }
-      }
-    },
-    "Par année" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "By Year"
-          }
-        }
-      }
-    },
-    "Par année (2026)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "By Year (2026)"
-          }
-        }
-      }
-    },
-    "Par mois" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "By Month"
-          }
-        }
-      }
-    },
-    "Par mois (2026-11)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "By Month (2026-11)"
-          }
-        }
-      }
-    },
-    "Partager…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Share…"
-          }
-        }
-      }
-    },
-    "Pas de date dans le document : date du fichier, %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No date in the document: file date, %@"
-          }
-        }
-      }
-    },
-    "Passer les règles sur les fichiers déjà présents dans les dossiers surveillés, avec un aperçu avant de ranger (⇧⌘R)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Run the rules over the files already in the watched folders, with a preview before filing (⇧⌘R)"
-          }
-        }
-      }
-    },
-    "Posé à la main dans un classeur :" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Put in a binder by hand:"
-          }
-        }
-      }
-    },
-    "Presque" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Almost"
-          }
-        }
-      }
-    },
-    "Priorité" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Priority"
-          }
-        }
-      }
-    },
-    "Priorité %lld sur %lld · lit le contenu : essayée après les règles sur le nom" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Priority %1$lld of %2$lld · reads the content: tried after the rules on the name"
-          }
-        },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Priorité %1$lld sur %2$lld · lit le contenu : essayée après les règles sur le nom"
+            "state" : "translated",
+            "value" : "sur le contenu"
           }
         }
       }
     },
-    "Priorité %lld sur %lld · sur le nom : essayée avant les règles sur le contenu" : {
+    "Only Move To…" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seulement déplacer vers…"
+          }
+        }
+      }
+    },
+    "Open" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir"
+          }
+        }
+      }
+    },
+    "Open Archiviste" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir Archiviste"
+          }
+        }
+      }
+    },
+    "Open at login" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir à l’ouverture de session"
+          }
+        }
+      }
+    },
+    "Open Configuration Folder" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir le dossier de configuration"
+          }
+        }
+      }
+    },
+    "Open in Finder" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir dans le Finder"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir les Réglages"
+          }
+        }
+      }
+    },
+    "Open the originals folder" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir le dossier des originaux"
+          }
+        }
+      }
+    },
+    "or paste them with ⌘V" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ou collez-les avec ⌘V"
+          }
+        }
+      }
+    },
+    "Originals folder" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dossier des originaux"
+          }
+        }
+      }
+    },
+    "Other Rule Destinations" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autres destinations des règles"
+          }
+        }
+      }
+    },
+    "Others" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autres"
+          }
+        }
+      }
+    },
+    "Others: %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autres : %@"
+          }
+        }
+      }
+    },
+    "Part of the page or file address, like “Where from” in the Finder’s Get Info. Empty: wherever it comes from." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un morceau de l’adresse de la page ou du fichier, comme la « Provenance » des Informations du Finder. Vide : d’où qu’il vienne."
+          }
+        }
+      }
+    },
+    "Pause" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mettre en pause"
+          }
+        }
+      }
+    },
+    "Pause: dropped or arriving files wait, nothing is renamed (⌥⌘P)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mettre en pause : les fichiers déposés ou arrivés attendent, rien n’est renommé (⌥⌘P)"
+          }
+        }
+      }
+    },
+    "Paused" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En pause"
+          }
+        }
+      }
+    },
+    "paused" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "en pause"
+          }
+        }
+      }
+    },
+    "Paused, resume" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En pause, reprendre"
+          }
+        }
+      }
+    },
+    "Paused: nothing is renamed there" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suspendu : rien n’y est renommé"
+          }
+        }
+      }
+    },
+    "PDF" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PDF"
+          }
+        }
+      }
+    },
+    "Prefix with the document date (YYYY-MM-DD - …)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préfixer par la date du document (AAAA-MM-JJ - …)"
+          }
+        }
+      }
+    },
+    "Priority" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Priorité"
+          }
+        }
+      }
+    },
+    "Priority %lld of %lld · on the name: tried before the rules on the content" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2197,305 +3145,305 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Priorité %1$lld sur %2$lld · sur le nom : essayée avant les règles sur le contenu"
           }
         }
       }
     },
-    "Propre à ce Mac : %@" : {
+    "Priority %lld of %lld · reads the content: tried after the rules on the name" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Specific to this Mac: %@"
-          }
-        }
-      }
-    },
-    "Préfixer par la date du document (AAAA-MM-JJ - …)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prefix with the document date (YYYY-MM-DD - …)"
-          }
-        }
-      }
-    },
-    "Quand" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "When"
-          }
-        }
-      }
-    },
-    "Quand la fenêtre est ouverte" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "When the window is open"
-          }
-        }
-      }
-    },
-    "Quitter" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quit"
-          }
-        }
-      }
-    },
-    "Quitter Archiviste" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quit Archiviste"
-          }
-        }
-      }
-    },
-    "Quitter Archiviste ?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quit Archiviste?"
-          }
-        }
-      }
-    },
-    "Rang : les règles s’appliquent dans l’ordre de priorité" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rank: rules apply in order of priority"
-          }
-        }
-      }
-    },
-    "Ranger" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "File"
-          }
-        }
-      }
-    },
-    "Ranger chaque fichier comme proposé ci-dessous (⌘↩). Chacun reste annulable." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "File each one as proposed below (⌘↩). Each can still be undone."
-          }
-        }
-      }
-    },
-    "Ranger dans" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "File in"
-          }
-        }
-      }
-    },
-    "Ranger maintenant" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tidy Up Now"
-          }
-        }
-      }
-    },
-    "Rangé dans %@ : « %@ »" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Filed in %1$@: “%2$@”"
+            "value" : "Priority %1$lld of %2$lld · reads the content: tried after the rules on the name"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Rangé dans %1$@ : « %2$@ »"
+            "state" : "translated",
+            "value" : "Priorité %1$lld sur %2$lld · lit le contenu : essayée après les règles sur le nom"
           }
         }
       }
     },
-    "Rechercher" : {
+    "Put in a binder by hand:" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Find"
+            "value" : "Posé à la main dans un classeur :"
           }
         }
       }
     },
-    "Relais : chaque fichier qui arrive est déplacé vers %@, sans autre traitement" : {
+    "Quick Look (Space)" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Relay: each file that arrives is moved to %@, with no other processing"
+            "value" : "Aperçu (Espace)"
           }
         }
       }
     },
-    "Remettre le nom et le dossier d’origine" : {
+    "Quit" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Restore the original name and folder"
+            "value" : "Quitter"
           }
         }
       }
     },
-    "Renommage" : {
+    "Quit Archiviste" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Renaming"
+            "value" : "Quitter Archiviste"
           }
         }
       }
     },
-    "Renomme vos PDF, scans et images d’après leur contenu, entièrement sur votre Mac." : {
+    "Quit Archiviste?" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Renames your PDFs, scans and images from their content, entirely on your Mac."
+            "value" : "Quitter Archiviste ?"
           }
         }
       }
     },
-    "Renommer" : {
+    "Rank: rules apply in order of priority" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rename"
+            "value" : "Rang : les règles s’appliquent dans l’ordre de priorité"
           }
         }
       }
     },
-    "Renommer en" : {
+    "Reading %@" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rename to"
+            "value" : "Lecture de %@"
           }
         }
       }
     },
-    "Reprendre" : {
+    "Reading files… %lld left" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resume"
+            "value" : "Lecture des fichiers… encore %lld"
           }
         }
       }
     },
-    "Reprendre : renommer et ranger les fichiers en attente (⌥⌘P)" : {
+    "reading…" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resume: rename and file the waiting files (⌥⌘P)"
+            "value" : "lecture…"
           }
         }
       }
     },
-    "Retirer %@" : {
+    "Regular expression" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Remove %@"
+            "value" : "Expression régulière"
           }
         }
       }
     },
-    "Retirer ce classeur (ses fichiers ne bougent pas)" : {
+    "regular expression, e.g. ^Facture_EDF_" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Remove this binder (its files stay where they are)"
+            "value" : "expression régulière, ex. ^Facture_EDF_"
           }
         }
       }
     },
-    "Revenir à config.json" : {
+    "Relay to %@" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Revert to config.json"
+            "value" : "Relais vers %@"
           }
         }
       }
     },
-    "Rien de renommé pour l’instant." : {
+    "Relay: each file that arrives is moved to %@, with no other processing" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nothing renamed yet."
+            "value" : "Relais : chaque fichier qui arrive est déplacé vers %@, sans autre traitement"
           }
         }
       }
     },
-    "Rien à ranger" : {
+    "Remove" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nothing to file"
+            "value" : "Retirer"
           }
         }
       }
     },
-    "Règle %lld « %@ » : manque %@" : {
+    "Remove %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer %@"
+          }
+        }
+      }
+    },
+    "Remove this binder (its files stay where they are)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer ce classeur (ses fichiers ne bougent pas)"
+          }
+        }
+      }
+    },
+    "Remove “%@”" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer « %@ »"
+          }
+        }
+      }
+    },
+    "Rename" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renommer"
+          }
+        }
+      }
+    },
+    "Rename to" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renommer en"
+          }
+        }
+      }
+    },
+    "Renames your PDFs, scans and images from their content, entirely on your Mac." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renomme vos PDF, scans et images d’après leur contenu, entièrement sur votre Mac."
+          }
+        }
+      }
+    },
+    "Renaming" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renommage"
+          }
+        }
+      }
+    },
+    "Report an Issue…" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signaler un problème…"
+          }
+        }
+      }
+    },
+    "Restore the original name and folder" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remettre le nom et le dossier d’origine"
+          }
+        }
+      }
+    },
+    "Resume" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reprendre"
+          }
+        }
+      }
+    },
+    "Resume: rename and file the waiting files (⌥⌘P)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reprendre : renommer et ranger les fichiers en attente (⌥⌘P)"
+          }
+        }
+      }
+    },
+    "reveal-short" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rule %1$lld “%2$@”: missing %3$@"
+            "value" : "Show in Finder"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "Règle %1$lld « %2$@ » : manque %3$@"
+            "state" : "translated",
+            "value" : "Afficher"
           }
         }
       }
     },
-    "Règle %lld · %@" : {
+    "Revert to config.json" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revenir à config.json"
+          }
+        }
+      }
+    },
+    "Rule %lld · %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2505,345 +3453,745 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Règle %1$lld · %2$@"
           }
         }
       }
     },
-    "Règle sur le nom" : {
+    "Rule %lld “%@”: missing %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rule on the name"
+            "value" : "Rule %1$lld “%2$@”: missing %3$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Règle %1$lld « %2$@ » : manque %3$@"
           }
         }
       }
     },
-    "Règles" : {
+    "Rule name" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rules"
+            "value" : "Nom de la règle"
           }
         }
       }
     },
-    "Règles, puis le modèle" : {
+    "Rule Name" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rules, Then the Model"
+            "value" : "Nom de règle"
           }
         }
       }
     },
-    "Règles seulement" : {
+    "Rule on the name" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rules only"
+            "value" : "Règle sur le nom"
           }
         }
       }
     },
-    "Règles…" : {
+    "Rule “%@”" : {
+      "comment" : "ArchivisteCore",
+      "extractionState" : "manual",
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rules…"
+            "value" : "Règle « %@ »"
           }
         }
       }
     },
-    "Réglage du dossier « %@ » (page Dossiers) : vaut pour toutes les règles qui y rangent et pour les fichiers posés là à la main." : {
+    "Rules" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Setting of the “%@” folder (Folders page): applies to every rule filing there and to files put there by hand."
+            "value" : "Règles"
           }
         }
       }
     },
-    "Réglages…" : {
+    "Rules only" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Settings…"
+            "value" : "Règles seulement"
           }
         }
       }
     },
-    "Sans icône, Archiviste travaille en arrière-plan : rouvrez-le depuis le Finder, Spotlight ou Raycast pour retrouver cette fenêtre." : {
+    "Rules, Then the Model" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "With no icon, Archiviste works in the background: open it again from the Finder, Spotlight or Raycast to get this window back."
+            "value" : "Règles, puis le modèle"
           }
         }
       }
     },
-    "Sans sous-dossier" : {
+    "Rules…" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No Subfolder"
+            "value" : "Règles…"
           }
         }
       }
     },
-    "Sauvegardes et ménage" : {
+    "Run the rules over the files already in the watched folders, with a preview before filing (⇧⌘R)" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Backups and Cleanup"
+            "value" : "Passer les règles sur les fichiers déjà présents dans les dossiers surveillés, avec un aperçu avant de ranger (⇧⌘R)"
           }
         }
       }
     },
-    "Seulement déplacer vers…" : {
+    "Save mails without a PDF attachment as PDF" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Only Move To…"
+            "value" : "Enregistrer en PDF les mails sans pièce jointe PDF"
           }
         }
       }
     },
-    "Signaler un problème…" : {
+    "See what’s new" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Report an Issue…"
+            "value" : "Voir les nouveautés"
           }
         }
       }
     },
-    "Sous-dossier" : {
+    "Setting of the “%@” folder (Folders page): applies to every rule filing there and to files put there by hand." : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Subfolder"
+            "value" : "Réglage du dossier « %@ » (page Dossiers) : vaut pour toutes les règles qui y rangent et pour les fichiers posés là à la main."
           }
         }
       }
     },
-    "Supprimer" : {
+    "Settings…" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete"
+            "value" : "Réglages…"
           }
         }
       }
     },
-    "Supprimer la règle" : {
+    "Share…" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete Rule"
+            "value" : "Partager…"
           }
         }
       }
     },
-    "Supprimer la règle (⌫, annulable par ⌘Z)" : {
+    "Show Backups" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete the rule (⌫, undo with ⌘Z)"
+            "value" : "Afficher les sauvegardes"
           }
         }
       }
     },
-    "Supprimer les sauvegardes après" : {
+    "Show Folder in Finder" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete backups after"
+            "value" : "Afficher le dossier dans le Finder"
           }
         }
       }
     },
-    "Supprimer « %@ »" : {
+    "Show in Finder" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete “%@”"
+            "value" : "Afficher dans le Finder"
           }
         }
       }
     },
-    "Sur place" : {
+    "Show Tester" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In Place"
+            "value" : "Afficher le testeur"
           }
         }
       }
     },
-    "Surveillé : chaque fichier posé à la racine est rangé" : {
+    "Show the file in the Finder" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Watched: each file put at the top is sorted"
+            "value" : "Afficher le fichier dans le Finder"
           }
         }
       }
     },
-    "Surveillé : décocher pour suspendre ce dossier seulement" : {
+    "Show this rule" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Watched: turn off to pause this folder only"
+            "value" : "Afficher cette règle"
           }
         }
       }
     },
-    "Suspendu : rien n’y est renommé" : {
+    "since %@" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paused: nothing is renamed there"
+            "value" : "depuis le %@"
           }
         }
       }
     },
-    "Tester" : {
+    "Skip" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Test"
+            "value" : "Ignorer"
           }
         }
       }
     },
-    "Tester les règles sur un fichier (⌥⌘T) : déposez-le n’importe où dans la fenêtre" : {
+    "skipped" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Test the rules on a file (⌥⌘T): drop it anywhere in the window"
+            "value" : "ignoré"
           }
         }
       }
     },
-    "Tester un fichier sur les règles…" : {
+    "Sort" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Test a File Against the Rules…"
+            "value" : "Trier"
           }
         }
       }
     },
-    "Tester un fichier…" : {
+    "Sort By" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Test a File…"
+            "value" : "Trier par"
           }
         }
       }
     },
-    "Toujours" : {
+    "Sort by date" : {
+      "comment" : "ArchivisteCore",
+      "extractionState" : "manual",
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Always"
+            "value" : "Classement par date"
           }
         }
       }
     },
-    "Tout fichier posé à la racine d’un classeur, à la main ou par une règle, part dans son sous-dossier d’année ou de mois : date du document, sinon celle du nom, sinon celle du fichier. Une règle qui range ici y dépose directement le fichier, au bon endroit. Pour les fichiers déjà en vrac, utilisez « Ranger maintenant » (⇧⌘R) : un aperçu s’affiche avant de déplacer quoi que ce soit." : {
+    "Sort the list: rules still apply in order of priority" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Any file put at the top of a binder, by hand or by a rule, goes to its year or month subfolder: the document’s date, else the name’s, else the file’s. A rule filing here puts the file straight in the right place. For files already lying loose, use “Tidy Up Now” (⇧⌘R): a preview shows before anything moves."
+            "value" : "Trier la liste : l’ordre d’application reste celui de priorité"
           }
         }
       }
     },
-    "Tout ranger" : {
+    "Sorting by year or by month belongs to the folder: it applies to every rule filing there and to files put there by hand (Folders page). The date is the document’s, read by the model; failing that, the file’s creation date. The original is backed up as for a rename." : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "File All"
+            "value" : "Le classement par année ou par mois est celui du dossier : il vaut pour toutes les règles qui y rangent et pour les fichiers posés là à la main (page Dossiers). La date est celle du document, lue par le modèle ; à défaut, celle de création du fichier. L’original est sauvegardé comme pour un renommage."
           }
         }
       }
     },
-    "Tout ranger (%lld)" : {
+    "Source code on GitHub" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "File All (%lld)"
+            "value" : "Code source sur GitHub"
           }
         }
       }
     },
-    "Trier" : {
+    "Specific to this Mac: %@" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sort"
+            "value" : "Propre à ce Mac : %@"
           }
         }
       }
     },
-    "Trier la liste : l’ordre d’application reste celui de priorité" : {
+    "Spreadsheets" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sort the list: rules still apply in order of priority"
+            "value" : "Tableurs"
           }
         }
       }
     },
-    "Trier par" : {
+    "Start over with words?" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sort By"
+            "value" : "Repartir de mots ?"
+          }
+        }
+      }
+    },
+    "Startup and Appearance" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarrage et affichage"
+          }
+        }
+      }
+    },
+    "stays in place" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "reste sur place"
+          }
+        }
+      }
+    },
+    "Stop" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêter"
+          }
+        }
+      }
+    },
+    "Stop watching this folder (its files stay where they are)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne plus surveiller ce dossier (ses fichiers ne bougent pas)"
+          }
+        }
+      }
+    },
+    "stopped" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "arrêté"
+          }
+        }
+      }
+    },
+    "Subfolder" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sous-dossier"
+          }
+        }
+      }
+    },
+    "Tag named files with their document type (Facture, Relevé de compte…)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Étiqueter les fichiers nommés par leur type (Facture, Relevé de compte…)"
+          }
+        }
+      }
+    },
+    "Test" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tester"
+          }
+        }
+      }
+    },
+    "Test a File Against the Rules…" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tester un fichier sur les règles…"
+          }
+        }
+      }
+    },
+    "Test a File…" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tester un fichier…"
+          }
+        }
+      }
+    },
+    "Test the rules on a file (⌥⌘T): drop it anywhere in the window" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tester les règles sur un fichier (⌥⌘T) : déposez-le n’importe où dans la fenêtre"
+          }
+        }
+      }
+    },
+    "The amount only appears for invoices, receipts, quotes, credit notes, rent receipts and expense reports. Photos and screenshots take the date they were taken." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le montant n’apparaît que pour les factures, reçus, devis, avoirs, quittances et notes de frais. Les photos et captures d’écran prennent la date de prise de vue."
+          }
+        }
+      }
+    },
+    "The archive does not contain the expected app." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’archive ne contient pas l’app attendue."
+          }
+        }
+      }
+    },
+    "The download failed." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le téléchargement a échoué."
+          }
+        }
+      }
+    },
+    "The downloaded app is not signed with Archiviste’s release key." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’app téléchargée n’est pas signée avec la clé de publication d’Archiviste."
+          }
+        }
+      }
+    },
+    "The downloaded app is not the expected version." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’app téléchargée n’est pas la version attendue."
+          }
+        }
+      }
+    },
+    "The downloaded archive is damaged." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’archive téléchargée est abîmée."
+          }
+        }
+      }
+    },
+    "The file name" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le nom du fichier"
+          }
+        }
+      }
+    },
+    "The files stay where they are, under their new name, and their originals in the backups. Only the option to undo them from here goes away." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les fichiers restent où ils sont, sous leur nouveau nom, et leurs originaux dans les sauvegardes. Seule la possibilité de les annuler d’ici disparaît."
+          }
+        }
+      }
+    },
+    "The mail’s text becomes a PDF, named and filed like an invoice: useful for receipts sent in the body of the mail." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le texte du mail devient un PDF, nommé et rangé comme une facture : utile pour les reçus envoyés dans le corps du mail."
+          }
+        }
+      }
+    },
+    "the model names the file in place" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "le modèle nomme le fichier sur place"
+          }
+        }
+      }
+    },
+    "The name starts with the first word" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le nom commence par le premier mot"
+          }
+        }
+      }
+    },
+    "The original name of the files in the history. A rule that also reads the content may take fewer." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le nom d’origine des fichiers de l’historique. Une règle qui lit aussi le contenu en prendra peut-être moins."
+          }
+        }
+      }
+    },
+    "The rules (name, then content) on each file that arrives; what no rule takes keeps its name" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les règles (nom, puis contenu) sur chaque fichier qui arrive ; ce qu’aucune règle ne prend garde son nom"
+          }
+        }
+      }
+    },
+    "The rules (name, then content), else the model, on each file that arrives" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les règles (nom, puis contenu), sinon le modèle, sur chaque fichier qui arrive"
+          }
+        }
+      }
+    },
+    "the same folder" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "le même dossier"
+          }
+        }
+      }
+    },
+    "The text contains" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le texte contient"
+          }
+        }
+      }
+    },
+    "The text contains (all these phrases, one per line)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le texte contient (toutes ces phrases, une par ligne)"
+          }
+        }
+      }
+    },
+    "The update could not be installed" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La mise à jour n’a pas pu s’installer"
+          }
+        }
+      }
+    },
+    "Then" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alors"
+          }
+        }
+      }
+    },
+    "then" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "puis"
+          }
+        }
+      }
+    },
+    "These folders receive files from your rules as is, with no subfolder. A binder would sort them by year." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ces dossiers reçoivent des fichiers par les règles, tels quels, sans sous-dossier. Un classeur les rangerait par année."
+          }
+        }
+      }
+    },
+    "These mails get the “%@” label: the invoice is to be downloaded from the sender’s site. Find them in Gmail under that label." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ces mails reçoivent le libellé « %@ » : la facture est à télécharger sur le site de l’expéditeur. Retrouvez-les dans Gmail sous ce libellé."
+          }
+        }
+      }
+    },
+    "This expression says more than words in an order (alternatives, digits, character choices…): it can't be turned into words." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette expression dit plus que des mots dans un ordre (alternatives, chiffres, caractères au choix…) : elle ne se traduit pas en mots."
+          }
+        }
+      }
+    },
+    "This Mac follows config.json." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce Mac suit config.json."
+          }
+        }
+      }
+    },
+    "This rule still files into a month subfolder itself (old format). Choose a sorting for the folder to replace it." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette règle range encore elle-même dans un sous-dossier de mois (ancien format). Choisissez un classement du dossier pour le remplacer."
+          }
+        }
+      }
+    },
+    "This rule still files into a year subfolder itself (old format). Choose a sorting for the folder to replace it." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette règle range encore elle-même dans un sous-dossier d’année (ancien format). Choisissez un classement du dossier pour le remplacer."
+          }
+        }
+      }
+    },
+    "Tidy Up Now" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ranger maintenant"
+          }
+        }
+      }
+    },
+    "to review" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "à valider"
           }
         }
       }
     },
     "Type" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Type"
@@ -2851,382 +4199,22 @@
         }
       }
     },
-    "Une règle pour les fichiers nommés comme celui-ci : où les ranger et comment les nommer" : {
+    "Undo Rename" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A rule for files named like this one: where to file them and how to name them"
+            "value" : "Annuler le renommage"
           }
         }
       }
     },
-    "Une règle range et renomme un fichier d’après son nom ou son contenu, avant tout passage par le modèle." : {
+    "Undo These %lld Renames" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A rule files and renames a file based on its name or content, before the model sees it."
-          }
-        }
-      }
-    },
-    "Vider cette liste : les fichiers restent où ils sont" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Empty this list: the files stay where they are"
-          }
-        }
-      }
-    },
-    "Vous-même et vos sociétés, séparés par des virgules. Sur vos documents, vous êtes le destinataire : ces noms ne sont jamais pris pour l’émetteur." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You and your companies, separated by commas. On your documents you are the recipient: these names are never taken as the issuer."
-          }
-        }
-      }
-    },
-    "Valider chaque nom avant de renommer (fichiers déposés)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Confirm each name before renaming (dropped files)"
-          }
-        }
-      }
-    },
-    "Vide : tout nom convient. (?i) au début ignore la casse." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Empty: any name matches. (?i) at the start ignores case."
-          }
-        }
-      }
-    },
-    "analyse…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "analyzing…"
-          }
-        }
-      }
-    },
-    "annulé" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "undone"
-          }
-        }
-      }
-    },
-    "arrêté" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "stopped"
-          }
-        }
-      }
-    },
-    "aucun : c’est une boîte d’arrivée" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "none: it is an inbox"
-          }
-        }
-      }
-    },
-    "aucune condition" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "no condition"
-          }
-        }
-      }
-    },
-    "aucune règle" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "no rule"
-          }
-        }
-      }
-    },
-    "aucune règle n’y range" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "no rule files here"
-          }
-        }
-      }
-    },
-    "config.json est la configuration commune (à versionner avec vos dotfiles) ; l’app ne la modifie jamais. Ce que vous changez ici va dans config.local.json, qui ne concerne que ce Mac. La commande archiviste lit les deux." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json is the shared configuration (to keep with your dotfiles); the app never changes it. What you change here goes to config.local.json, which only applies to this Mac. The archiviste command reads both."
-          }
-        }
-      }
-    },
-    "contient %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "contains %@"
-          }
-        }
-      }
-    },
-    "dans la fenêtre, ou ⌥⌘O" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "in the window, or ⌥⌘O"
-          }
-        }
-      }
-    },
-    "déjà bien nommé" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "already well named"
-          }
-        }
-      }
-    },
-    "déjà nommé (« AAAA-MM-JJ - … »)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "already named (“YYYY-MM-DD - …”)"
-          }
-        }
-      }
-    },
-    "déjà traité" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "already handled"
-          }
-        }
-      }
-    },
-    "copie interrompue ? laissé de côté" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "copy cut short? left aside"
-          }
-        }
-      }
-    },
-    "en attente" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "waiting"
-          }
-        }
-      }
-    },
-    "en pause" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "paused"
-          }
-        }
-      }
-    },
-    "erreur" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "error"
-          }
-        }
-      }
-    },
-    "ex. Factures OVH" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "e.g. OVH invoices"
-          }
-        }
-      }
-    },
-    "expression régulière, ex. ^Facture_EDF_" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "regular expression, e.g. ^Facture_EDF_"
-          }
-        }
-      }
-    },
-    "fichier testé" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "file tested"
-          }
-        }
-      }
-    },
-    "garder le nom du fichier" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "keep the file name"
-          }
-        }
-      }
-    },
-    "ignoré" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "skipped"
-          }
-        }
-      }
-    },
-    "le modèle nomme le fichier sur place" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "the model names the file in place"
-          }
-        }
-      }
-    },
-    "le même dossier" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "the same folder"
-          }
-        }
-      }
-    },
-    "lecture…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "reading…"
-          }
-        }
-      }
-    },
-    "ou collez-les avec ⌘V" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "or paste them with ⌘V"
-          }
-        }
-      }
-    },
-    "rangé dans 2026 ou 2026-11" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "filed in 2026 or 2026-11"
-          }
-        }
-      }
-    },
-    "reste sur place" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "stays in place"
-          }
-        }
-      }
-    },
-    "rien de lisible" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "nothing readable"
-          }
-        }
-      }
-    },
-    "rules.json illisible : %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unreadable rules.json: %@"
-          }
-        }
-      }
-    },
-    "sinon" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "else"
-          }
-        }
-      }
-    },
-    "sur le contenu" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "on the content"
+            "value" : "Annuler ces %lld renommages"
           }
         }
       }
@@ -3248,1149 +4236,59 @@
         }
       }
     },
-    "« %@ »" : {
+    "undone" : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@”"
-          }
-        }
-      }
-    },
-    "À autoriser dans Réglages Système › Général › Ouverture." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Allow it in System Settings › General › Login Items & Extensions."
-          }
-        }
-      }
-    },
-    "À propos d’Archiviste" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "About Archiviste"
-          }
-        }
-      }
-    },
-    "Émetteur" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Issuer"
-          }
-        }
-      }
-    },
-    "à valider" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "to review"
-          }
-        }
-      }
-    },
-    "était « %@ »" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "was “%@”"
-          }
-        }
-      }
-    },
-    "⌘Q" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "⌘Q"
-          }
-        }
-      }
-    },
-    "%lld aujourd’hui" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld today"
-          }
-        }
-      }
-    },
-    "Fichiers renommés ou rangés aujourd’hui" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Files renamed or filed today"
-          }
-        }
-      }
-    },
-    "Relais vers %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Relay to %@"
-          }
-        }
-      }
-    },
-    "Ouvrir dans le Finder" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open in Finder"
-          }
-        }
-      }
-    },
-    "Réglages des dossiers…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Folder settings…"
-          }
-        }
-      }
-    },
-    "Le nom du fichier" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The file name"
-          }
-        }
-      }
-    },
-    "Mode" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mode"
-          }
-        }
-      }
-    },
-    "Mots" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Words"
-          }
-        }
-      }
-    },
-    "Expression régulière" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Regular expression"
-          }
-        }
-      }
-    },
-    "Repartir de mots ?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start over with words?"
-          }
-        }
-      }
-    },
-    "Effacer l’expression" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Clear the expression"
-          }
-        }
-      }
-    },
-    "Cette expression dit plus que des mots dans un ordre (alternatives, chiffres, caractères au choix…) : elle ne se traduit pas en mots." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This expression says more than words in an order (alternatives, digits, character choices…): it can't be turned into words."
-          }
-        }
-      }
-    },
-    "Mot" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Word"
-          }
-        }
-      }
-    },
-    "Ajouter un mot du nom, ex. Facture" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add a word of the name, e.g. Invoice"
-          }
-        }
-      }
-    },
-    "Ajouter un mot" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add a word"
-          }
-        }
-      }
-    },
-    "puis" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "then"
-          }
-        }
-      }
-    },
-    "Le nom commence par le premier mot" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The name starts with the first word"
-          }
-        }
-      }
-    },
-    "Type de fichier" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kind of file"
-          }
-        }
-      }
-    },
-    "Autres : %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Others: %@"
-          }
-        }
-      }
-    },
-    "Majuscules ignorées ; espace, _ et - se valent. N’importe quoi peut se trouver entre les mots." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Case ignored; space, _ and - are the same. Anything may come between the words."
-          }
-        }
-      }
-    },
-    "Expression : %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Expression: %@"
-          }
-        }
-      }
-    },
-    "Sans mot ni type : tout nom convient." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No word nor kind: any name matches."
-          }
-        }
-      }
-    },
-    "Retirer « %@ »" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove “%@”"
-          }
-        }
-      }
-    },
-    "Aucun des %lld derniers fichiers n’a un tel nom" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "None of the last %lld files has such a name"
-          }
-        }
-      }
-    },
-    "Parmi les %lld derniers fichiers, %lld ont un tel nom" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Of the last %1$lld files, %2$lld have such a name"
-          }
-        }
-      }
-    },
-    "et %lld autre(s)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "and %lld more"
-          }
-        }
-      }
-    },
-    "Le nom d’origine des fichiers de l’historique. Une règle qui lit aussi le contenu en prendra peut-être moins." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The original name of the files in the history. A rule that also reads the content may take fewer."
-          }
-        }
-      }
-    },
-    "Tous les fichiers" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All files"
-          }
-        }
-      }
-    },
-    "PDF" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PDF"
-          }
-        }
-      }
-    },
-    "Images" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Images"
-          }
-        }
-      }
-    },
-    "Audio" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Audio"
-          }
-        }
-      }
-    },
-    "Vidéos" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Videos"
-          }
-        }
-      }
-    },
-    "Tableurs" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spreadsheets"
-          }
-        }
-      }
-    },
-    "Autres" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Others"
-          }
-        }
-      }
-    },
-    "nom : %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "name: %@"
-          }
-        }
-      }
-    },
-    "Le texte contient (toutes ces phrases, une par ligne)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The text contains (all these phrases, one per line)"
-          }
-        }
-      }
-    },
-    "Majuscules et accents ignorés. PDF (scans compris), images, Word, Excel, PowerPoint, OpenDocument, Pages, Numbers, Keynote, fichiers texte." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Case and accents ignored. PDFs (scans too), images, Word, Excel, PowerPoint, OpenDocument, Pages, Numbers, Keynote, text files."
-          }
-        }
-      }
-    },
-    "Ajoutez un nom, une expression ou une provenance : sans condition, la règle ne s’applique jamais." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add a name, a phrase or an origin: with no condition, the rule never applies."
-          }
-        }
-      }
-    },
-    "2026, 2026-11, 2026-T4, ou à la racine (seulement le préfixe de date)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "2026, 2026-11, 2026-T4, or at the top (date prefix only)"
-          }
-        }
-      }
-    },
-    "Disque « %@ » non connecté" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disk “%@” not connected"
-          }
-        }
-      }
-    },
-    "« %@ » n’est plus là : déplacé ou supprimé depuis, rien n’est annulé" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@” is no longer there: moved or deleted since, nothing was undone"
-          }
-        }
-      }
-    },
-    "« %@ » est maintenant un autre fichier : rien n’est annulé" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@” is now a different file: nothing was undone"
-          }
-        }
-      }
-    },
-    "en attente du disque « %@ »" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "waiting for disk “%@”"
-          }
-        }
-      }
-    },
-    "Les fichiers à y ranger attendent : ils partiront dès qu’il sera branché." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Files to be filed there are waiting: they will go as soon as it is connected."
-          }
-        }
-      }
-    },
-    "Étiqueter les fichiers nommés par leur type (Facture, Relevé de compte…)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tag named files with their document type (Facture, Relevé de compte…)"
-          }
-        }
-      }
-    },
-    "Une étiquette du Finder, pour les retrouver dans le Finder ou Spotlight. Les règles donnent les leurs. Retirée si vous annulez le renommage." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A Finder tag, to find them again in the Finder or Spotlight. Rules give their own. Removed if you undo the rename."
-          }
-        }
-      }
-    },
-    "téléchargé depuis %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "downloaded from %@"
-          }
-        }
-      }
-    },
-    "Contenu : texte du PDF (%lld caractères)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Content: PDF text (%lld characters)"
-          }
-        }
-      }
-    },
-    "Contenu : PDF scanné, lu par OCR (%lld caractères)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Content: scanned PDF, read by OCR (%lld characters)"
-          }
-        }
-      }
-    },
-    "Contenu : image lue par OCR (%lld caractères)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Content: image read by OCR (%lld characters)"
-          }
-        }
-      }
-    },
-    "Contenu : document texte (%lld caractères)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Content: text document (%lld characters)"
-          }
-        }
-      }
-    },
-    "Contenu : tableur (%lld caractères)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Content: spreadsheet (%lld characters)"
-          }
-        }
-      }
-    },
-    "Contenu : présentation (%lld caractères)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Content: presentation (%lld characters)"
-          }
-        }
-      }
-    },
-    "Contenu : aperçu du document iWork (%lld caractères)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Content: iWork document preview (%lld characters)"
-          }
-        }
-      }
-    },
-    "Contenu : fichier texte (%lld caractères)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Content: text file (%lld characters)"
-          }
-        }
-      }
-    },
-    "Contenu illisible : format sans texte, seules les règles sur le nom ou la provenance s’appliquent" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Content unreadable: a format with no text, only rules on the name or origin apply"
-          }
-        }
-      }
-    },
-    "Contenu illisible : aucun texte trouvé (page vide, document iWork enregistré sans aperçu…)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Content unreadable: no text found (blank page, iWork document saved without a preview…)"
-          }
-        }
-      }
-    },
-    "Téléchargé depuis %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Downloaded from %@"
-          }
-        }
-      }
-    },
-    "Téléchargé depuis" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Downloaded from"
-          }
-        }
-      }
-    },
-    "ex. impots.gouv.fr" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "e.g. impots.gouv.fr"
-          }
-        }
-      }
-    },
-    "Un morceau de l’adresse de la page ou du fichier, comme la « Provenance » des Informations du Finder. Vide : d’où qu’il vienne." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Part of the page or file address, like “Where from” in the Finder’s Get Info. Empty: wherever it comes from."
-          }
-        }
-      }
-    },
-    "Étiquettes du Finder" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Finder tags"
-          }
-        }
-      }
-    },
-    "ex. Factures, À payer" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "e.g. Invoices, To pay"
-          }
-        }
-      }
-    },
-    "Par trimestre" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "By quarter"
-          }
-        }
-      }
-    },
-    "Par trimestre (2026-T4)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "By quarter (2026-T4)"
-          }
-        }
-      }
-    },
-    "Modifier la règle" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Edit Rule"
-          }
-        }
-      }
-    },
-    "%lld jours" : {
-      "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld day"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld days"
-                }
-              }
-            }
-          }
-        },
         "fr" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld jour"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld jours"
-                }
-              }
-            }
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "annulé"
           }
         }
       }
     },
-    "Ajouter un libellé…" : {
+    "Unreadable configuration: %@" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add a label…"
+            "value" : "Configuration illisible : %@"
           }
         }
       }
     },
-    "Archiviste n’a pas le droit de piloter Mail : autorisez-le dans Réglages Système › Confidentialité et sécurité › Automatisation." : {
+    "Unreadable rules.json: %@" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste may not control Mail: allow it in System Settings › Privacy & Security › Automation."
+            "value" : "rules.json illisible : %@"
           }
         }
       }
     },
-    "Ces mails reçoivent le libellé « %@ » : la facture est à télécharger sur le site de l’expéditeur. Retrouvez-les dans Gmail sous ce libellé." : {
+    "Up to date" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "These mails get the “%@” label: the invoice is to be downloaded from the sender’s site. Find them in Gmail under that label."
+            "value" : "À jour"
           }
         }
       }
     },
-    "Dossier où enregistrer les PDF de ce libellé" : {
+    "Updates" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Folder to save this label’s PDFs in"
-          }
-        }
-      }
-    },
-    "En attente : Mail n’est pas ouvert." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Waiting: Mail is not open."
-          }
-        }
-      }
-    },
-    "Enregistrer en PDF les mails sans pièce jointe PDF" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save mails without a PDF attachment as PDF"
-          }
-        }
-      }
-    },
-    "Le texte du mail devient un PDF, nommé et rangé comme une facture : utile pour les reçus envoyés dans le corps du mail." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The mail’s text becomes a PDF, named and filed like an invoice: useful for receipts sent in the body of the mail."
-          }
-        }
-      }
-    },
-    "Libellé" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Label"
-          }
-        }
-      }
-    },
-    "Libellé non ajouté dans Mail : %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Label not added in Mail: %@"
-          }
-        }
-      }
-    },
-    "Libellés Gmail" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gmail labels"
-          }
-        }
-      }
-    },
-    "Mail" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mail"
-          }
-        }
-      }
-    },
-    "Relever maintenant" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Check now"
-          }
-        }
-      }
-    },
-    "Relevé à %@ : %lld PDF enregistré(s), %lld mail(s) à récupérer." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Checked at %1$@: %2$lld PDF(s) saved, %3$lld mail(s) to fetch."
-          }
-        }
-      }
-    },
-    "Retirer" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove"
-          }
-        }
-      }
-    },
-    "Toutes les 5 minutes, quand Mail est ouvert : Archiviste ne l’ouvre jamais lui-même. La première fois, macOS demande d’autoriser Archiviste à piloter Mail." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Every 5 minutes, while Mail is open: Archiviste never opens it itself. The first time, macOS asks to allow Archiviste to control Mail."
-          }
-        }
-      }
-    },
-    "Vos filtres Gmail posent les libellés ; Archiviste lit leurs mails dans Apple Mail, où chaque libellé est un dossier du compte. Les PDF joints vont dans le dossier choisi, nommés comme les autres fichiers (ou par vos règles si ce dossier est surveillé). Le mail reçoit ensuite le libellé « %@ » et n’est plus relu, sur aucun Mac. Seuls les mails reçus depuis la date indiquée sont lus." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your Gmail filters set the labels; Archiviste reads their mails in Apple Mail, where each label is a folder of the account. Attached PDFs go to the chosen folder, named like other files (or by your rules if that folder is watched). The mail then gets the “%@” label and is not read again, on any Mac. Only mails received since the date shown are read."
-          }
-        }
-      }
-    },
-    "depuis le %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "since %@"
-          }
-        }
-      }
-    },
-    "ex. Achats, Factures/EDF" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "e.g. Purchases, Invoices/EDF"
-          }
-        }
-      }
-    },
-    "Installer Archiviste %@ ?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Install Archiviste %@?"
-          }
-        }
-      }
-    },
-    "Archiviste télécharge la nouvelle version, vérifie qu’elle est bien signée avec sa clé de publication, la met à la place de celle-ci, puis se rouvre." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Archiviste downloads the new version, checks that it is signed with its release key, puts it in place of this one, then reopens."
-          }
-        }
-      }
-    },
-    "Installer" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Install"
-          }
-        }
-      }
-    },
-    "Plus tard" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Later"
-          }
-        }
-      }
-    },
-    "Voir les nouveautés" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "See what’s new"
-          }
-        }
-      }
-    },
-    "Le téléchargement a échoué." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The download failed."
-          }
-        }
-      }
-    },
-    "L’archive téléchargée est abîmée." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The downloaded archive is damaged."
-          }
-        }
-      }
-    },
-    "L’archive ne contient pas l’app attendue." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The archive does not contain the expected app."
-          }
-        }
-      }
-    },
-    "L’app téléchargée n’est pas signée avec la clé de publication d’Archiviste." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The downloaded app is not signed with Archiviste’s release key."
-          }
-        }
-      }
-    },
-    "L’app téléchargée n’est pas la version attendue." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The downloaded app is not the expected version."
-          }
-        }
-      }
-    },
-    "Impossible d’écrire dans le dossier Applications." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cannot write to the Applications folder."
-          }
-        }
-      }
-    },
-    "La mise à jour n’a pas pu s’installer" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The update could not be installed"
-          }
-        }
-      }
-    },
-    "Rien n’a été modifié." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nothing was changed."
-          }
-        }
-      }
-    },
-    "Installer Archiviste %@…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Install Archiviste %@…"
-          }
-        }
-      }
-    },
-    "Rechercher les mises à jour…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Check for Updates…"
-          }
-        }
-      }
-    },
-    "Archiviste est à jour" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Archiviste is up to date"
-          }
-        }
-      }
-    },
-    "La version %@ est la plus récente." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Version %@ is the latest."
-          }
-        }
-      }
-    },
-    "Vérifiez la connexion à Internet, puis réessayez." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Check your internet connection, then try again."
-          }
-        }
-      }
-    },
-    "Rechercher les mises à jour automatiquement" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Check for updates automatically"
+            "value" : "Mises à jour"
           }
         }
       }
     },
     "Version %@" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Version %@"
@@ -4398,62 +4296,212 @@
         }
       }
     },
-    "Installer %@…" : {
+    "Version %@ is the latest." : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Install %@…"
+            "value" : "La version %@ est la plus récente."
           }
         }
       }
     },
-    "Installation…" : {
+    "Videos" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Installing…"
+            "value" : "Vidéos"
           }
         }
       }
     },
-    "À jour" : {
+    "waiting" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Up to date"
+            "value" : "en attente"
           }
         }
       }
     },
-    "Recherche impossible" : {
+    "waiting for disk “%@”" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Check failed"
+            "value" : "en attente du disque « %@ »"
           }
         }
       }
     },
-    "Mises à jour" : {
+    "Waiting: Mail is not open." : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Updates"
+            "value" : "En attente : Mail n’est pas ouvert."
           }
         }
       }
     },
-    "Une seule requête anonyme à GitHub, au lancement puis toutes les 12 heures. Une nouvelle version n’est installée que si vous l’acceptez, et seulement si elle est signée avec la clé de publication d’Archiviste." : {
+    "was “%@”" : {
       "localizations" : {
-        "en" : {
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A single anonymous request to GitHub, at launch then every 12 hours. A new version is installed only if you accept it, and only if it is signed with Archiviste’s release key."
+            "value" : "était « %@ »"
+          }
+        }
+      }
+    },
+    "Watched: each file put at the top is sorted" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surveillé : chaque fichier posé à la racine est rangé"
+          }
+        }
+      }
+    },
+    "Watched: turn off to pause this folder only" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surveillé : décocher pour suspendre ce dossier seulement"
+          }
+        }
+      }
+    },
+    "When" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quand"
+          }
+        }
+      }
+    },
+    "When the window is open" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quand la fenêtre est ouverte"
+          }
+        }
+      }
+    },
+    "Where should files arriving in “%@” go?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Où déplacer les fichiers qui arrivent dans « %@ » ?"
+          }
+        }
+      }
+    },
+    "With no icon, Archiviste works in the background: open it again from the Finder, Spotlight or Raycast to get this window back." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans icône, Archiviste travaille en arrière-plan : rouvrez-le depuis le Finder, Spotlight ou Raycast pour retrouver cette fenêtre."
+          }
+        }
+      }
+    },
+    "With “Rules only”, what no rule takes keeps its name: for Downloads or the Desktop, full of files to leave as they are." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En « Règles seulement », ce qu’aucune règle ne prend garde son nom : pour Téléchargements ou le Bureau, pleins de fichiers à laisser tels quels."
+          }
+        }
+      }
+    },
+    "Word" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mot"
+          }
+        }
+      }
+    },
+    "Words" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mots"
+          }
+        }
+      }
+    },
+    "You and your companies, separated by commas. On your documents you are the recipient: these names are never taken as the issuer." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous-même et vos sociétés, séparés par des virgules. Sur vos documents, vous êtes le destinataire : ces noms ne sont jamais pris pour l’émetteur."
+          }
+        }
+      }
+    },
+    "Your Gmail filters set the labels; Archiviste reads their mails in Apple Mail, where each label is a folder of the account. Attached PDFs go to the chosen folder, named like other files (or by your rules if that folder is watched). The mail then gets the “%@” label and is not read again, on any Mac. Only mails received since the date shown are read." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos filtres Gmail posent les libellés ; Archiviste lit leurs mails dans Apple Mail, où chaque libellé est un dossier du compte. Les PDF joints vont dans le dossier choisi, nommés comme les autres fichiers (ou par vos règles si ce dossier est surveillé). Le mail reçoit ensuite le libellé « %@ » et n’est plus relu, sur aucun Mac. Seuls les mails reçus depuis la date indiquée sont lus."
+          }
+        }
+      }
+    },
+    "“%@”" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ »"
+          }
+        }
+      }
+    },
+    "“%@” is no longer there: moved or deleted since, nothing was undone" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » n’est plus là : déplacé ou supprimé depuis, rien n’est annulé"
+          }
+        }
+      }
+    },
+    "“%@” is now a different file: nothing was undone" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » est maintenant un autre fichier : rien n’est annulé"
+          }
+        }
+      }
+    },
+    "⌘Q" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⌘Q"
           }
         }
       }

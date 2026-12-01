@@ -45,7 +45,7 @@ final class MailWatcher {
         let config = model.settings
         let labels = config.mailLabels.filter { $0.enabled && !$0.label.isEmpty && !$0.folder.isEmpty }
         guard !labels.isEmpty else { status = nil; error = nil; return }
-        guard Self.mailIsOpen else { status = String(localized: "En attente : Mail n’est pas ouvert."); return }
+        guard Self.mailIsOpen else { status = String(localized: "Waiting: Mail is not open."); return }
         checking = true
         defer { checking = false }
         var doneList = UserDefaults.standard.stringArray(forKey: Self.doneKey) ?? []
@@ -85,18 +85,18 @@ final class MailWatcher {
                         try await Self.addLabel(mark, to: found, in: label.label)
                     } catch {
                         labelError = error.localizedDescription
-                        log.error("Libellé \(mark, privacy: .public) : \(error.localizedDescription, privacy: .public)")
+                        log.error("Label \(mark, privacy: .public): \(error.localizedDescription, privacy: .public)")
                     }
                     remember(found.messageID)  // written: not again, labelled or not
                 }
             }
-            error = labelError.map { String(localized: "Libellé non ajouté dans Mail : \($0)") }
+            error = labelError.map { String(localized: "Label not added in Mail: \($0)") }
         } catch {
             self.error = Self.explain(error)
-            log.error("Mail : \(error.localizedDescription, privacy: .public)")
+            log.error("Mail: \(error.localizedDescription, privacy: .public)")
         }
         let time = Date().formatted(date: .omitted, time: .shortened)
-        status = String(localized: "Relevé à \(time) : \(saved) PDF enregistré(s), \(toFetch) mail(s) à récupérer.")
+        status = String(localized: "Checked at \(time): \(saved) PDF(s) saved, \(toFetch) mail(s) to fetch.")
     }
 
     private func write(_ files: [MailMessage.Attachment], to folder: URL) throws -> [URL] {
@@ -119,7 +119,7 @@ final class MailWatcher {
 
     private static func explain(_ error: Error) -> String {
         if let e = error as? ScriptError, e.code == -1743 {
-            return String(localized: "Archiviste n’a pas le droit de piloter Mail : autorisez-le dans Réglages Système › Confidentialité et sécurité › Automatisation.")
+            return String(localized: "Archiviste may not control Mail: allow it in System Settings › Privacy & Security › Automation.")
         }
         return error.localizedDescription
     }

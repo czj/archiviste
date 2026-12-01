@@ -18,9 +18,9 @@ final class Notifications: NSObject, UNUserNotificationCenterDelegate {
         center.setNotificationCategories([UNNotificationCategory(
             identifier: Self.renamed,
             actions: [
-                UNNotificationAction(identifier: Self.undoAction, title: String(localized: "undo-rename", defaultValue: "Annuler",
+                UNNotificationAction(identifier: Self.undoAction, title: String(localized: "undo-rename", defaultValue: "Undo",
                                                                                      comment: "Undo a rename (not Cancel)")),
-                UNNotificationAction(identifier: Self.revealAction, title: String(localized: "Afficher dans le Finder")),
+                UNNotificationAction(identifier: Self.revealAction, title: String(localized: "Show in Finder")),
             ],
             intentIdentifiers: [])])
         center.requestAuthorization(options: [.alert]) { _, _ in }
