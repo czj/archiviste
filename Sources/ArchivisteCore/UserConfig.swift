@@ -55,7 +55,8 @@ public struct UserConfig: Codable, Equatable, Sendable {
     }
 
     /// Where originals are copied ("RENAME BACKUP <date> - …") before a rename.
-    public var backupDir = "~/Documents/Archiviste/Originaux"
+    /// Archiviste Dev's own by default: its housekeeping never deletes the real app's backups.
+    public var backupDir = Release.isDevBuild ? "~/Documents/Archiviste Dev/Originaux" : "~/Documents/Archiviste/Originaux"
     /// Backups older than this are deleted (0 = never).
     public var backupMaxAgeDays = 180
     /// Other files in backupDir added longer ago go to the Trash (0 = never).
@@ -211,7 +212,9 @@ public struct UserConfig: Codable, Equatable, Sendable {
     public var backupMaxAge: Int? { backupMaxAgeDays > 0 ? backupMaxAgeDays : nil }
     public var expireMaxAge: Int? { expireMaxAgeDays > 0 ? expireMaxAgeDays : nil }
 
+    /// `archiviste-dev` for Archiviste Dev, so a test build never touches the real settings and rules.
     public static var directory: URL {
+        if Release.isDevBuild { return configBase.appendingPathComponent("archiviste-dev") }
         _ = migrated
         return configBase.appendingPathComponent("archiviste")
     }
