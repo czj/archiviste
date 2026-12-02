@@ -24,6 +24,7 @@ struct RulesPane: View {
     /// List, divider, editor.
     static let minWidth = listMinWidth + 1 + editorMinWidth
     static let comfortableWidth = 260 + 1 + editorComfortableWidth
+    static let testerMinWidth = 250.0
     static let testerMaxWidth = 410.0
     /// The tester's width as last seen, under this key: the main window makes room for it.
     static let testerWidthKey = "rulesTesterWidth"
@@ -39,7 +40,7 @@ struct RulesPane: View {
         }
         .inspector(isPresented: $showTester) {
             TesterPanel(tester: tester, run: run)
-                .inspectorColumnWidth(min: 250, ideal: 300, max: Self.testerMaxWidth)
+                .inspectorColumnWidth(min: Self.testerMinWidth, ideal: 300, max: Self.testerMaxWidth)
         }
         .navigationSubtitle("\(model.rules.count) rules · by name, then by content: the first match wins")
         .searchable(text: $query, placement: .toolbar, prompt: "Name, folder, phrase…")
@@ -492,7 +493,11 @@ private struct TesterPanel: View {
             }
             .padding(14)
         }
-        .onGeometryChange(for: Double.self) { $0.size.width.rounded() } action: { if $0 > 0 { width = $0 } }
+        // Only widths the inspector can settle at (not those it passes through while closing),
+        // and only real changes: each write updates the main window.
+        .onGeometryChange(for: Double.self) { $0.size.width.rounded() } action: { now in
+            if now >= RulesPane.testerMinWidth, abs(now - width) >= 1 { width = now }
+        }
     }
 
     private var dropZone: some View {

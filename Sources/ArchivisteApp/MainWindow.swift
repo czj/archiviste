@@ -50,14 +50,16 @@ struct MainWindow: View {
     private let sidebarWidth = 230.0
     @AppStorage(RulesPane.testerWidthKey) private var testerWidth = 300.0
 
-    /// The Rules page at its narrowest, the tester at its widest: it fits without the sidebar.
-    static let minWidth = RulesPane.minWidth + RulesPane.testerMaxWidth
+    /// The Rules page at its narrowest, the inspector's divider, the tester at its widest:
+    /// it fits without the sidebar.
+    static let minWidth = RulesPane.minWidth + 1 + RulesPane.testerMaxWidth
 
     /// The Rules page with its tester, in a window too narrow for the sidebar as well: one of
     /// them gives way. Four columns squeezed to their minimum would hide the editor under the tester.
+    /// The tester counts at least its minimum width: it never opens narrower.
     private var crowded: Bool {
         model.section == .rules && rulesTester && width > 0
-            && width < sidebarWidth + RulesPane.comfortableWidth + testerWidth
+            && width < sidebarWidth + RulesPane.comfortableWidth + 1 + max(testerWidth, RulesPane.testerMinWidth)
     }
 
     var body: some View {
