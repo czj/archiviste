@@ -16261,204 +16261,204 @@
         }
       }
     },
-    "Archiviste · right-click: menu · drop files here" : {
+    "Archiviste · drop files here" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · clic droit : menu · déposez des fichiers ici"
+            "value" : "Archiviste · déposez des fichiers ici"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · النقر بزر الماوس الأيمن: القائمة · أفلت الملفات هنا"
+            "value" : "Archiviste · أفلت الملفات هنا"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · clic secundari: menú · deixa anar fitxers aquí"
+            "value" : "Archiviste · deixa anar fitxers aquí"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · pravé kliknutí: nabídka · přetáhněte sem soubory"
+            "value" : "Archiviste · přetáhněte sem soubory"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · højreklik: menu · slip filer her"
+            "value" : "Archiviste · slip filer her"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · Rechtsklick: Menü · Dateien hierher ziehen"
+            "value" : "Archiviste · Dateien hierher ziehen"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · δεξί κλικ: μενού · αποθέστε αρχεία εδώ"
+            "value" : "Archiviste · αποθέστε αρχεία εδώ"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · clic secundario: menú · suelta archivos aquí"
+            "value" : "Archiviste · suelta archivos aquí"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · oikea klikkaus: valikko · pudota tiedostot tähän"
+            "value" : "Archiviste · pudota tiedostot tähän"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · לחיצה ימנית: תפריט · שחרור קבצים כאן"
+            "value" : "Archiviste · שחרור קבצים כאן"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · राइट-क्लिक: मेनू · फ़ाइलें यहाँ ड्रॉप करें"
+            "value" : "Archiviste · फ़ाइलें यहाँ ड्रॉप करें"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · desni klik: izbornik · ispustite datoteke ovdje"
+            "value" : "Archiviste · ispustite datoteke ovdje"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · jobb kattintás: menü · húzzon ide fájlokat"
+            "value" : "Archiviste · húzzon ide fájlokat"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · klik kanan: menu · letakkan file di sini"
+            "value" : "Archiviste · letakkan file di sini"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · clic destro: menu · trascina qui i file"
+            "value" : "Archiviste · trascina qui i file"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · 右クリック：メニュー · ここにファイルをドロップ"
+            "value" : "Archiviste · ここにファイルをドロップ"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · 오른쪽 클릭: 메뉴 · 여기에 파일 드롭"
+            "value" : "Archiviste · 여기에 파일 드롭"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · klik kanan: menu · lepaskan fail di sini"
+            "value" : "Archiviste · lepaskan fail di sini"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · høyreklikk: meny · slipp filer her"
+            "value" : "Archiviste · slipp filer her"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · rechtsklik: menu · sleep bestanden hierheen"
+            "value" : "Archiviste · sleep bestanden hierheen"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · kliknięcie prawym przyciskiem: menu · upuść tutaj pliki"
+            "value" : "Archiviste · upuść tutaj pliki"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · clique secundário: menu · solte arquivos aqui"
+            "value" : "Archiviste · solte arquivos aqui"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · clique secundário: menu · largue ficheiros aqui"
+            "value" : "Archiviste · largue ficheiros aqui"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · clic dreapta: meniu · trageți fișiere aici"
+            "value" : "Archiviste · trageți fișiere aici"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · правый клик: меню · перетащите файлы сюда"
+            "value" : "Archiviste · перетащите файлы сюда"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · kliknutie pravým tlačidlom: menu · sem presuňte súbory"
+            "value" : "Archiviste · sem presuňte súbory"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · högerklick: meny · släpp filer här"
+            "value" : "Archiviste · släpp filer här"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · คลิกขวา: เมนู · วางไฟล์ที่นี่"
+            "value" : "Archiviste · วางไฟล์ที่นี่"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · sağ tık: menü · dosyaları buraya bırakın"
+            "value" : "Archiviste · dosyaları buraya bırakın"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · правий клік: меню · перетягніть файли сюди"
+            "value" : "Archiviste · перетягніть файли сюди"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · bấm chuột phải: menu · thả tệp vào đây"
+            "value" : "Archiviste · thả tệp vào đây"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · 右键点按：菜单 · 将文件拖放到此处"
+            "value" : "Archiviste · 将文件拖放到此处"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · 按一下右鍵：選單 · 將檔案拖放至此"
+            "value" : "Archiviste · 將檔案拖放至此"
           }
         }
       }
@@ -24545,208 +24545,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "關閉"
-          }
-        }
-      }
-    },
-    "config.json is the shared configuration (to keep with your dotfiles); the app never changes it. What you change here goes to config.local.json, which only applies to this Mac. The archiviste command reads both." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json est la configuration commune (à versionner avec vos dotfiles) ; l’app ne la modifie jamais. Ce que vous changez ici va dans config.local.json, qui ne concerne que ce Mac. La commande archiviste lit les deux."
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json هو التكوين المشترك (للاحتفاظ به مع ملفات dotfiles الخاصة بك)؛ لا يغيّره التطبيق أبدًا. ما تغيّره هنا يُحفظ في config.local.json، الذي ينطبق على هذا الـ Mac فقط. يقرأ الأمر archiviste كليهما."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json és la configuració compartida (per guardar-la amb els teus dotfiles); l’app no la modifica mai. El que canviïs aquí va a config.local.json, que només s’aplica a aquest Mac. L’ordre archiviste llegeix tots dos fitxers."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json je sdílená konfigurace (k uchování spolu s vašimi dotfiles); aplikace ji nikdy nemění. Co změníte zde, se uloží do config.local.json, který platí jen pro tento Mac. Příkaz archiviste čte oba."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json er den fælles konfiguration (som du kan gemme sammen med dine dotfiles); appen ændrer den aldrig. Det, du ændrer her, gemmes i config.local.json, som kun gælder denne Mac. Kommandoen archiviste læser begge."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json ist die gemeinsame Konfiguration (zum Aufbewahren bei deinen Dotfiles); die App ändert sie nie. Was du hier änderst, landet in config.local.json, das nur für diesen Mac gilt. Der Befehl archiviste liest beide."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Το config.json είναι η κοινή διαμόρφωση (για να τη φυλάτε μαζί με τα dotfiles σας) και η εφαρμογή δεν το αλλάζει ποτέ. Ό,τι αλλάζετε εδώ πηγαίνει στο config.local.json, που ισχύει μόνο για αυτό το Mac. Η εντολή archiviste διαβάζει και τα δύο."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json es la configuración compartida (para guardar con tus dotfiles); la app nunca la modifica. Lo que cambies aquí va a config.local.json, que solo se aplica a este Mac. El comando archiviste lee los dos."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json on yhteinen konfiguraatio (säilytä se dotfile-tiedostojesi kanssa); appi ei koskaan muuta sitä. Tässä tekemäsi muutokset tallennetaan tiedostoon config.local.json, joka koskee vain tätä Macia. Komento archiviste lukee molemmat."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json הוא התצורה המשותפת (לשמירה יחד עם קובצי ה-dotfiles שלך); היישום לעולם אינו משנה אותו. שינויים שמבוצעים כאן נשמרים ב-config.local.json, שחל רק על Mac זה. הפקודה archiviste קוראת את שניהם."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json साझा कॉन्फ़िगरेशन है (अपनी dotfiles के साथ रखने के लिए); ऐप इसे कभी नहीं बदलता। आप यहाँ जो बदलते हैं वह config.local.json में जाता है, जो केवल इस Mac पर लागू होता है। archiviste कमांड दोनों को पढ़ती है।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json je zajednička konfiguracija (držite je uz svoje dotfiles); aplikacija je nikad ne mijenja. Ono što ovdje promijenite ide u config.local.json, koji vrijedi samo za ovaj Mac. Naredba archiviste čita obje."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A config.json a közös konfiguráció (érdemes a dotfiles-szal együtt tárolni); az app sosem módosítja. Amit itt módosít, a config.local.json fájlba kerül, amely csak erre a Macre vonatkozik. Az archiviste parancs mindkettőt beolvassa."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json adalah konfigurasi bersama (untuk disimpan bersama dotfiles Anda); app tidak pernah mengubahnya. Yang Anda ubah di sini masuk ke config.local.json, yang hanya berlaku untuk Mac ini. Perintah archiviste membaca keduanya."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json è la configurazione condivisa (da tenere con i tuoi dotfile); l’app non la modifica mai. Ciò che cambi qui va in config.local.json, che vale solo per questo Mac. Il comando archiviste li legge entrambi."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json は共有の構成です（dotfiles と一緒に管理します）。アプリがこれを変更することはありません。ここで変更した内容は config.local.json に保存され、この Mac にのみ適用されます。archiviste コマンドは両方を読み込みます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json은 공유 구성입니다(dotfiles와 함께 보관). 앱은 이 파일을 변경하지 않습니다. 여기에서 변경한 내용은 config.local.json에 저장되며 이 Mac에만 적용됩니다. archiviste 명령은 두 파일을 모두 읽습니다."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json ialah konfigurasi kongsi (untuk disimpan bersama dotfiles anda); app tidak pernah mengubahnya. Perkara yang anda ubah di sini pergi ke config.local.json, yang hanya digunakan pada Mac ini. Arahan archiviste membaca kedua-duanya."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json er den felles konfigurasjonen (som du kan ha sammen med dotfilene dine); appen endrer den aldri. Det du endrer her, lagres i config.local.json, som bare gjelder denne Macen. Kommandoen archiviste leser begge."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json is de gedeelde configuratie (om bij je dotfiles te bewaren); de app wijzigt die nooit. Wat je hier wijzigt, gaat naar config.local.json, dat alleen voor deze Mac geldt. Het commando archiviste leest beide."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json to wspólna konfiguracja (do przechowywania razem z Twoimi dotfiles); aplikacja nigdy jej nie zmienia. To, co zmieniasz tutaj, trafia do config.local.json, który dotyczy tylko tego Maca. Polecenie archiviste odczytuje oba pliki."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json é a configuração compartilhada (para guardar com os seus dotfiles); o app nunca o altera. O que você muda aqui vai para config.local.json, que vale apenas para este Mac. O comando archiviste lê os dois."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json é a configuração partilhada (para guardar com os seus dotfiles); a app nunca o altera. O que alterar aqui vai para config.local.json, que se aplica apenas a este Mac. O comando archiviste lê os dois."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json este configurația comună (de păstrat împreună cu dotfiles); aplicația nu o modifică niciodată. Ce schimbați aici ajunge în config.local.json, care se aplică doar acestui Mac. Comanda archiviste le citește pe amândouă."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json — общая конфигурация (храните ее вместе с dotfiles); программа никогда ее не изменяет. То, что Вы меняете здесь, записывается в config.local.json, который действует только на этом Mac. Команда archiviste читает оба файла."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json je spoločná konfigurácia (na uchovávanie s vašimi dotfiles); aplikácia ho nikdy nemení. Čo zmeníte tu, sa uloží do config.local.json, ktorý platí len pre tento Mac. Príkaz archiviste číta oba."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json är den gemensamma konfigurationen (att spara med dina dotfiles); appen ändrar den aldrig. Det du ändrar här sparas i config.local.json, som bara gäller den här Macen. Kommandot archiviste läser båda."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json คือการกำหนดค่าที่ใช้ร่วมกัน (เก็บไว้กับ dotfiles ของคุณ) แอปจะไม่เปลี่ยนแปลงไฟล์นี้ สิ่งที่คุณเปลี่ยนที่นี่จะไปอยู่ใน config.local.json ซึ่งมีผลกับ Mac เครื่องนี้เท่านั้น คำสั่ง archiviste จะอ่านทั้งสองไฟล์"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json ortak yapılandırmadır (dotfiles’ınızla birlikte saklanır); uygulama onu hiçbir zaman değiştirmez. Burada değiştirdikleriniz, yalnızca bu Mac için geçerli olan config.local.json dosyasına gider. archiviste komutu ikisini de okur."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json — спільна конфігурація (зберігайте її разом із dotfiles); програма ніколи її не змінює. Те, що ви змінюєте тут, записується в config.local.json, який діє лише на цьому Mac. Команда archiviste читає обидва файли."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json là cấu hình dùng chung (để lưu cùng dotfiles của bạn); ứng dụng không bao giờ thay đổi tệp này. Những gì bạn thay đổi ở đây được ghi vào config.local.json, chỉ áp dụng cho máy Mac này. Lệnh archiviste đọc cả hai."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json是共享配置（可与你的dotfiles一起保存）；App从不修改它。你在此处所做的更改会写入config.local.json，仅对这台Mac生效。archiviste命令会同时读取两者。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json是共用組態（可與你的dotfiles一起保存）；App絕不會更改它。你在此處所做的更改會寫入config.local.json，僅適用於這部Mac。archiviste指令會同時讀取兩者。"
           }
         }
       }
@@ -70443,208 +70241,6 @@
         }
       }
     },
-    "Revert to config.json" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Revenir à config.json"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "العودة إلى config.json"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Torna a config.json"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vrátit se ke config.json"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gå tilbage til config.json"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zurück zu config.json"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Επαναφορά στο config.json"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Volver a config.json"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Palaa tiedostoon config.json"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "חזרה ל-config.json"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json पर वापस जाएँ"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vrati na config.json"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vissza a config.json-hoz"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kembalikan ke config.json"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ripristina config.json"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json に戻す"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json으로 되돌리기"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kembali ke config.json"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gå tilbake til config.json"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zet terug naar config.json"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Przywróć config.json"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voltar ao config.json"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voltar ao config.json"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reveniți la config.json"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вернуться к config.json"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vrátiť na config.json"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Återgå till config.json"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "กลับไปใช้ config.json"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "config.json’a geri dön"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Повернутися до config.json"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quay lại config.json"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "还原为config.json"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "回復為config.json"
-          }
-        }
-      }
-    },
     "Rule %lld · %@" : {
       "localizations" : {
         "en" : {
@@ -76919,208 +76515,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "GitHub上的原始碼"
-          }
-        }
-      }
-    },
-    "Specific to this Mac: %@" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Propre à ce Mac : %@"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "خاص بهذا الـ Mac: %@"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Específic d’aquest Mac: %@"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Specifické pro tento Mac: %@"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kun for denne Mac: %@"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nur für diesen Mac: %@"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Μόνο για αυτό το Mac: %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Propio de este Mac: %@"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vain tälle Macille: %@"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ספציפי ל-Mac זה: %@"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "केवल इस Mac के लिए: %@"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Samo za ovaj Mac: %@"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Csak erre a Macre: %@"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Khusus untuk Mac ini: %@"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Specifico di questo Mac: %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "この Mac 固有：%@"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이 Mac 전용: %@"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Khusus untuk Mac ini: %@"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bare for denne Macen: %@"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Specifiek voor deze Mac: %@"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tylko dla tego Maca: %@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Específico deste Mac: %@"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Específico deste Mac: %@"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Specific acestui Mac: %@"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Только для этого Mac: %@"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Špecifické pre tento Mac: %@"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gäller bara den här Macen: %@"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "เฉพาะ Mac เครื่องนี้: %@"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bu Mac’e özgü: %@"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Лише для цього Mac: %@"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Riêng cho máy Mac này: %@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此Mac专用：%@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此Mac專用：%@"
           }
         }
       }
@@ -84393,208 +83787,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此表示式不只是依序排列的字詞（替代選項、數字、字元選擇…）：無法轉換為字詞。"
-          }
-        }
-      }
-    },
-    "This Mac follows config.json." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ce Mac suit config.json."
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يتبع هذا الـ Mac ملف config.json."
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aquest Mac segueix config.json."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tento Mac se řídí souborem config.json."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Denne Mac følger config.json."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dieser Mac folgt config.json."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Αυτό το Mac ακολουθεί το config.json."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Este Mac sigue config.json."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tämä Mac noudattaa tiedostoa config.json."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mac זה פועל לפי config.json."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "यह Mac config.json का पालन करता है।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ovaj Mac slijedi config.json."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ez a Mac a config.json-t követi."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mac ini mengikuti config.json."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Questo Mac segue config.json."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "この Mac は config.json に従います。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이 Mac은 config.json을 따릅니다."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mac ini mengikut config.json."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Denne Macen følger config.json."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deze Mac volgt config.json."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ten Mac korzysta z config.json."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Este Mac segue o config.json."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Este Mac segue o config.json."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Acest Mac urmează config.json."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Этот Mac использует config.json."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tento Mac sa riadi súborom config.json."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Den här Macen följer config.json."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mac เครื่องนี้ใช้ตาม config.json"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bu Mac config.json’u izliyor."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Цей Mac використовує config.json."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Máy Mac này theo config.json."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "这台Mac遵循config.json。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "這部Mac遵循config.json。"
           }
         }
       }
@@ -92008,6 +91200,814 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "→ %@"
+          }
+        }
+      }
+    },
+    "Settings and rules are saved in config.json and rules.json in this folder, which the archiviste command reads too. Earlier versions are kept in its “backups” folder." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les réglages et les règles sont enregistrés dans config.json et rules.json, dans ce dossier, que la commande archiviste lit aussi. Les versions précédentes sont conservées dans son dossier « backups »."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُحفظ الإعدادات والقواعد في config.json و rules.json في هذا المجلد، ويقرأها الأمر archiviste أيضًا. وتُحفظ الإصدارات السابقة في المجلد «backups» داخله."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La configuració i les regles es desen a config.json i rules.json, en aquesta carpeta, que l’ordre archiviste també llegeix. Les versions anteriors es conserven a la seva carpeta «backups»."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nastavení a pravidla se ukládají do souborů config.json a rules.json v této složce, které čte i příkaz archiviste. Předchozí verze se uchovávají v její složce „backups“."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indstillinger og regler gemmes i config.json og rules.json i denne mappe, som kommandoen archiviste også læser. Tidligere versioner opbevares i dens mappe »backups«."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen und Regeln werden in config.json und rules.json in diesem Ordner gespeichert, die auch der Befehl archiviste liest. Frühere Versionen werden in seinem Ordner „backups“ aufbewahrt."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Οι ρυθμίσεις και οι κανόνες αποθηκεύονται στα config.json και rules.json σε αυτόν τον φάκελο, τα οποία διαβάζει και η εντολή archiviste. Οι προηγούμενες εκδόσεις διατηρούνται στον φάκελο «backups» του."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los ajustes y las reglas se guardan en config.json y rules.json, en esta carpeta, que también lee el comando archiviste. Las versiones anteriores se conservan en su carpeta «backups»."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asetukset ja säännöt tallennetaan tämän kansion tiedostoihin config.json ja rules.json, joita myös archiviste-komento lukee. Aiemmat versiot säilytetään sen ”backups”-kansiossa."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ההגדרות והכללים נשמרים בקבצים config.json ו-rules.json בתיקייה זו, שגם הפקודה archiviste קוראת. גרסאות קודמות נשמרות בתיקייה ״backups״ שבתוכה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सेटिंग्स और नियम इस फ़ोल्डर में config.json और rules.json में सहेजे जाते हैं, जिन्हें archiviste कमांड भी पढ़ता है। पिछले संस्करण इसके “backups” फ़ोल्डर में रखे जाते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Postavke i pravila spremaju se u config.json i rules.json u ovoj mapi, koje čita i naredba archiviste. Prethodne verzije čuvaju se u njezinoj mapi „backups”."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A beállítások és a szabályok ebben a mappában, a config.json és a rules.json fájlba kerülnek, amelyeket az archiviste parancs is olvas. A korábbi verziók a mappa „backups” almappájában maradnak meg."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pengaturan dan aturan disimpan di config.json dan rules.json dalam folder ini, yang juga dibaca oleh perintah archiviste. Versi sebelumnya disimpan di folder “backups” di dalamnya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le impostazioni e le regole vengono salvate in config.json e rules.json in questa cartella, che anche il comando archiviste legge. Le versioni precedenti vengono conservate nella sua cartella “backups”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定とルールはこのフォルダ内の config.json と rules.json に保存され、archiviste コマンドもこれらを読み込みます。以前のバージョンはこのフォルダ内の「backups」フォルダに保管されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정과 규칙은 이 폴더의 config.json과 rules.json에 저장되며, archiviste 명령도 이 파일을 읽습니다. 이전 버전은 이 폴더의 ‘backups’ 폴더에 보관됩니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seting dan peraturan disimpan dalam config.json dan rules.json dalam folder ini, yang turut dibaca oleh perintah archiviste. Versi terdahulu disimpan dalam folder “backups” di dalamnya."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Innstillinger og regler lagres i config.json og rules.json i denne mappen, som kommandoen archiviste også leser. Tidligere versjoner oppbevares i mappen «backups» i den."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instellingen en regels worden opgeslagen in config.json en rules.json in deze map, die ook door het commando archiviste worden gelezen. Eerdere versies worden bewaard in de map ‘backups’ daarin."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ustawienia i reguły są zapisywane w plikach config.json i rules.json w tym folderze, które odczytuje też polecenie archiviste. Poprzednie wersje są przechowywane w jego folderze „backups”."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os ajustes e as regras são salvos em config.json e rules.json nesta pasta, que o comando archiviste também lê. As versões anteriores são mantidas na pasta “backups” dentro dela."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As definições e as regras são guardadas em config.json e rules.json nesta pasta, que o comando archiviste também lê. As versões anteriores são mantidas na pasta “backups” dentro dela."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurările și regulile sunt salvate în config.json și rules.json în acest dosar, pe care le citește și comanda archiviste. Versiunile anterioare sunt păstrate în dosarul său „backups”."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки и правила сохраняются в файлах config.json и rules.json в этой папке; их читает и команда archiviste. Предыдущие версии хранятся в её папке «backups»."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nastavenia a pravidlá sa ukladajú do súborov config.json a rules.json v tomto priečinku, ktoré číta aj príkaz archiviste. Predchádzajúce verzie sa uchovávajú v jeho priečinku „backups“."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inställningar och regler sparas i config.json och rules.json i den här mappen, som kommandot archiviste också läser. Tidigare versioner sparas i dess mapp ”backups”."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การตั้งค่าและกฎจะถูกบันทึกไว้ใน config.json และ rules.json ในโฟลเดอร์นี้ ซึ่งคำสั่ง archiviste ก็อ่านด้วย เวอร์ชันก่อนหน้าจะถูกเก็บไว้ในโฟลเดอร์ “backups” ภายในโฟลเดอร์นี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarlar ve kurallar bu klasördeki config.json ve rules.json dosyalarına kaydedilir; archiviste komutu da bunları okur. Önceki sürümler bu klasördeki “backups” klasöründe saklanır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Параметри та правила зберігаються у файлах config.json і rules.json у цій папці; їх читає й команда archiviste. Попередні версії зберігаються в її папці «backups»."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cài đặt và quy tắc được lưu trong config.json và rules.json trong thư mục này, lệnh archiviste cũng đọc các tệp này. Các phiên bản trước được giữ trong thư mục “backups” của thư mục này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置和规则存储在此文件夹的 config.json 和 rules.json 中，archiviste 命令也会读取它们。旧版本保留在其中的“backups”文件夹中。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定和規則儲存在此檔案夾的 config.json 和 rules.json 中，archiviste 指令也會讀取它們。舊版本保留在其中的「backups」檔案夾中。"
+          }
+        }
+      }
+    },
+    "Back up settings and rules" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauvegarder les réglages et les règles"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نسخ الإعدادات والقواعد احتياطيًا"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fes una còpia de seguretat de la configuració i les regles"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zálohovat nastavení a pravidla"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sikkerhedskopiér indstillinger og regler"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen und Regeln sichern"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δημιουργία αντιγράφων ασφαλείας ρυθμίσεων και κανόνων"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hacer copia de seguridad de los ajustes y las reglas"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varmuuskopioi asetukset ja säännöt"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "גיבוי ההגדרות והכללים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सेटिंग्स और नियमों का बैकअप लें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sigurnosno kopiraj postavke i pravila"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beállítások és szabályok biztonsági mentése"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cadangkan pengaturan dan aturan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esegui il backup di impostazioni e regole"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定とルールをバックアップ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정 및 규칙 백업"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandarkan seting dan peraturan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sikkerhetskopier innstillinger og regler"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reservekopie maken van instellingen en regels"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twórz kopie zapasowe ustawień i reguł"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fazer backup dos ajustes e das regras"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fazer cópia de segurança das definições e regras"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creează copii de rezervă ale configurărilor și regulilor"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создавать резервные копии настроек и правил"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zálohovať nastavenia a pravidlá"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Säkerhetskopiera inställningar och regler"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "สำรองข้อมูลการตั้งค่าและกฎ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarları ve kuralları yedekle"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Створювати резервні копії параметрів і правил"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sao lưu cài đặt và quy tắc"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "备份设置和规则"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "備份設定和規則"
+          }
+        }
+      }
+    },
+    "Backups to keep" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauvegardes à conserver"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عدد النسخ الاحتياطية المحتفظ بها"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Còpies de seguretat que es conserven"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Počet uchovávaných záloh"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sikkerhedskopier, der beholdes"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufzubewahrende Backups"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αντίγραφα ασφαλείας προς διατήρηση"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copias de seguridad que se conservan"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Säilytettävät varmuuskopiot"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מספר גיבויים לשמירה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रखे जाने वाले बैकअप"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Broj sigurnosnih kopija za čuvanje"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Megőrzendő biztonsági mentések"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cadangan yang disimpan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup da conservare"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保持するバックアップの数"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관할 백업 수"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandaran untuk disimpan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sikkerhetskopier som beholdes"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te bewaren reservekopieën"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liczba przechowywanych kopii zapasowych"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backups a manter"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cópias de segurança a manter"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copii de rezervă de păstrat"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Число хранимых резервных копий"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Počet uchovávaných záloh"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Säkerhetskopior att behålla"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "จำนวนข้อมูลสำรองที่เก็บไว้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saklanacak yedek sayısı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кількість резервних копій для зберігання"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Số bản sao lưu cần giữ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保留的备份数"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保留的備份數量"
+          }
+        }
+      }
+    },
+    "Before config.json or rules.json is changed, its previous version is copied to the “backups” folder of the configuration folder, at most once a day. Beyond the number kept, the oldest are deleted." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avant que config.json ou rules.json ne soit modifié, sa version précédente est copiée dans le dossier « backups » du dossier de configuration, au plus une fois par jour. Au-delà du nombre conservé, les plus anciennes sont supprimées."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قبل تغيير config.json أو rules.json، يُنسخ إصداره السابق إلى المجلد «backups» داخل مجلد الإعدادات، مرة واحدة في اليوم على الأكثر. وتُحذف الأقدم عند تجاوز العدد المحتفظ به."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abans de canviar config.json o rules.json, se’n copia la versió anterior a la carpeta «backups» de la carpeta de configuració, com a màxim un cop al dia. Per sobre del nombre conservat, s’eliminen les més antigues."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Před změnou souboru config.json nebo rules.json se jeho předchozí verze zkopíruje do složky „backups“ v konfigurační složce, nejvýše jednou denně. Nejstarší zálohy nad uchovávaný počet se smažou."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Før config.json eller rules.json ændres, kopieres den forrige version til mappen »backups« i konfigurationsmappen, højst én gang om dagen. Ud over det antal, der beholdes, slettes de ældste."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bevor config.json oder rules.json geändert wird, wird die vorherige Version in den Ordner „backups“ des Konfigurationsordners kopiert, höchstens einmal pro Tag. Über die aufbewahrte Anzahl hinaus werden die ältesten gelöscht."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πριν αλλάξει το config.json ή το rules.json, η προηγούμενη έκδοσή του αντιγράφεται στον φάκελο «backups» του φακέλου ρυθμίσεων, το πολύ μία φορά την ημέρα. Πέρα από τον αριθμό που διατηρείται, τα παλαιότερα διαγράφονται."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antes de modificar config.json o rules.json, su versión anterior se copia en la carpeta «backups» de la carpeta de configuración, como máximo una vez al día. Por encima del número conservado, se eliminan las más antiguas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ennen kuin config.json tai rules.json muuttuu, sen edellinen versio kopioidaan määrityskansion ”backups”-kansioon, enintään kerran päivässä. Säilytettävän määrän ylittävät vanhimmat poistetaan."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לפני שינוי של config.json או rules.json, הגרסה הקודמת שלו מועתקת לתיקייה ״backups״ שבתיקיית התצורה, לכל היותר פעם ביום. מעבר למספר הנשמר, הישנים ביותר נמחקים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "config.json या rules.json बदलने से पहले, उसका पिछला संस्करण कॉन्फ़िगरेशन फ़ोल्डर के “backups” फ़ोल्डर में कॉपी किया जाता है, दिन में अधिकतम एक बार। रखी जाने वाली संख्या से अधिक होने पर, सबसे पुराने डिलीट कर दिए जाते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prije promjene datoteke config.json ili rules.json, njezina se prethodna verzija kopira u mapu „backups” konfiguracijske mape, najviše jednom dnevno. Iznad broja koji se čuva, najstarije se brišu."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A config.json vagy a rules.json módosítása előtt az előző verzió a konfigurációs mappa „backups” mappájába másolódik, legfeljebb naponta egyszer. A megőrzött számon felül a legrégebbiek törlődnek."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sebelum config.json atau rules.json diubah, versi sebelumnya disalin ke folder “backups” di folder konfigurasi, paling banyak sekali sehari. Di atas jumlah yang disimpan, yang terlama dihapus."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prima di modificare config.json o rules.json, la versione precedente viene copiata nella cartella “backups” della cartella di configurazione, al massimo una volta al giorno. Oltre il numero conservato, i più vecchi vengono eliminati."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "config.json または rules.json を変更する前に、以前のバージョンが構成フォルダ内の「backups」フォルダにコピーされます（1日に最大1回）。保持する数を超えると、古いものから削除されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "config.json 또는 rules.json이 변경되기 전에 이전 버전이 구성 폴더의 ‘backups’ 폴더에 복사됩니다(하루 최대 한 번). 보관 개수를 넘으면 가장 오래된 백업부터 삭제됩니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sebelum config.json atau rules.json diubah, versi terdahulunya disalin ke folder “backups” dalam folder konfigurasi, paling banyak sekali sehari. Melebihi bilangan yang disimpan, yang paling lama dipadam."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Før config.json eller rules.json endres, kopieres den forrige versjonen til mappen «backups» i konfigurasjonsmappen, høyst én gang om dagen. Utover antallet som beholdes, slettes de eldste."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voordat config.json of rules.json wordt gewijzigd, wordt de vorige versie gekopieerd naar de map ‘backups’ in de configuratiemap, hoogstens één keer per dag. Boven het bewaarde aantal worden de oudste verwijderd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przed zmianą pliku config.json lub rules.json jego poprzednia wersja jest kopiowana do folderu „backups” w folderze konfiguracji, najwyżej raz dziennie. Ponad przechowywaną liczbę najstarsze są usuwane."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antes de config.json ou rules.json ser alterado, a versão anterior é copiada para a pasta “backups” da pasta de configuração, no máximo uma vez por dia. Acima do número mantido, os mais antigos são apagados."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antes de config.json ou rules.json ser alterado, a versão anterior é copiada para a pasta “backups” da pasta de configuração, no máximo uma vez por dia. Acima do número mantido, as mais antigas são apagadas."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Înainte ca config.json sau rules.json să fie modificat, versiunea sa anterioară este copiată în dosarul „backups” din dosarul de configurare, cel mult o dată pe zi. Peste numărul păstrat, cele mai vechi sunt șterse."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перед изменением config.json или rules.json его предыдущая версия копируется в папку «backups» папки конфигурации, не чаще одного раза в день. Сверх хранимого числа самые старые удаляются."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pred zmenou súboru config.json alebo rules.json sa jeho predchádzajúca verzia skopíruje do priečinka „backups“ v konfiguračnom priečinku, najviac raz denne. Najstaršie zálohy nad uchovávaný počet sa vymažú."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Innan config.json eller rules.json ändras kopieras den tidigare versionen till mappen ”backups” i konfigurationsmappen, högst en gång per dag. Utöver antalet som behålls raderas de äldsta."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ก่อนที่ config.json หรือ rules.json จะถูกเปลี่ยน เวอร์ชันก่อนหน้าจะถูกคัดลอกไปยังโฟลเดอร์ “backups” ของโฟลเดอร์การกำหนดค่า ไม่เกินวันละครั้ง เมื่อเกินจำนวนที่เก็บไว้ รายการที่เก่าที่สุดจะถูกลบ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "config.json veya rules.json değiştirilmeden önce, dosyanın önceki sürümü yapılandırma klasöründeki “backups” klasörüne kopyalanır (günde en fazla bir kez). Saklanan sayıyı aşan en eski yedekler silinir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перед зміною config.json або rules.json його попередня версія копіюється в папку «backups» папки конфігурації, не частіше ніж раз на день. Понад збережену кількість найстаріші видаляються."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trước khi config.json hoặc rules.json được thay đổi, phiên bản trước đó được sao chép vào thư mục “backups” của thư mục cấu hình, tối đa một lần mỗi ngày. Vượt quá số lượng được giữ, các bản cũ nhất sẽ bị xóa."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在更改 config.json 或 rules.json 之前，会将其上一版本拷贝到配置文件夹中的“backups”文件夹，每天最多一次。超出保留数量时，最旧的备份会被删除。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在更改 config.json 或 rules.json 之前，會將其上一個版本拷貝到設定檔案夾中的「backups」檔案夾，每天最多一次。超出保留數量時，最舊的備份會被刪除。"
           }
         }
       }

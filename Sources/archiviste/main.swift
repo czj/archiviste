@@ -13,7 +13,7 @@ let usage = "usage: archiviste <file> [--json] | --rename [--dry-run] [--force] 
 
 let config: UserConfig
 do { config = try UserConfig.load() } catch {
-    err("✗ \(UserConfig.fileURL.path) unreadable: \(error.localizedDescription)"); exit(1)
+    err("✗ Configuration unreadable (\(UserConfig.directory.path)): \(error.localizedDescription)"); exit(1)
 }
 let rules: [Rule]
 do { rules = try Rules.load() } catch {
