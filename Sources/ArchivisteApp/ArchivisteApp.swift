@@ -74,7 +74,7 @@ struct ArchivisteApp: App {
     }
 
     var body: some Scene {
-        // The menu bar icon opens the main window; Settings… the Settings window.
+        // The menu bar icon's menu opens the main window; Settings… the Settings window.
         let _ = status.open = { [openWindow] in openWindow(id: MainWindow.id) }
         let _ = delegate.open = { [status] in status.show(nil) }
         let _ = status.openSettings = { [openSettings] in openSettings() }

@@ -264,16 +264,18 @@ public enum Rules {
 
     struct File: Codable { var rules: [Rule] }
 
-    /// [] when the file is missing; a malformed file throws (and is never overwritten).
+    /// [] when the file is missing; a malformed or unreadable file, or a link to nothing,
+    /// throws (and is never overwritten).
     public static func load(from url: URL = fileURL) throws -> [Rule] {
-        guard let data = try? Data(contentsOf: url) else { return [] }
+        guard let data = try UserConfig.contents(of: url) else { return [] }
         return try JSONDecoder().decode(File.self, from: data).rules
     }
 
-    public static func save(_ rules: [Rule], to url: URL = fileURL) throws {
+    /// With `backups` (`UserConfig.backupsKept`), the previous version is kept in `backups/` first.
+    public static func save(_ rules: [Rule], to url: URL = fileURL, backups: Int? = nil, now: Date = Date()) throws {
         let enc = JSONEncoder()
         enc.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
-        try UserConfig.writeJSON(enc.encode(File(rules: rules)), to: url)
+        try UserConfig.writeJSON(enc.encode(File(rules: rules)), to: url, backups: backups, now: now)
     }
 
     /// The outcome of trying the rules on one file.

@@ -4,6 +4,31 @@ Earlier versions are described on the [releases page](https://github.com/czj/arc
 
 ## Unreleased
 
+### New
+
+- **One settings file**: the Settings window now writes `~/.config/archiviste/config.json`
+  itself, which the `archiviste` command reads and you can still edit by hand. It only
+  rewrites the keys you changed: the others, those it doesn't know included, stay as
+  written, and so does a key changed in the file since the app read it. Settings left at
+  their default aren't added. A `config.json` (or `rules.json`) that links to a missing file
+  is reported as an error, and the link is never replaced. `config.local.json` is gone, and
+  with it the "Specific to this Mac" line and "Revert to config.json" in Settings › General.
+  On first launch (of the app or the command), its keys are merged into `config.json`, as
+  they applied until now, then it is moved to `~/.config/archiviste/backups/`, with the
+  `config.json` it replaced. If you share `config.json` between Macs through your dotfiles,
+  this Mac's overrides end up in the shared file; the old `config.local.json` stays in
+  `backups/`.
+- **Backups of settings and rules**: before the app changes `config.json` or `rules.json`,
+  the previous version is copied to `~/.config/archiviste/backups/`, once a day at most per
+  file. The 30 most recent are kept; both can be changed in Settings › Backups and Cleanup.
+
+### Changes
+
+- **The menu bar icon opens its menu on a click**, as in Blablabla, instead of the window
+  ("Open Archiviste" is its first item, ⌘0). A new version found by the automatic check
+  shows first ("Install Archiviste 1.7.0…"), and each item has its icon. Files can still be
+  dropped on the icon.
+
 ### Fixes
 
 - **Rules, with the tester open**: the page no longer runs past the window's edges. The rule
