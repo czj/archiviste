@@ -2,7 +2,7 @@
 
 Earlier versions are described on the [releases page](https://github.com/czj/archiviste/releases).
 
-## Unreleased
+## 1.7.0 — 2 December 2026
 
 ### New
 
