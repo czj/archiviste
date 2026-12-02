@@ -29,6 +29,16 @@ Earlier versions are described on the [releases page](https://github.com/czj/arc
   shows first ("Install Archiviste 1.7.0…"), and each item has its icon. Files can still be
   dropped on the icon.
 
+### Fixes
+
+- **Rules, with the tester open**: the page no longer runs past the window's edges. The rule
+  list gives up width before the editor does, and in a window too narrow for four columns
+  the sidebar steps aside while the tester is open (it comes back when the tester closes
+  or the window widens). Showing the sidebar again there closes the tester instead. A rule
+  list dragged wide earlier no longer pushes the editor out either.
+- **Rule editor**: no more empty space above and below the "Words | Regular expression"
+  switch in a narrow editor; it goes under "The file name" when both don't fit on one line.
+
 ## 1.6.0 — 2 December 2026
 
 ### New
