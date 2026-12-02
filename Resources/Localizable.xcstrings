@@ -4313,13 +4313,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld आइटम ट्रैश में ले जाया गया"
+                  "value" : "%lld आइटम रद्दी में ले जाया गया"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld आइटम ट्रैश में ले जाए गए"
+                  "value" : "%lld आइटम रद्दी में ले जाए गए"
                 }
               }
             }
@@ -4427,7 +4427,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld item dialihkan ke Tong Sampah"
+                  "value" : "%lld item dialihkan ke Sampah"
                 }
               }
             }
@@ -8522,7 +8522,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "علامة Finder، للعثور عليها مجددًا في Finder أو Spotlight. للقواعد علاماتها الخاصة. تُزال إذا تراجعت عن إعادة التسمية."
+            "value" : "علامة فايندر، للعثور عليها مجددًا في فايندر أو الباحث. للقواعد علاماتها الخاصة. تُزال إذا تراجعت عن إعادة التسمية."
           }
         },
         "ca" : {
@@ -8534,7 +8534,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Štítek Finderu, abyste je znovu našli ve Finderu nebo ve Spotlightu. Pravidla přidělují vlastní. Odstraní se, pokud přejmenování odvoláte."
+            "value" : "Značka Finderu, abyste je znovu našli ve Finderu nebo ve Spotlightu. Pravidla přidělují vlastní. Odstraní se, pokud přejmenování odvoláte."
           }
         },
         "da" : {
@@ -8558,19 +8558,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Una etiqueta de Finder, para volver a encontrarlos en Finder o Spotlight. Las reglas ponen la suya. Se quita si deshaces el cambio de nombre."
+            "value" : "Una etiqueta del Finder, para volver a encontrarlos en el Finder o en Spotlight. Las reglas ponen la suya. Se quita si deshaces el cambio de nombre."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Finder-tunniste, jotta löydät ne taas Finderista tai Spotlightista. Säännöt antavat omansa. Poistetaan, jos kumoat uudelleennimeämisen."
+            "value" : "Finder-tunniste, jotta löydät ne taas Finderista tai Spotlightista. Säännöt antavat omansa. Poistetaan, jos perut uudelleennimeämisen."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "תגית Finder, כדי למצוא אותם שוב ב-Finder או ב-Spotlight. לכללים יש תגיות משלהם. מוסרת אם תבטל את שינוי השם."
+            "value" : "תג Finder, כדי למצוא אותם שוב ב-Finder או ב-Spotlight. לכללים יש תגים משלהם. מוסר אם תבטל את שינוי השם."
           }
         },
         "hi" : {
@@ -8582,7 +8582,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oznaka u Finderu, kako biste ih ponovno pronašli u Finderu ili Spotlightu. Pravila dodjeljuju vlastite. Uklanja se ako poništite preimenovanje."
+            "value" : "Tag u Finderu, kako biste ih ponovno pronašli u Finderu ili Spotlightu. Pravila dodjeljuju vlastite. Uklanja se ako poništite preimenovanje."
           }
         },
         "hu" : {
@@ -8624,7 +8624,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Et Finder-merke, slik at du finner dem igjen i Finder eller Spotlight. Regler gir sine egne. Fjernes hvis du angrer navneendringen."
+            "value" : "En Finder-etikett, slik at du finner dem igjen i Finder eller Spotlight. Regler gir sine egne. Fjernes hvis du angrer navneendringen."
           }
         },
         "nl" : {
@@ -8654,7 +8654,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O etichetă Finder, pentru a le regăsi în Finder sau în Spotlight. Regulile o dau pe a lor. Este eliminată dacă anulezi redenumirea."
+            "value" : "O etichetă Finder, pentru a le regăsi în Finder sau în Spotlight. Regulile o dau pe a lor. Este eliminată dacă anulați redenumirea."
           }
         },
         "ru" : {
@@ -8666,7 +8666,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Štítok Findera, aby ste ich znova našli vo Finderi alebo v Spotlighte. Pravidlá dávajú vlastné. Odstráni sa, ak odvoláte premenovanie."
+            "value" : "Značka Findera, aby ste ich znova našli vo Finderi alebo v Spotlighte. Pravidlá dávajú vlastné. Odstráni sa, ak odvoláte premenovanie."
           }
         },
         "sv" : {
@@ -9128,7 +9128,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "طلب واحد مجهول الهوية إلى GitHub، عند بدء التشغيل ثم كل 12 ساعة. لا يُثبَّت إصدار جديد إلا إذا قبلته، وإلا إذا كان موقّعًا بمفتاح إصدار Archiviste."
+            "value" : "طلب واحد مجهول الهوية إلى GitHub، عند بدء التشغيل ثم كل 12 ساعة. لا يُثبَّت إصدار جديد إلا إذا قبلته، وبشرط أن يكون موقّعًا بمفتاح إصدار Archiviste."
           }
         },
         "ca" : {
@@ -9260,7 +9260,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O singură cerere anonimă către GitHub, la lansare, apoi la fiecare 12 ore. O versiune nouă este instalată doar dacă o accepți și doar dacă este semnată cu cheia de publicare a Archiviste."
+            "value" : "O singură cerere anonimă către GitHub, la lansare, apoi la fiecare 12 ore. O versiune nouă este instalată doar dacă o acceptați și doar dacă este semnată cu cheia de publicare a Archiviste."
           }
         },
         "ru" : {
@@ -9378,7 +9378,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "אודות Archiviste"
+            "value" : "מידע על Archiviste"
           }
         },
         "hi" : {
@@ -9390,7 +9390,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O aplikaciji Archiviste"
+            "value" : "Više o aplikaciji Archiviste"
           }
         },
         "hu" : {
@@ -9468,7 +9468,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "О программе Archiviste"
+            "value" : "О приложении Archiviste"
           }
         },
         "sk" : {
@@ -9788,7 +9788,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "सक्रिय, रोकें"
+            "value" : "सक्रिय, पॉज़ करें"
           }
         },
         "hr" : {
@@ -9866,7 +9866,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activ, pune pe pauză"
+            "value" : "Activ, puneți pe pauză"
           }
         },
         "ru" : {
@@ -10270,7 +10270,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adaugă un biblioraft…"
+            "value" : "Adăugați un biblioraft…"
           }
         },
         "ru" : {
@@ -10472,7 +10472,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adaugă o etichetă…"
+            "value" : "Adăugați o etichetă…"
           }
         },
         "ru" : {
@@ -10674,7 +10674,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adaugă un nume, o expresie sau o proveniență: fără nicio condiție, regula nu se aplică niciodată."
+            "value" : "Adăugați un nume, o expresie sau o proveniență: fără nicio condiție, regula nu se aplică niciodată."
           }
         },
         "ru" : {
@@ -10876,7 +10876,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adaugă un cuvânt"
+            "value" : "Adăugați un cuvânt"
           }
         },
         "ru" : {
@@ -11000,7 +11000,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "नाम का कोई शब्द जोड़ें, जैसे Invoice"
+            "value" : "नाम का कोई शब्द जोड़ें, जैसे इनवॉइस"
           }
         },
         "hr" : {
@@ -11078,7 +11078,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adaugă un cuvânt din nume, de ex. Factură"
+            "value" : "Adăugați un cuvânt din nume, de ex. Factură"
           }
         },
         "ru" : {
@@ -11102,7 +11102,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เพิ่มคำในชื่อ เช่น Invoice"
+            "value" : "เพิ่มคำในชื่อ เช่น ใบแจ้งหนี้"
           }
         },
         "tr" : {
@@ -11280,7 +11280,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adaugă un dosar de primire…"
+            "value" : "Adăugați un dosar de primire…"
           }
         },
         "ru" : {
@@ -11552,7 +11552,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اسمح به في إعدادات النظام › عام › عناصر تسجيل الدخول والملحقات."
+            "value" : "اسمح به في إعدادات النظام › عام › عناصر الدخول والملحقات."
           }
         },
         "ca" : {
@@ -11564,13 +11564,13 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Povolte to v Nastavení systému › Obecné › Položky po přihlášení a rozšíření."
+            "value" : "Povolte to v Nastavení systému › Obecné › Aktivace položek a rozšíření při přihlášení."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tillad det i Systemindstillinger › Generelt › Login-emner og udvidelser."
+            "value" : "Tillad det i Systemindstillinger › Generelt › Loginemner & udvidelser."
           }
         },
         "de" : {
@@ -11594,7 +11594,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salli se kohdassa Järjestelmäasetukset › Yleiset › Sisäänkirjautumiskohteet ja laajennukset."
+            "value" : "Salli se kohdassa Järjestelmäasetukset › Yleiset › Kirjautumiskohteet ja laajennukset."
           }
         },
         "he" : {
@@ -11606,25 +11606,25 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "इसे सिस्टम सेटिंग्ज़ › सामान्य › लॉगिन आइटम और एक्सटेंशन में अनुमति दें।"
+            "value" : "इसे सिस्टम सेटिंग्ज़ › सामान्य › लॉगइन आइटम और एक्सटेंशन में अनुमति दें।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dopustite to u Postavkama sustava › Općenito › Stavke prijave i proširenja."
+            "value" : "Dopustite to u Postavkama sustava › Općenito › Stavke za prijavu i ekstenzije."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Engedélyezze a Rendszerbeállítások › Általános › Bejelentkezési elemek és bővítmények részben."
+            "value" : "Engedélyezze a Rendszerbeállítások › Általános › Indítóelemek és bővítmények részben."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Izinkan di Pengaturan Sistem › Umum › Item Login & Ekstensi."
+            "value" : "Izinkan di Pengaturan Sistem › Umum › Item Masuk & Ekstensi."
           }
         },
         "it" : {
@@ -11648,7 +11648,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Benarkan dalam Seting Sistem › Umum › Item Daftar Masuk & Sambungan."
+            "value" : "Benarkan dalam Seting Sistem › Umum › Item Log Masuk & Sambungan."
           }
         },
         "nb" : {
@@ -11666,13 +11666,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zezwól na to w Ustawieniach systemowych › Ogólne › Rzeczy otwierane podczas logowania i rozszerzenia."
+            "value" : "Zezwól na to w Ustawieniach systemowych › Ogólne › Rzeczy i rozszerzenia otwierane podczas logowania."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permita em Ajustes do Sistema › Geral › Itens de Início e Extensões."
+            "value" : "Permita em Ajustes do Sistema › Geral › Itens de Início de Sessão e Extensões."
           }
         },
         "pt-PT" : {
@@ -11684,7 +11684,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permite-l în Configurări sistem › General › Articole login și extensii."
+            "value" : "Permiteți-l în Configurări sistem › General › Lansare la login și extensii."
           }
         },
         "ru" : {
@@ -11696,13 +11696,13 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Povoľte to v časti Systémové nastavenia › Všeobecné › Položky na otvorenie po prihlásení a rozšírenia."
+            "value" : "Povoľte to v časti Systémové nastavenia › Všeobecné › Položky a rozšírenia spúšťané pri prihlásení."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tillåt det i Systeminställningar › Allmänt › Inloggningsobjekt och tillägg."
+            "value" : "Tillåt det i Systeminställningar › Allmänt › Startobjekt och tillägg."
           }
         },
         "th" : {
@@ -11714,19 +11714,19 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sistem Ayarları › Genel › Giriş Öğeleri ve Uzantılar bölümünden izin verin."
+            "value" : "Sistem Ayarları › Genel › Oturum Açma Öğeleri ve Genişletmeler bölümünden izin verin."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дозвольте це в розділі «Системні параметри» › «Загальні» › «Елементи входу і розширення»."
+            "value" : "Дозвольте це в розділі «Системні параметри» › «Загальні» › «Автозапуск і розширення»."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cho phép trong Cài đặt hệ thống › Cài đặt chung › Mục đăng nhập & tiện ích mở rộng."
+            "value" : "Cho phép trong Cài đặt hệ thống › Cài đặt chung › Mục đăng nhập & Phần mở rộng."
           }
         },
         "zh-Hans" : {
@@ -11814,7 +11814,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gotovo"
+            "value" : "Zamalo"
           }
         },
         "hu" : {
@@ -11928,7 +11928,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gần xong"
+            "value" : "Gần khớp"
           }
         },
         "zh-Hans" : {
@@ -13122,7 +13122,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ทุกครั้ง"
+            "value" : "ตลอดเวลา"
           }
         },
         "tr" : {
@@ -13978,7 +13978,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orice fișier pus la nivelul de sus al unui biblioraft, manual sau de o regulă, ajunge în subdosarul anului sau al lunii sale: data documentului, altfel cea din nume, altfel cea a fișierului. O regulă care clasează aici pune fișierul direct la locul potrivit. Pentru fișierele deja împrăștiate, folosește „Ordonează acum” (⇧⌘R): se afișează o previzualizare înainte de orice mutare."
+            "value" : "Orice fișier pus la nivelul de sus al unui biblioraft, manual sau de o regulă, ajunge în subdosarul anului sau al lunii sale: data documentului, altfel cea din nume, altfel cea a fișierului. O regulă care clasează aici pune fișierul direct la locul potrivit. Pentru fișierele deja împrăștiate, folosiți „Ordonați acum” (⇧⌘R): se afișează o previzualizare înainte de orice mutare."
           }
         },
         "ru" : {
@@ -14048,7 +14048,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نموذج Apple غير متاح (%@). شغّل Apple Intelligence في إعدادات النظام › Apple Intelligence وSiri."
+            "value" : "نموذج Apple غير متاح (%@). شغّل ذكاء Apple في إعدادات النظام › ذكاء Apple و Siri."
           }
         },
         "ca" : {
@@ -14066,7 +14066,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple-modellen er ikke tilgængelig (%@). Slå Apple Intelligence til i Systemindstillinger › Apple Intelligence og Siri."
+            "value" : "Apple-modellen er ikke tilgængelig (%@). Slå Apple Intelligence til i Systemindstillinger › Apple Intelligence & Siri."
           }
         },
         "de" : {
@@ -14180,7 +14180,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modelul Apple nu este disponibil (%@). Activează Apple Intelligence în Configurări sistem › Apple Intelligence și Siri."
+            "value" : "Modelul Apple nu este disponibil (%@). Activați Apple Intelligence în Configurări sistem › Apple Intelligence și Siri."
           }
         },
         "ru" : {
@@ -14788,7 +14788,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aplică acest nume (se face o copie de rezervă a originalului)"
+            "value" : "Aplicați acest nume (se face o copie de rezervă a originalului)"
           }
         },
         "ru" : {
@@ -15310,7 +15310,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "עזרה של Archiviste"
+            "value" : "עזרה בנושא Archiviste"
           }
         },
         "hi" : {
@@ -15666,7 +15666,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "قد لا يتمكن Archiviste من التحكم في Mail: اسمح بذلك في إعدادات النظام › الخصوصية والأمن › الأتمتة."
+            "value" : "لا يُسمح لـ Archiviste بالتحكم في البريد: اسمح بذلك في إعدادات النظام › الخصوصية والأمن › التحكم التلقائي."
           }
         },
         "ca" : {
@@ -15684,7 +15684,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste har ikke tilladelse til at styre Mail: tillad det i Systemindstillinger › Anonymitet og sikkerhed › Automatisering."
+            "value" : "Archiviste har ikke tilladelse til at styre Mail: tillad det i Systemindstillinger › Anonymitet & sikkerhed › Automatisering."
           }
         },
         "de" : {
@@ -15708,19 +15708,19 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste ei saa ohjata Mailia: salli se kohdassa Järjestelmäasetukset › Tietosuoja ja turvallisuus › Automaatio."
+            "value" : "Archiviste ei saa ohjata Mailia: salli se kohdassa Järjestelmäasetukset › Tietosuoja ja suojaus › Automaatio."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ייתכן ש-Archiviste אינו רשאי לשלוט ב-Mail: אפשר זאת בהגדרות המערכת › פרטיות ואבטחה › אוטומציה."
+            "value" : "Archiviste אינו רשאי לשלוט ב״דואר״: אפשר זאת בהגדרות המערכת › פרטיות ואבטחה › פעולות אוטומטיות."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste को Mail नियंत्रित करने की अनुमति नहीं है: सिस्टम सेटिंग्ज़ › गोपनीयता और सुरक्षा › ऑटोमेशन में अनुमति दें।"
+            "value" : "Archiviste को मेल नियंत्रित करने की अनुमति नहीं है: सिस्टम सेटिंग्ज़ › गोपनीयता और सुरक्षा › ऑटोमेशन में अनुमति दें।"
           }
         },
         "hr" : {
@@ -15738,7 +15738,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste tidak diizinkan mengontrol Mail: izinkan di Pengaturan Sistem › Privasi & Keamanan › Otomatisasi."
+            "value" : "Archiviste tidak diizinkan mengontrol Mail: izinkan di Pengaturan Sistem › Privasi & Keamanan › Automasi."
           }
         },
         "it" : {
@@ -15750,7 +15750,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste は Mail を制御できません。“システム設定” › “プライバシーとセキュリティ” › “オートメーション”で許可してください。"
+            "value" : "Archiviste は“メール”を制御できません。“システム設定” › “プライバシーとセキュリティ” › “オートメーション”で許可してください。"
           }
         },
         "ko" : {
@@ -15780,7 +15780,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste nie może sterować aplikacją Mail: zezwól na to w Ustawieniach systemowych › Prywatność i ochrona › Automatyzacja."
+            "value" : "Archiviste nie może sterować aplikacją Poczta: zezwól na to w Ustawieniach systemowych › Prywatność i ochrona › Automatyzacja."
           }
         },
         "pt-BR" : {
@@ -15798,13 +15798,13 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste nu are permisiunea să controleze Mail: permite-o în Configurări sistem › Confidențialitate și securitate › Automatizare."
+            "value" : "Archiviste nu are permisiunea să controleze Mail: acordați-o în Configurări sistem › Intimitate și securitate › Automatizare."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste не может управлять Mail: разрешите это в разделе «Системные настройки» › «Конфиденциальность и безопасность» › «Автоматизация»."
+            "value" : "Archiviste не может управлять Почтой: разрешите это в разделе «Системные настройки» › «Конфиденциальность и безопасность» › «Автоматизация»."
           }
         },
         "sk" : {
@@ -15822,7 +15822,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste ไม่ได้รับอนุญาตให้ควบคุม Mail: อนุญาตในการตั้งค่าระบบ › ความเป็นส่วนตัวและความปลอดภัย › การทำงานอัตโนมัติ"
+            "value" : "Archiviste ไม่ได้รับอนุญาตให้ควบคุมเมล: อนุญาตในการตั้งค่าระบบ › ความเป็นส่วนตัวและความปลอดภัย › การทำงานอัตโนมัติ"
           }
         },
         "tr" : {
@@ -15834,13 +15834,13 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste не може керувати Mail: дозвольте це в розділі «Системні параметри» › «Приватність і безпека» › «Автоматизація»."
+            "value" : "Archiviste не може керувати Поштою: дозвольте це в розділі «Системні параметри» › «Приватність і безпека» › «Автоматизація»."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste không được phép điều khiển Mail: hãy cho phép trong Cài đặt hệ thống › Quyền riêng tư & bảo mật › Tự động hóa."
+            "value" : "Archiviste không được phép điều khiển Mail: hãy cho phép trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Tự động hóa."
           }
         },
         "zh-Hans" : {
@@ -16202,7 +16202,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · clic dreapta: meniu · trage fișiere aici"
+            "value" : "Archiviste · clic dreapta: meniu · trageți fișiere aici"
           }
         },
         "ru" : {
@@ -16778,7 +16778,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sikkerhetskopier og opprydding"
+            "value" : "Sikkerhetskopier og rensing"
           }
         },
         "nl" : {
@@ -19030,7 +19030,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anulează"
+            "value" : "Anulați"
           }
         },
         "ru" : {
@@ -19118,7 +19118,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kan ikke skrive til mappen Programmer."
+            "value" : "Kan ikke skrive til mappen Apps."
           }
         },
         "de" : {
@@ -19142,7 +19142,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ohjelmat-kansioon ei voi kirjoittaa."
+            "value" : "Apit-kansioon ei voi kirjoittaa."
           }
         },
         "he" : {
@@ -19202,7 +19202,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kan ikke skrive til Programmer-mappen."
+            "value" : "Kan ikke skrive til Apper-mappen."
           }
         },
         "nl" : {
@@ -19250,13 +19250,13 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Det går inte att skriva till mappen Program."
+            "value" : "Det går inte att skriva till mappen Appar."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ไม่สามารถเขียนไปยังโฟลเดอร์แอปพลิเคชั่นได้"
+            "value" : "ไม่สามารถเขียนไปยังโฟลเดอร์แอปพลิเคชันได้"
           }
         },
         "tr" : {
@@ -19838,7 +19838,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schimbă numele dat"
+            "value" : "Schimbați numele dat"
           }
         },
         "ru" : {
@@ -20040,7 +20040,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schimbă prioritatea (⌥⌘↑ / ⌥⌘↓)"
+            "value" : "Schimbați prioritatea (⌥⌘↑ / ⌥⌘↓)"
           }
         },
         "ru" : {
@@ -20242,7 +20242,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schimbă numele propus înainte de redenumire"
+            "value" : "Schimbați numele propus înainte de redenumire"
           }
         },
         "ru" : {
@@ -20444,7 +20444,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schimbă…"
+            "value" : "Schimbați…"
           }
         },
         "ru" : {
@@ -20722,7 +20722,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comprova si hi ha actualitzacions automàticament"
+            "value" : "Cerca actualitzacions automàticament"
           }
         },
         "cs" : {
@@ -20758,7 +20758,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tarkista päivitykset automaattisesti"
+            "value" : "Etsi päivityksiä automaattisesti"
           }
         },
         "he" : {
@@ -20770,7 +20770,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "अपडेट के लिए स्वचालित रूप से जाँचें"
+            "value" : "अपडेट स्वचालित रूप से जाँचें"
           }
         },
         "hr" : {
@@ -20848,7 +20848,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Caută automat actualizări"
+            "value" : "Căutați automat actualizări"
           }
         },
         "ru" : {
@@ -20866,13 +20866,13 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sök efter uppdateringar automatiskt"
+            "value" : "Leta efter uppdateringar automatiskt"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ตรวจสอบรายการอัปเดตโดยอัตโนมัติ"
+            "value" : "ตรวจหารายการอัปเดตโดยอัตโนมัติ"
           }
         },
         "tr" : {
@@ -20924,7 +20924,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comprova si hi ha actualitzacions…"
+            "value" : "Cerca actualitzacions…"
           }
         },
         "cs" : {
@@ -20960,7 +20960,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tarkista päivitykset…"
+            "value" : "Etsi päivityksiä…"
           }
         },
         "he" : {
@@ -20972,7 +20972,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "अपडेट के लिए जाँचें…"
+            "value" : "अपडेट जाँचें…"
           }
         },
         "hr" : {
@@ -21050,7 +21050,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Caută actualizări…"
+            "value" : "Căutați actualizări…"
           }
         },
         "ru" : {
@@ -21068,13 +21068,13 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sök efter uppdateringar…"
+            "value" : "Leta efter uppdateringar…"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ตรวจสอบรายการอัปเดต…"
+            "value" : "ตรวจหารายการอัปเดต…"
           }
         },
         "tr" : {
@@ -21252,7 +21252,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verifică acum"
+            "value" : "Verificați acum"
           }
         },
         "ru" : {
@@ -21454,7 +21454,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verifică conexiunea la internet, apoi încearcă din nou."
+            "value" : "Verificați conexiunea la internet, apoi încercați din nou."
           }
         },
         "ru" : {
@@ -21864,7 +21864,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alege fișiere (⌘O)"
+            "value" : "Alegeți fișiere (⌘O)"
           }
         },
         "ru" : {
@@ -22066,7 +22066,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alege fișiere de redenumit (⌘O)"
+            "value" : "Alegeți fișiere de redenumit (⌘O)"
           }
         },
         "ru" : {
@@ -22268,7 +22268,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alege fișiere de redenumit…"
+            "value" : "Alegeți fișiere de redenumit…"
           }
         },
         "ru" : {
@@ -22470,7 +22470,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alege fișiere…"
+            "value" : "Alegeți fișiere…"
           }
         },
         "ru" : {
@@ -22672,7 +22672,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alege…"
+            "value" : "Alegeți…"
           }
         },
         "ru" : {
@@ -22874,7 +22874,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Curăță acum"
+            "value" : "Curățați acum"
           }
         },
         "ru" : {
@@ -23076,7 +23076,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Golește"
+            "value" : "Goliți"
           }
         },
         "ru" : {
@@ -23278,7 +23278,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Șterge istoricul"
+            "value" : "Ștergeți istoricul"
           }
         },
         "ru" : {
@@ -23480,7 +23480,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Șterge istoricul…"
+            "value" : "Ștergeți istoricul…"
           }
         },
         "ru" : {
@@ -23682,7 +23682,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Șterge expresia"
+            "value" : "Ștergeți expresia"
           }
         },
         "ru" : {
@@ -23884,7 +23884,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ștergi istoricul?"
+            "value" : "Ștergeți istoricul?"
           }
         },
         "ru" : {
@@ -24086,7 +24086,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Închide"
+            "value" : "Închideți"
           }
         },
         "ru" : {
@@ -24288,7 +24288,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "config.json este configurația comună (de păstrat împreună cu dotfiles); aplicația nu o modifică niciodată. Ce schimbi aici ajunge în config.local.json, care se aplică doar acestui Mac. Comanda archiviste le citește pe amândouă."
+            "value" : "config.json este configurația comună (de păstrat împreună cu dotfiles); aplicația nu o modifică niciodată. Ce schimbați aici ajunge în config.local.json, care se aplică doar acestui Mac. Comanda archiviste le citește pe amândouă."
           }
         },
         "ru" : {
@@ -24692,7 +24692,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Confirmă fiecare nume înainte de redenumire (fișiere trase)"
+            "value" : "Confirmați fiecare nume înainte de redenumire (fișiere trase)"
           }
         },
         "ru" : {
@@ -28758,7 +28758,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copiază numele"
+            "value" : "Copiați numele"
           }
         },
         "ru" : {
@@ -28960,7 +28960,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copiază calea"
+            "value" : "Copiați calea"
           }
         },
         "ru" : {
@@ -29568,7 +29568,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Creează o regulă pentru acest tip de fișier…"
+            "value" : "Creați o regulă pentru acest tip de fișier…"
           }
         },
         "ru" : {
@@ -29770,7 +29770,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Creează o regulă din acest fișier"
+            "value" : "Creați o regulă din acest fișier"
           }
         },
         "ru" : {
@@ -29972,7 +29972,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Creează o regulă…"
+            "value" : "Creați o regulă…"
           }
         },
         "ru" : {
@@ -30174,7 +30174,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Creează o variantă pentru acest fișier"
+            "value" : "Creați o variantă pentru acest fișier"
           }
         },
         "ru" : {
@@ -30780,7 +30780,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adaugă data în nume"
+            "value" : "Adăugați data în nume"
           }
         },
         "ru" : {
@@ -30982,7 +30982,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Șterge"
+            "value" : "Ștergeți"
           }
         },
         "ru" : {
@@ -31184,7 +31184,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Șterge copiile de rezervă după"
+            "value" : "Ștergeți copiile de rezervă după"
           }
         },
         "ru" : {
@@ -31386,7 +31386,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Șterge regula"
+            "value" : "Ștergeți regula"
           }
         },
         "ru" : {
@@ -31498,7 +31498,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Poista sääntö (⌫, kumoa painamalla ⌘Z)"
+            "value" : "Poista sääntö (⌫, peru painamalla ⌘Z)"
           }
         },
         "he" : {
@@ -31588,7 +31588,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Șterge regula (⌫, anulare cu ⌘Z)"
+            "value" : "Ștergeți regula (⌫, infirmare cu ⌘Z)"
           }
         },
         "ru" : {
@@ -31790,7 +31790,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Șterge „%@”"
+            "value" : "Ștergeți „%@”"
           }
         },
         "ru" : {
@@ -32396,7 +32396,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dezactivează"
+            "value" : "Dezactivați"
           }
         },
         "ru" : {
@@ -32598,7 +32598,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dezactivează regula"
+            "value" : "Dezactivați regula"
           }
         },
         "ru" : {
@@ -33072,7 +33072,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أيقونة في Dock"
+            "value" : "أيقونة في شريط الأيقونات"
           }
         },
         "ca" : {
@@ -33608,7 +33608,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nu mai întreba (se poate schimba în Configurări › General)"
+            "value" : "Nu mai primiți această întrebare (se poate schimba în Configurări › General)"
           }
         },
         "ru" : {
@@ -34416,7 +34416,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trage pentru a lărgi lista · dublu clic: lățimea implicită"
+            "value" : "Trageți pentru a lărgi lista · dublu clic: lățimea implicită"
           }
         },
         "ru" : {
@@ -34618,7 +34618,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trage un fișier aici"
+            "value" : "Trageți un fișier aici"
           }
         },
         "ru" : {
@@ -34820,7 +34820,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trage aici PDF-uri sau imagini"
+            "value" : "Trageți aici PDF-uri sau imagini"
           }
         },
         "ru" : {
@@ -35022,7 +35022,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duplică"
+            "value" : "Duplicați"
           }
         },
         "ru" : {
@@ -35224,7 +35224,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duplică regula"
+            "value" : "Duplicați regula"
           }
         },
         "ru" : {
@@ -35426,7 +35426,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duplică regula (⌘D)"
+            "value" : "Duplicați regula (⌘D)"
           }
         },
         "ru" : {
@@ -35960,7 +35960,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "npr. Računi, Za platiti"
+            "value" : "npr. Računi, Za plaćanje"
           }
         },
         "hu" : {
@@ -36554,7 +36554,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "כל קובץ שמגיע עובר דרך הכללים: תחילה אלה על השם, אחר כך אלה על התוכן. הראשון שמתאים משנה את שמו ומתייק אותו. ללא כלל, המודל נותן שמות לקובצי PDF ולתמונות במקומם (“תאריך - סוג מנפיק - פרט”). ממסר מעביר את הקבצים שלו כמו שהם לתיקייה אחרת, למשל סריקות של יישום סריקה אל שולחן העבודה."
+            "value" : "כל קובץ שמגיע עובר דרך הכללים: תחילה אלה על השם, אחר כך אלה על התוכן. הראשון שמתאים משנה את שמו ומתייק אותו. ללא כלל, המודל נותן שמות לקובצי PDF ולתמונות במקומם (“תאריך - סוג מנפיק - פרט”). ממסר מעביר את הקבצים שלו כמו שהם לתיקייה אחרת, למשל סריקות של יישום סריקה אל המכתבה."
           }
         },
         "hi" : {
@@ -36638,7 +36638,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fiecare fișier care sosește trece prin reguli: întâi cele după nume, apoi cele după conținut. Prima care se potrivește îl redenumește și îl clasează. Fără nicio regulă, modelul numește pe loc PDF-urile și imaginile („Dată - Tip Emitent - Detaliu”). Un releu mută fișierele sale ca atare într-un alt dosar, de exemplu scanările unei aplicații de scanare pe Birou."
+            "value" : "Fiecare fișier care sosește trece prin reguli: întâi cele după nume, apoi cele după conținut. Prima care se potrivește îl redenumește și îl clasează. Fără nicio regulă, modelul numește pe loc PDF-urile și imaginile („Dată - Tip Emitent - Detaliu”). Un releu mută fișierele sale ca atare într-un alt dosar, de exemplu scanările unei aplicații de scanare pe Desktop."
           }
         },
         "ru" : {
@@ -36762,7 +36762,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "नाम बदलने से पहले हर मूल फ़ाइल को “RENAME BACKUP <date> - …” के रूप में कॉपी किया जाता है। इस फ़ोल्डर की दूसरी फ़ाइलें (जो हाथ से रखी गई हैं) भी कुछ समय बाद, जोड़ने की तारीख़ के आधार पर, ट्रैश में ले जाई जा सकती हैं।"
+            "value" : "नाम बदलने से पहले हर मूल फ़ाइल को “RENAME BACKUP <date> - …” के रूप में कॉपी किया जाता है। इस फ़ोल्डर की दूसरी फ़ाइलें (जो हाथ से रखी गई हैं) भी कुछ समय बाद, जोड़ने की तारीख़ के आधार पर, रद्दी में ले जाई जा सकती हैं।"
           }
         },
         "hr" : {
@@ -36804,7 +36804,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Setiap fail asal disalin sebagai “RENAME BACKUP <date> - …” sebelum dinamakan semula. Fail lain dalam folder ini (diletakkan secara manual) juga boleh dialihkan ke Tong Sampah selepas suatu tempoh, berdasarkan tarikh ia ditambah."
+            "value" : "Setiap fail asal disalin sebagai “RENAME BACKUP <date> - …” sebelum dinamakan semula. Fail lain dalam folder ini (diletakkan secara manual) juga boleh dialihkan ke Sampah selepas suatu tempoh, berdasarkan tarikh ia ditambah."
           }
         },
         "nb" : {
@@ -37042,7 +37042,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Editează"
+            "value" : "Editați"
           }
         },
         "ru" : {
@@ -37244,7 +37244,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Editează regula"
+            "value" : "Editați regula"
           }
         },
         "ru" : {
@@ -37648,7 +37648,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Golește această listă: fișierele rămân unde sunt"
+            "value" : "Goliți această listă: fișierele rămân unde sunt"
           }
         },
         "ru" : {
@@ -38052,7 +38052,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activează"
+            "value" : "Activați"
           }
         },
         "ru" : {
@@ -38254,7 +38254,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activează regula"
+            "value" : "Activați regula"
           }
         },
         "ru" : {
@@ -38930,7 +38930,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "كل 5 دقائق، طالما أن Mail مفتوح: لا يفتحه Archiviste بنفسه أبدًا. في المرة الأولى، يطلب macOS السماح لـ Archiviste بالتحكم في Mail."
+            "value" : "كل 5 دقائق، طالما أن البريد مفتوح: لا يفتحه Archiviste بنفسه أبدًا. في المرة الأولى، يطلب macOS السماح لـ Archiviste بالتحكم في البريد."
           }
         },
         "ca" : {
@@ -38978,13 +38978,13 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "כל 5 דקות, כל עוד Mail פתוח: Archiviste לעולם אינו פותח אותו בעצמו. בפעם הראשונה, macOS יבקש לאשר ל-Archiviste לשלוט ב-Mail."
+            "value" : "כל 5 דקות, כל עוד ״דואר״ פתוח: Archiviste לעולם אינו פותח אותו בעצמו. בפעם הראשונה, macOS יבקש לאשר ל-Archiviste לשלוט ב״דואר״."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "हर 5 मिनट में, जब Mail खुला हो: Archiviste इसे ख़ुद कभी नहीं खोलता। पहली बार macOS, Archiviste को Mail नियंत्रित करने की अनुमति देने के लिए पूछता है।"
+            "value" : "हर 5 मिनट में, जब मेल खुला हो: Archiviste इसे ख़ुद कभी नहीं खोलता। पहली बार macOS, Archiviste को मेल नियंत्रित करने की अनुमति देने के लिए पूछता है।"
           }
         },
         "hr" : {
@@ -39014,7 +39014,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mail が開いている間、5 分ごと。Archiviste が Mail を自ら開くことはありません。初回は、Archiviste に Mail の制御を許可するよう macOS が求めます。"
+            "value" : "“メール”が開いている間、5 分ごと。Archiviste が“メール”を自ら開くことはありません。初回は、Archiviste に“メール”の制御を許可するよう macOS が求めます。"
           }
         },
         "ko" : {
@@ -39044,7 +39044,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Co 5 minut, gdy Mail jest otwarty: Archiviste nigdy sam go nie otwiera. Za pierwszym razem macOS poprosi o zezwolenie Archiviste na sterowanie aplikacją Mail."
+            "value" : "Co 5 minut, gdy aplikacja Poczta jest otwarta: Archiviste nigdy sam jej nie otwiera. Za pierwszym razem macOS poprosi o zezwolenie Archiviste na sterowanie aplikacją Poczta."
           }
         },
         "pt-BR" : {
@@ -39068,7 +39068,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Каждые 5 минут, пока Mail открыт: Archiviste никогда не открывает его сам. В первый раз macOS попросит разрешить Archiviste управлять Mail."
+            "value" : "Каждые 5 минут, пока Почта открыта: Archiviste никогда не открывает ее сам. В первый раз macOS попросит разрешить Archiviste управлять Почтой."
           }
         },
         "sk" : {
@@ -39086,7 +39086,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ทุก 5 นาที ขณะที่ Mail เปิดอยู่: Archiviste จะไม่เปิด Mail เอง ในครั้งแรก macOS จะขออนุญาตให้ Archiviste ควบคุม Mail"
+            "value" : "ทุก 5 นาที ขณะที่เมลเปิดอยู่: Archiviste จะไม่เปิดเมลเอง ในครั้งแรก macOS จะขออนุญาตให้ Archiviste ควบคุมเมล"
           }
         },
         "tr" : {
@@ -39098,7 +39098,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Кожні 5 хвилин, поки Mail відкрито: Archiviste ніколи не відкриває його сам. Першого разу macOS попросить дозволити Archiviste керувати Mail."
+            "value" : "Кожні 5 хвилин, поки Пошту відкрито: Archiviste ніколи не відкриває її сам. Першого разу macOS попросить дозволити Archiviste керувати Поштою."
           }
         },
         "vi" : {
@@ -39870,7 +39870,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clasează"
+            "value" : "Clasați"
           }
         },
         "ru" : {
@@ -40072,7 +40072,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clasează tot"
+            "value" : "Clasați tot"
           }
         },
         "ru" : {
@@ -40274,7 +40274,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clasează tot (%lld)"
+            "value" : "Clasați tot (%lld)"
           }
         },
         "ru" : {
@@ -40386,7 +40386,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Arkistoi jokainen alla ehdotetulla tavalla (⌘↩). Jokaisen voi vielä kumota."
+            "value" : "Arkistoi jokainen alla ehdotetulla tavalla (⌘↩). Jokaisen voi vielä perua."
           }
         },
         "he" : {
@@ -40476,7 +40476,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clasează fiecare fișier așa cum este propus mai jos (⌘↩). Fiecare poate fi anulat în continuare."
+            "value" : "Clasați fiecare fișier așa cum este propus mai jos (⌘↩). Fiecare poate fi anulat în continuare."
           }
         },
         "ru" : {
@@ -40678,7 +40678,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clasează în"
+            "value" : "Clasați în"
           }
         },
         "ru" : {
@@ -42300,7 +42300,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Caută"
+            "value" : "Găsiți"
           }
         },
         "ru" : {
@@ -42370,7 +42370,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "علامات Finder"
+            "value" : "علامات فايندر"
           }
         },
         "ca" : {
@@ -42382,7 +42382,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Štítky Finderu"
+            "value" : "Značky Finderu"
           }
         },
         "da" : {
@@ -42406,7 +42406,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Etiquetas de Finder"
+            "value" : "Etiquetas del Finder"
           }
         },
         "fi" : {
@@ -42418,7 +42418,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "תגיות Finder"
+            "value" : "תגי Finder"
           }
         },
         "hi" : {
@@ -42430,7 +42430,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oznake u Finderu"
+            "value" : "Tagovi u Finderu"
           }
         },
         "hu" : {
@@ -42472,7 +42472,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Finder-merker"
+            "value" : "Finder-etiketter"
           }
         },
         "nl" : {
@@ -42514,7 +42514,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Štítky Findera"
+            "value" : "Značky Findera"
           }
         },
         "sv" : {
@@ -43512,7 +43512,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uită aceste propuneri: fișierele rămân unde sunt"
+            "value" : "Uitați aceste propuneri: fișierele rămân unde sunt"
           }
         },
         "ru" : {
@@ -45400,7 +45400,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "În fundal, continuă să-ți supravegheze dosarele, fără nicio fereastră. Dacă se închide, la următoarea lansare procesează tot ce a sosit între timp."
+            "value" : "În fundal, continuă să vă supravegheze dosarele, fără nicio fereastră. Dacă se închide, la următoarea lansare procesează tot ce a sosit între timp."
           }
         },
         "ru" : {
@@ -46208,7 +46208,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Instalează"
+            "value" : "Instalați"
           }
         },
         "ru" : {
@@ -46410,7 +46410,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Instalează %@…"
+            "value" : "Instalați %@…"
           }
         },
         "ru" : {
@@ -46612,7 +46612,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Instalezi Archiviste %@?"
+            "value" : "Instalați Archiviste %@?"
           }
         },
         "ru" : {
@@ -46814,7 +46814,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Instalează Archiviste %@…"
+            "value" : "Instalați Archiviste %@…"
           }
         },
         "ru" : {
@@ -48500,7 +48500,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لم تتم إضافة التصنيف في Mail: %@"
+            "value" : "لم تتم إضافة التصنيف في البريد: %@"
           }
         },
         "ca" : {
@@ -48548,13 +48548,13 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "התווית לא נוספה ב-Mail: %@"
+            "value" : "התווית לא נוספה ב״דואר״: %@"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mail में लेबल नहीं जोड़ा गया: %@"
+            "value" : "मेल में लेबल नहीं जोड़ा गया: %@"
           }
         },
         "hr" : {
@@ -48584,7 +48584,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mail でラベルを追加できませんでした：%@"
+            "value" : "“メール”でラベルを追加できませんでした：%@"
           }
         },
         "ko" : {
@@ -48614,7 +48614,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nie dodano etykiety w Mail: %@"
+            "value" : "Nie dodano etykiety w aplikacji Poczta: %@"
           }
         },
         "pt-BR" : {
@@ -48638,7 +48638,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ярлык не добавлен в Mail: %@"
+            "value" : "Ярлык не добавлен в Почте: %@"
           }
         },
         "sk" : {
@@ -48656,7 +48656,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ไม่ได้เพิ่มป้ายกำกับใน Mail: %@"
+            "value" : "ไม่ได้เพิ่มป้ายกำกับในเมล: %@"
           }
         },
         "tr" : {
@@ -48668,7 +48668,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Мітку не додано в Mail: %@"
+            "value" : "Мітку не додано в Пошті: %@"
           }
         },
         "vi" : {
@@ -49238,7 +49238,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lasă fișierul unde este"
+            "value" : "Lăsați fișierul unde este"
           }
         },
         "ru" : {
@@ -49440,7 +49440,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lasă acest fișier așa cum este"
+            "value" : "Lăsați acest fișier așa cum este"
           }
         },
         "ru" : {
@@ -49914,7 +49914,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mail"
+            "value" : "البريد"
           }
         },
         "ca" : {
@@ -49962,13 +49962,13 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mail"
+            "value" : "דואר"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mail"
+            "value" : "मेल"
           }
         },
         "hr" : {
@@ -49998,7 +49998,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mail"
+            "value" : "メール"
           }
         },
         "ko" : {
@@ -50028,7 +50028,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mail"
+            "value" : "Poczta"
           }
         },
         "pt-BR" : {
@@ -50052,7 +50052,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mail"
+            "value" : "Почта"
           }
         },
         "sk" : {
@@ -50070,7 +50070,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mail"
+            "value" : "เมล"
           }
         },
         "tr" : {
@@ -50082,7 +50082,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mail"
+            "value" : "Пошта"
           }
         },
         "vi" : {
@@ -50248,7 +50248,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Transformă-l în biblioraft"
+            "value" : "Transformați-l în biblioraft"
           }
         },
         "ru" : {
@@ -50450,7 +50450,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pictogramă în bara de meniuri"
+            "value" : "Pictogramă în bara de meniu"
           }
         },
         "ru" : {
@@ -50462,7 +50462,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ikona v lište menu"
+            "value" : "Ikona v lište"
           }
         },
         "sv" : {
@@ -51258,7 +51258,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mută"
+            "value" : "Mutați"
           }
         },
         "ru" : {
@@ -51460,7 +51460,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mută în jos"
+            "value" : "Mutați în jos"
           }
         },
         "ru" : {
@@ -51584,7 +51584,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "इतने समय बाद दूसरी फ़ाइलें ट्रैश में ले जाएँ"
+            "value" : "इतने समय बाद दूसरी फ़ाइलें रद्दी में ले जाएँ"
           }
         },
         "hr" : {
@@ -51626,7 +51626,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alihkan fail lain ke Tong Sampah selepas"
+            "value" : "Alihkan fail lain ke Sampah selepas"
           }
         },
         "nb" : {
@@ -51662,7 +51662,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mută în Coș celelalte fișiere după"
+            "value" : "Mutați în Coș celelalte fișiere după"
           }
         },
         "ru" : {
@@ -51864,7 +51864,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mută în %@"
+            "value" : "Mutați în %@"
           }
         },
         "ru" : {
@@ -52066,7 +52066,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mută în sus"
+            "value" : "Mutați în sus"
           }
         },
         "ru" : {
@@ -59612,7 +59612,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Doar mută în…"
+            "value" : "Doar mutați în…"
           }
         },
         "ru" : {
@@ -59814,7 +59814,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deschide"
+            "value" : "Deschideți"
           }
         },
         "ru" : {
@@ -60016,7 +60016,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deschide Archiviste"
+            "value" : "Deschideți Archiviste"
           }
         },
         "ru" : {
@@ -60086,7 +60086,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الفتح عند تسجيل الدخول"
+            "value" : "فتح عند الدخول"
           }
         },
         "ca" : {
@@ -60128,25 +60128,25 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avaa sisäänkirjautuessa"
+            "value" : "Avaa sisäänkirjauduttaessa"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "פתח בעת ההתחברות"
+            "value" : "פתיחה בעת ההתחברות"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "लॉगिन पर खोलें"
+            "value" : "लॉगइन पर खोलें"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otvori pri prijavi"
+            "value" : "Otvori kod prijave"
           }
         },
         "hu" : {
@@ -60158,7 +60158,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buka saat login"
+            "value" : "Buka saat masuk"
           }
         },
         "it" : {
@@ -60182,7 +60182,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buka semasa daftar masuk"
+            "value" : "Buka apabila log masuk"
           }
         },
         "nb" : {
@@ -60206,7 +60206,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir ao iniciar sessão"
+            "value" : "Abrir no início da sessão"
           }
         },
         "pt-PT" : {
@@ -60218,7 +60218,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deschide la autentificare"
+            "value" : "Deschideți la login"
           }
         },
         "ru" : {
@@ -60254,7 +60254,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Відкривати під час входу"
+            "value" : "Відкривати під час входу в систему"
           }
         },
         "vi" : {
@@ -60420,7 +60420,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deschide dosarul de configurare"
+            "value" : "Deschideți dosarul de configurare"
           }
         },
         "ru" : {
@@ -60490,7 +60490,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "فتح في Finder"
+            "value" : "فتح في فايندر"
           }
         },
         "ca" : {
@@ -60526,7 +60526,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir en Finder"
+            "value" : "Abrir en el Finder"
           }
         },
         "fi" : {
@@ -60622,7 +60622,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deschide în Finder"
+            "value" : "Deschideți în Finder"
           }
         },
         "ru" : {
@@ -60740,7 +60740,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "פתח את הגדרות"
+            "value" : "פתח את ההגדרות"
           }
         },
         "hi" : {
@@ -60824,7 +60824,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deschide Configurări"
+            "value" : "Deschideți Configurări"
           }
         },
         "ru" : {
@@ -61026,7 +61026,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deschide dosarul cu originale"
+            "value" : "Deschideți dosarul cu originale"
           }
         },
         "ru" : {
@@ -61228,7 +61228,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "sau lipește-le cu ⌘V"
+            "value" : "sau lipiți-le cu ⌘V"
           }
         },
         "ru" : {
@@ -62106,7 +62106,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "جزء من عنوان الصفحة أو الملف، مثل «من أين» في «إظهار المعلومات» في Finder. فارغ: أيًّا كان مصدره."
+            "value" : "جزء من عنوان الصفحة أو الملف، مثل «من أين» في «إحضار المعلومات» في فايندر. فارغ: أيًّا كان مصدره."
           }
         },
         "ca" : {
@@ -62142,7 +62142,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Una parte de la dirección de la página o del archivo, como la “Procedencia” en Obtener información de Finder. Vacío: venga de donde venga."
+            "value" : "Una parte de la dirección de la página o del archivo, como la “Procedencia” en Obtener información del Finder. Vacío: venga de donde venga."
           }
         },
         "fi" : {
@@ -62154,19 +62154,19 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "חלק מכתובת הדף או הקובץ, כמו “מאיפה” בחלון הצג מידע של Finder. ריק: לא משנה מאיפה הוא מגיע."
+            "value" : "חלק מכתובת הדף או הקובץ, כמו “מאיפה” בחלון הצגת פרטים של Finder. ריק: לא משנה מאיפה הוא מגיע."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "पेज या फ़ाइल के पते का हिस्सा, जैसे Finder की “जानकारी पाएँ” में “कहाँ से”। ख़ाली: कहीं से भी आए।"
+            "value" : "पेज या फ़ाइल के पते का हिस्सा, जैसे Finder की “जानकारी प्राप्त करें” में “कहाँ से”। ख़ाली: कहीं से भी आए।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dio adrese stranice ili datoteke, poput polja „Izvor“ u Finderovim Informacijama. Prazno: bez obzira odakle dolazi."
+            "value" : "Dio adrese stranice ili datoteke, poput polja „Izvor“ u prozoru Učitaj informacije u Finderu. Prazno: bez obzira odakle dolazi."
           }
         },
         "hu" : {
@@ -62220,7 +62220,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fragment adresu strony lub pliku, jak „Skąd” w oknie Pokaż info w Finderze. Puste: niezależnie od źródła."
+            "value" : "Fragment adresu strony lub pliku, jak „Skąd” w oknie Informacje w Finderze. Puste: niezależnie od źródła."
           }
         },
         "pt-BR" : {
@@ -62238,7 +62238,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O parte din adresa paginii sau a fișierului, ca „De unde” din fereastra Obține informații a Finderului. Gol: indiferent de unde provine."
+            "value" : "O parte din adresa paginii sau a fișierului, ca „De unde” din fereastra Obțineți informații a Finderului. Gol: indiferent de unde provine."
           }
         },
         "ru" : {
@@ -62262,19 +62262,19 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ส่วนหนึ่งของที่อยู่หน้าเว็บหรือไฟล์ เช่น “ที่มา” ในหน้าต่างขอข้อมูลของ Finder ว่าง: มาจากที่ใดก็ได้"
+            "value" : "ส่วนหนึ่งของที่อยู่หน้าเว็บหรือไฟล์ เช่น “ที่มา” ในหน้าต่างขอรายละเอียดของ Finder ว่าง: มาจากที่ใดก็ได้"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sayfa veya dosya adresinin bir parçası; Finder’ın Bilgi Al penceresindeki “Nereden” gibi. Boş: nereden gelirse gelsin."
+            "value" : "Sayfa veya dosya adresinin bir parçası; Finder’ın Bilgi Ver penceresindeki “Nereden” gibi. Boş: nereden gelirse gelsin."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Частина адреси сторінки або файлу, як поле «Звідки» у вікні «Інформація» Finder. Порожньо: звідки завгодно."
+            "value" : "Частина адреси сторінки або файлу, як поле «Звідки» у вікні «Досьє» Finder. Порожньо: звідки завгодно."
           }
         },
         "vi" : {
@@ -62362,7 +62362,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "रोकें"
+            "value" : "पॉज़ करें"
           }
         },
         "hr" : {
@@ -62440,7 +62440,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pune pe pauză"
+            "value" : "Puneți pe pauză"
           }
         },
         "ru" : {
@@ -62564,7 +62564,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "रोकें: ड्रॉप की गई या आने वाली फ़ाइलें प्रतीक्षा करती हैं, किसी का नाम नहीं बदलता (⌥⌘P)"
+            "value" : "पॉज़ करें: ड्रॉप की गई या आने वाली फ़ाइलें प्रतीक्षा करती हैं, किसी का नाम नहीं बदलता (⌥⌘P)"
           }
         },
         "hr" : {
@@ -62642,7 +62642,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pune pe pauză: fișierele trase sau sosite așteaptă, nimic nu este redenumit (⌥⌘P)"
+            "value" : "Puneți pe pauză: fișierele trase sau sosite așteaptă, nimic nu este redenumit (⌥⌘P)"
           }
         },
         "ru" : {
@@ -63248,7 +63248,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "În pauză, reia"
+            "value" : "În pauză, reluați"
           }
         },
         "ru" : {
@@ -63854,7 +63854,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prefixează cu data documentului (YYYY-MM-DD - …)"
+            "value" : "Prefixați cu data documentului (YYYY-MM-DD - …)"
           }
         },
         "ru" : {
@@ -64744,7 +64744,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "النظرة السريعة (مفتاح المسافة)"
+            "value" : "معاينة سريعة (مفتاح المسافة)"
           }
         },
         "ca" : {
@@ -64762,7 +64762,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kig (mellemrum)"
+            "value" : "Vis (mellemrum)"
           }
         },
         "de" : {
@@ -64798,7 +64798,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "क्विक लुक (स्पेस)"
+            "value" : "झलक देखें (स्पेस)"
           }
         },
         "hr" : {
@@ -64840,7 +64840,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lihat Sepintas (Ruang)"
+            "value" : "Lihat Cepat (Ruang)"
           }
         },
         "nb" : {
@@ -64894,19 +64894,19 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Snabbtitt (mellanslag)"
+            "value" : "Överblick (mellanslag)"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ดูด่วน (สเปซบาร์)"
+            "value" : "ดูแบบรวดเร็ว (สเปซบาร์)"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hızlı Bakış (Boşluk)"
+            "value" : "Göz At (Boşluk)"
           }
         },
         "uk" : {
@@ -64994,7 +64994,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "צא"
+            "value" : "סיום"
           }
         },
         "hi" : {
@@ -65006,7 +65006,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Izađi"
+            "value" : "Zatvori"
           }
         },
         "hu" : {
@@ -65078,7 +65078,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ieși"
+            "value" : "Închideți aplicația"
           }
         },
         "ru" : {
@@ -65114,7 +65114,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вийти"
+            "value" : "Завершити"
           }
         },
         "vi" : {
@@ -65196,7 +65196,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "צא מ-Archiviste"
+            "value" : "סיום Archiviste"
           }
         },
         "hi" : {
@@ -65208,7 +65208,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Izađi iz aplikacije Archiviste"
+            "value" : "Zatvori Archiviste"
           }
         },
         "hu" : {
@@ -65280,7 +65280,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ieși din Archiviste"
+            "value" : "Închideți Archiviste"
           }
         },
         "ru" : {
@@ -65316,7 +65316,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вийти з Archiviste"
+            "value" : "Завершити Archiviste"
           }
         },
         "vi" : {
@@ -65398,7 +65398,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "לצאת מ-Archiviste?"
+            "value" : "לסיים את Archiviste?"
           }
         },
         "hi" : {
@@ -65410,7 +65410,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Izaći iz aplikacije Archiviste?"
+            "value" : "Zatvoriti Archiviste?"
           }
         },
         "hu" : {
@@ -65482,7 +65482,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ieși din Archiviste?"
+            "value" : "Închideți Archiviste?"
           }
         },
         "ru" : {
@@ -65518,7 +65518,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вийти з Archiviste?"
+            "value" : "Завершити Archiviste?"
           }
         },
         "vi" : {
@@ -67348,7 +67348,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elimină"
+            "value" : "Eliminați"
           }
         },
         "ru" : {
@@ -67550,7 +67550,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elimină %@"
+            "value" : "Eliminați %@"
           }
         },
         "ru" : {
@@ -67752,7 +67752,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elimină acest biblioraft (fișierele sale rămân unde sunt)"
+            "value" : "Eliminați acest biblioraft (fișierele sale rămân unde sunt)"
           }
         },
         "ru" : {
@@ -67954,7 +67954,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elimină „%@”"
+            "value" : "Eliminați „%@”"
           }
         },
         "ru" : {
@@ -68156,7 +68156,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Redenumește"
+            "value" : "Redenumiți"
           }
         },
         "ru" : {
@@ -68358,7 +68358,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Redenumește ca"
+            "value" : "Redenumiți ca"
           }
         },
         "ru" : {
@@ -68560,7 +68560,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Redenumește PDF-urile, scanările și imaginile tale după conținutul lor, în întregime pe Mac."
+            "value" : "Redenumește PDF-urile, scanările și imaginile dvs. după conținutul lor, în întregime pe Mac."
           }
         },
         "ru" : {
@@ -68964,7 +68964,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Raportează o problemă…"
+            "value" : "Raportați o problemă…"
           }
         },
         "ru" : {
@@ -69166,7 +69166,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Restaurează numele și dosarul original"
+            "value" : "Restaurați numele și dosarul original"
           }
         },
         "ru" : {
@@ -69368,7 +69368,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reia"
+            "value" : "Reluați"
           }
         },
         "ru" : {
@@ -69570,7 +69570,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reia: redenumește și clasează fișierele în așteptare (⌥⌘P)"
+            "value" : "Reluați: fișierele în așteptare sunt redenumite și clasate (⌥⌘P)"
           }
         },
         "ru" : {
@@ -69646,7 +69646,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إظهار في Finder"
+            "value" : "إظهار في فايندر"
           }
         },
         "ca" : {
@@ -69682,7 +69682,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostrar en Finder"
+            "value" : "Mostrar en el Finder"
           }
         },
         "fi" : {
@@ -69778,7 +69778,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Afișează în Finder"
+            "value" : "Afișați în Finder"
           }
         },
         "ru" : {
@@ -69980,7 +69980,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Revino la config.json"
+            "value" : "Reveniți la config.json"
           }
         },
         "ru" : {
@@ -72216,7 +72216,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aplică regulile fișierelor aflate deja în dosarele supravegheate, cu o previzualizare înainte de clasare (⇧⌘R)"
+            "value" : "Aplicați regulile fișierelor aflate deja în dosarele supravegheate, cu o previzualizare înainte de clasare (⇧⌘R)"
           }
         },
         "ru" : {
@@ -72418,7 +72418,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salvează ca PDF e-mailurile fără atașament PDF"
+            "value" : "Salvați ca PDF e-mailurile fără atașament PDF"
           }
         },
         "ru" : {
@@ -72620,7 +72620,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vezi noutățile"
+            "value" : "Vedeți noutățile"
           }
         },
         "ru" : {
@@ -73226,7 +73226,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Partajează…"
+            "value" : "Partajați…"
           }
         },
         "ru" : {
@@ -73428,7 +73428,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Afișează copiile de rezervă"
+            "value" : "Afișați copiile de rezervă"
           }
         },
         "ru" : {
@@ -73498,7 +73498,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إظهار المجلد في Finder"
+            "value" : "إظهار المجلد في فايندر"
           }
         },
         "ca" : {
@@ -73534,7 +73534,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostrar carpeta en Finder"
+            "value" : "Mostrar carpeta en el Finder"
           }
         },
         "fi" : {
@@ -73630,7 +73630,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Afișează dosarul în Finder"
+            "value" : "Afișați dosarul în Finder"
           }
         },
         "ru" : {
@@ -73700,7 +73700,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إظهار في Finder"
+            "value" : "إظهار في فايندر"
           }
         },
         "ca" : {
@@ -73736,7 +73736,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostrar en Finder"
+            "value" : "Mostrar en el Finder"
           }
         },
         "fi" : {
@@ -73832,7 +73832,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Afișează în Finder"
+            "value" : "Afișați în Finder"
           }
         },
         "ru" : {
@@ -74034,7 +74034,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Afișează testerul"
+            "value" : "Afișați testerul"
           }
         },
         "ru" : {
@@ -74104,7 +74104,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إظهار الملف في Finder"
+            "value" : "إظهار الملف في فايندر"
           }
         },
         "ca" : {
@@ -74140,7 +74140,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostrar el archivo en Finder"
+            "value" : "Mostrar el archivo en el Finder"
           }
         },
         "fi" : {
@@ -74236,7 +74236,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Afișează fișierul în Finder"
+            "value" : "Afișați fișierul în Finder"
           }
         },
         "ru" : {
@@ -74438,7 +74438,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Afișează această regulă"
+            "value" : "Afișați această regulă"
           }
         },
         "ru" : {
@@ -74842,7 +74842,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omite"
+            "value" : "Omiteți"
           }
         },
         "ru" : {
@@ -75246,7 +75246,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sortează"
+            "value" : "Sortați"
           }
         },
         "ru" : {
@@ -75448,7 +75448,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sortează după"
+            "value" : "Sortați după"
           }
         },
         "ru" : {
@@ -75854,7 +75854,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sortează lista: regulile se aplică în continuare în ordinea priorității"
+            "value" : "Sortați lista: regulile se aplică în continuare în ordinea priorității"
           }
         },
         "ru" : {
@@ -76864,7 +76864,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O iei de la capăt cu cuvinte?"
+            "value" : "O luați de la capăt cu cuvinte?"
           }
         },
         "ru" : {
@@ -77470,7 +77470,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oprește"
+            "value" : "Opriți"
           }
         },
         "ru" : {
@@ -77672,7 +77672,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nu mai supraveghea acest dosar (fișierele sale rămân unde sunt)"
+            "value" : "Nu mai supravegheați acest dosar (fișierele sale rămân unde sunt)"
           }
         },
         "ru" : {
@@ -78158,7 +78158,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Označit pojmenované soubory štítkem s typem dokumentu (Facture, Relevé de compte…)"
+            "value" : "Označit pojmenované soubory značkou s typem dokumentu (Facture, Relevé de compte…)"
           }
         },
         "da" : {
@@ -78206,7 +78206,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Označi imenovane datoteke vrstom dokumenta (Facture, Relevé de compte…)"
+            "value" : "Označi imenovane datoteke tagom vrste dokumenta (Facture, Relevé de compte…)"
           }
         },
         "hu" : {
@@ -78278,7 +78278,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Etichetează fișierele numite cu tipul documentului (Facture, Relevé de compte…)"
+            "value" : "Etichetați fișierele numite cu tipul documentului (Facture, Relevé de compte…)"
           }
         },
         "ru" : {
@@ -78290,7 +78290,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Označiť pomenované súbory štítkom podľa typu dokumentu (Facture, Relevé de compte…)"
+            "value" : "Označiť pomenované súbory značkou podľa typu dokumentu (Facture, Relevé de compte…)"
           }
         },
         "sv" : {
@@ -78480,7 +78480,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Testează"
+            "value" : "Testați"
           }
         },
         "ru" : {
@@ -78682,7 +78682,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Testează un fișier cu regulile…"
+            "value" : "Testați un fișier cu regulile…"
           }
         },
         "ru" : {
@@ -78884,7 +78884,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Testează un fișier…"
+            "value" : "Testați un fișier…"
           }
         },
         "ru" : {
@@ -79086,7 +79086,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Testează regulile pe un fișier (⌥⌘T): trage-l oriunde în fereastră"
+            "value" : "Testați regulile pe un fișier (⌥⌘T): trageți-l oriunde în fereastră"
           }
         },
         "ru" : {
@@ -80612,7 +80612,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tiedostot pysyvät paikallaan uusilla nimillään, ja niiden alkuperäiset varmuuskopioissa. Vain mahdollisuus kumota ne täältä poistuu."
+            "value" : "Tiedostot pysyvät paikallaan uusilla nimillään, ja niiden alkuperäiset varmuuskopioissa. Vain mahdollisuus perua ne täältä poistuu."
           }
         },
         "he" : {
@@ -83530,7 +83530,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aceste e-mailuri primesc eticheta „%@”: factura trebuie descărcată de pe site-ul expeditorului. Le găsești în Gmail sub această etichetă."
+            "value" : "Aceste e-mailuri primesc eticheta „%@”: factura trebuie descărcată de pe site-ul expeditorului. Le găsiți în Gmail sub această etichetă."
           }
         },
         "ru" : {
@@ -84136,7 +84136,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Această regulă încă clasează singură într-un subdosar lunar (format vechi). Alege o sortare pentru dosar ca să o înlocuiești."
+            "value" : "Această regulă încă clasează singură într-un subdosar lunar (format vechi). Alegeți o sortare pentru dosar ca să o înlocuiți."
           }
         },
         "ru" : {
@@ -84338,7 +84338,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Această regulă încă clasează singură într-un subdosar anual (format vechi). Alege o sortare pentru dosar ca să o înlocuiești."
+            "value" : "Această regulă încă clasează singură într-un subdosar anual (format vechi). Alegeți o sortare pentru dosar ca să o înlocuiți."
           }
         },
         "ru" : {
@@ -84540,7 +84540,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ordonează acum"
+            "value" : "Ordonați acum"
           }
         },
         "ru" : {
@@ -85056,7 +85056,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kumoa uudelleennimeäminen"
+            "value" : "Peru uudelleennimeäminen"
           }
         },
         "he" : {
@@ -85146,7 +85146,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anulează redenumirea"
+            "value" : "Infirmați redenumirea"
           }
         },
         "ru" : {
@@ -85282,7 +85282,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kumoa nämä %lld uudelleennimeämistä"
+            "value" : "Peru nämä %lld uudelleennimeämistä"
           }
         },
         "he" : {
@@ -85417,19 +85417,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Anulează această %lld redenumire"
+                  "value" : "Infirmați această %lld redenumire"
                 }
               },
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Anulează aceste %lld redenumiri"
+                  "value" : "Infirmați aceste %lld redenumiri"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Anulează aceste %lld de redenumiri"
+                  "value" : "Infirmați aceste %lld de redenumiri"
                 }
               }
             }
@@ -85599,7 +85599,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kumoa"
+            "value" : "Peru"
           }
         },
         "he" : {
@@ -85689,7 +85689,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anulează"
+            "value" : "Infirmați"
           }
         },
         "ru" : {
@@ -85801,7 +85801,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "kumottu"
+            "value" : "peruttu"
           }
         },
         "he" : {
@@ -87779,7 +87779,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "قيد الانتظار: Mail غير مفتوح."
+            "value" : "قيد الانتظار: البريد غير مفتوح."
           }
         },
         "ca" : {
@@ -87827,13 +87827,13 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ממתין: Mail אינו פתוח."
+            "value" : "ממתין: ״דואר״ אינו פתוח."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "प्रतीक्षा में: Mail खुला नहीं है।"
+            "value" : "प्रतीक्षा में: मेल खुला नहीं है।"
           }
         },
         "hr" : {
@@ -87863,7 +87863,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "待機中：Mail が開いていません。"
+            "value" : "待機中：“メール”が開いていません。"
           }
         },
         "ko" : {
@@ -87893,7 +87893,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oczekiwanie: Mail nie jest otwarty."
+            "value" : "Oczekiwanie: aplikacja Poczta nie jest otwarta."
           }
         },
         "pt-BR" : {
@@ -87917,7 +87917,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ожидание: Mail не открыт."
+            "value" : "Ожидание: Почта не открыта."
           }
         },
         "sk" : {
@@ -87935,7 +87935,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "กำลังรอ: Mail ไม่ได้เปิดอยู่"
+            "value" : "กำลังรอ: เมลไม่ได้เปิดอยู่"
           }
         },
         "tr" : {
@@ -87947,7 +87947,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Очікування: Mail не відкрито."
+            "value" : "Очікування: Пошту не відкрито."
           }
         },
         "vi" : {
@@ -88517,7 +88517,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Supravegheat: dezactivează pentru a pune pe pauză doar acest dosar"
+            "value" : "Supravegheat: dezactivați pentru a pune pe pauză doar acest dosar"
           }
         },
         "ru" : {
@@ -89193,7 +89193,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "بدون أيقونة، يعمل Archiviste في الخلفية: افتحه مجددًا من Finder أو Spotlight أو Raycast لاستعادة هذه النافذة."
+            "value" : "بدون أيقونة، يعمل Archiviste في الخلفية: افتحه مجددًا من فايندر أو الباحث أو Raycast لاستعادة هذه النافذة."
           }
         },
         "ca" : {
@@ -89229,7 +89229,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sin icono, Archiviste funciona en segundo plano: vuelve a abrirlo desde Finder, Spotlight o Raycast para recuperar esta ventana."
+            "value" : "Sin icono, Archiviste funciona en segundo plano: vuelve a abrirlo desde el Finder, Spotlight o Raycast para recuperar esta ventana."
           }
         },
         "fi" : {
@@ -89325,7 +89325,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fără pictogramă, Archiviste lucrează în fundal: redeschide-l din Finder, Spotlight sau Raycast ca să recuperezi această fereastră."
+            "value" : "Fără pictogramă, Archiviste lucrează în fundal: redeschideți-l din Finder, Spotlight sau Raycast ca să recuperați această fereastră."
           }
         },
         "ru" : {
@@ -89407,7 +89407,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "S volbou „Pouze pravidla“ si to, co žádné pravidlo nezachytí, ponechá název: vhodné pro Stažené soubory nebo Plochu, plné souborů, které se mají nechat beze změny."
+            "value" : "S volbou „Pouze pravidla“ si to, co žádné pravidlo nezachytí, ponechá název: vhodné pro Stahování nebo Plochu, plné souborů, které se mají nechat beze změny."
           }
         },
         "da" : {
@@ -89443,7 +89443,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "עם “כללים בלבד”, מה שאף כלל לא תופס שומר על שמו: עבור הורדות או שולחן העבודה, שמלאים בקבצים שיש להשאיר כמו שהם."
+            "value" : "עם “כללים בלבד”, מה שאף כלל לא תופס שומר על שמו: עבור הורדות או המכתבה, שמלאים בקבצים שיש להשאיר כמו שהם."
           }
         },
         "hi" : {
@@ -89509,7 +89509,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "W trybie „Tylko reguły” to, czego nie obejmie żadna reguła, zachowuje swoją nazwę: dla folderów Pobrane lub Biurko, pełnych plików, które mają pozostać bez zmian."
+            "value" : "W trybie „Tylko reguły” to, czego nie obejmie żadna reguła, zachowuje swoją nazwę: dla folderów Pobrane rzeczy lub Biurko, pełnych plików, które mają pozostać bez zmian."
           }
         },
         "pt-BR" : {
@@ -89527,7 +89527,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cu „Doar reguli”, ce nu preia nicio regulă își păstrează numele: pentru Descărcări sau Birou, pline de fișiere de lăsat așa cum sunt."
+            "value" : "Cu „Doar reguli”, ce nu preia nicio regulă își păstrează numele: pentru Descărcări sau Desktop, pline de fișiere de lăsat așa cum sunt."
           }
         },
         "ru" : {
@@ -89563,7 +89563,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "У режимі «Лише правила» те, що не підійшло жодному правилу, зберігає свою назву: для папок «Завантаження» чи «Робочий стіл», де повно файлів, які треба залишити як є."
+            "value" : "У режимі «Лише правила» те, що не підійшло жодному правилу, зберігає свою назву: для папок «Викачане» чи «Робочий стіл», де повно файлів, які треба залишити як є."
           }
         },
         "vi" : {
@@ -90133,7 +90133,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tu și companiile tale, separate prin virgule. Pe documentele tale ești destinatarul: aceste nume nu sunt considerate niciodată emitent."
+            "value" : "Dumneavoastră și companiile dvs., separate prin virgule. Pe documentele dvs. sunteți destinatarul: aceste nume nu sunt considerate niciodată emitent."
           }
         },
         "ru" : {
@@ -90203,7 +90203,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تعيّن فلاتر Gmail التصنيفات؛ يقرأ Archiviste رسائلها في Apple Mail، حيث يكون كل تصنيف مجلدًا في الحساب. تذهب ملفات PDF المرفقة إلى المجلد المختار، وتُسمّى مثل الملفات الأخرى (أو وفق قواعدك إذا كان ذلك المجلد مراقَبًا). ثم تحصل الرسالة على التصنيف «%@» ولا تُقرأ مجددًا، على أي Mac. لا تُقرأ إلا الرسائل المستلمة منذ التاريخ المعروض."
+            "value" : "تعيّن فلاتر Gmail التصنيفات؛ يقرأ Archiviste رسائلها في بريد Apple، حيث يكون كل تصنيف مجلدًا في الحساب. تذهب ملفات PDF المرفقة إلى المجلد المختار، وتُسمّى مثل الملفات الأخرى (أو وفق قواعدك إذا كان ذلك المجلد مراقَبًا). ثم تحصل الرسالة على التصنيف «%@» ولا تُقرأ مجددًا، على أي Mac. لا تُقرأ إلا الرسائل المستلمة منذ التاريخ المعروض."
           }
         },
         "ca" : {
@@ -90251,7 +90251,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "המסננים שלך ב-Gmail קובעים את התוויות; Archiviste קורא את ההודעות שלהן ב-Apple Mail, שבו כל תווית היא תיקייה של החשבון. קובצי PDF מצורפים עוברים לתיקייה שנבחרה, ומקבלים שם כמו קבצים אחרים (או לפי הכללים שלך אם התיקייה הזו במעקב). לאחר מכן ההודעה מקבלת את התווית “%@” ואינה נקראת שוב, בשום Mac. נקראות רק הודעות שהתקבלו מאז התאריך המוצג."
+            "value" : "המסננים שלך ב-Gmail קובעים את התוויות; Archiviste קורא את ההודעות שלהן ב״דואר״ של Apple, שבו כל תווית היא תיקייה של החשבון. קובצי PDF מצורפים עוברים לתיקייה שנבחרה, ומקבלים שם כמו קבצים אחרים (או לפי הכללים שלך אם התיקייה הזו במעקב). לאחר מכן ההודעה מקבלת את התווית “%@” ואינה נקראת שוב, בשום Mac. נקראות רק הודעות שהתקבלו מאז התאריך המוצג."
           }
         },
         "hi" : {
@@ -90317,7 +90317,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Twoje filtry Gmail ustawiają etykiety; Archiviste odczytuje ich maile w Apple Mail, gdzie każda etykieta jest folderem konta. Załączone PDF-y trafiają do wybranego folderu i otrzymują nazwy jak inne pliki (lub według Twoich reguł, jeśli ten folder jest obserwowany). Następnie mail otrzymuje etykietę „%@” i nie jest ponownie odczytywany na żadnym Macu. Odczytywane są tylko maile otrzymane od wskazanej daty."
+            "value" : "Twoje filtry Gmail ustawiają etykiety; Archiviste odczytuje ich maile w aplikacji Poczta Apple, gdzie każda etykieta jest folderem konta. Załączone PDF-y trafiają do wybranego folderu i otrzymują nazwy jak inne pliki (lub według Twoich reguł, jeśli ten folder jest obserwowany). Następnie mail otrzymuje etykietę „%@” i nie jest ponownie odczytywany na żadnym Macu. Odczytywane są tylko maile otrzymane od wskazanej daty."
           }
         },
         "pt-BR" : {
@@ -90335,13 +90335,13 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Filtrele tale Gmail aplică etichetele; Archiviste citește e-mailurile acestora în Apple Mail, unde fiecare etichetă este un dosar al contului. PDF-urile atașate ajung în dosarul ales, numite ca celelalte fișiere (sau de regulile tale, dacă acel dosar este supravegheat). E-mailul primește apoi eticheta „%@” și nu mai este citit din nou, pe niciun Mac. Sunt citite doar e-mailurile primite de la data afișată."
+            "value" : "Filtrele dvs. Gmail aplică etichetele; Archiviste citește e-mailurile acestora în Apple Mail, unde fiecare etichetă este un dosar al contului. PDF-urile atașate ajung în dosarul ales, numite ca celelalte fișiere (sau de regulile dvs., dacă acel dosar este supravegheat). E-mailul primește apoi eticheta „%@” și nu mai este citit din nou, pe niciun Mac. Sunt citite doar e-mailurile primite de la data afișată."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ярлыки назначают Ваши фильтры Gmail; Archiviste читает их письма в Apple Mail, где каждый ярлык — это папка учетной записи. Вложенные PDF попадают в выбранную папку и называются как другие файлы (или по Вашим правилам, если эта папка отслеживается). Затем письмо получает ярлык «%@» и больше не читается ни на одном Mac. Читаются только письма, полученные после указанной даты."
+            "value" : "Ярлыки назначают Ваши фильтры Gmail; Archiviste читает их письма в Почте Apple, где каждый ярлык — это папка учетной записи. Вложенные PDF попадают в выбранную папку и называются как другие файлы (или по Вашим правилам, если эта папка отслеживается). Затем письмо получает ярлык «%@» и больше не читается ни на одном Mac. Читаются только письма, полученные после указанной даты."
           }
         },
         "sk" : {
@@ -90359,7 +90359,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ตัวกรองของ Gmail เป็นผู้ใส่ป้ายกำกับ Archiviste อ่านเมลเหล่านั้นใน Apple Mail ซึ่งแต่ละป้ายกำกับเป็นโฟลเดอร์หนึ่งของบัญชี PDF ที่แนบมาจะไปยังโฟลเดอร์ที่เลือก และตั้งชื่อเหมือนไฟล์อื่น (หรือตามกฎของคุณหากโฟลเดอร์นั้นถูกเฝ้าดู) จากนั้นเมลจะได้รับป้ายกำกับ “%@” และจะไม่ถูกอ่านอีกบน Mac เครื่องใด จะอ่านเฉพาะเมลที่ได้รับตั้งแต่วันที่ที่แสดง"
+            "value" : "ตัวกรองของ Gmail เป็นผู้ใส่ป้ายกำกับ Archiviste อ่านเมลเหล่านั้นในเมลของ Apple ซึ่งแต่ละป้ายกำกับเป็นโฟลเดอร์หนึ่งของบัญชี PDF ที่แนบมาจะไปยังโฟลเดอร์ที่เลือก และตั้งชื่อเหมือนไฟล์อื่น (หรือตามกฎของคุณหากโฟลเดอร์นั้นถูกเฝ้าดู) จากนั้นเมลจะได้รับป้ายกำกับ “%@” และจะไม่ถูกอ่านอีกบน Mac เครื่องใด จะอ่านเฉพาะเมลที่ได้รับตั้งแต่วันที่ที่แสดง"
           }
         },
         "tr" : {
@@ -90371,7 +90371,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Мітки призначають ваші фільтри Gmail; Archiviste читає їхні листи в Apple Mail, де кожна мітка — це папка облікового запису. Вкладені PDF потрапляють до вибраної папки й називаються як інші файли (або за вашими правилами, якщо ця папка відстежується). Потім лист отримує мітку «%@» і більше не читається на жодному Mac. Читаються лише листи, отримані після вказаної дати."
+            "value" : "Мітки призначають ваші фільтри Gmail; Archiviste читає їхні листи в Пошті Apple, де кожна мітка — це папка облікового запису. Вкладені PDF потрапляють до вибраної папки й називаються як інші файли (або за вашими правилами, якщо ця папка відстежується). Потім лист отримує мітку «%@» і більше не читається на жодному Mac. Читаються лише листи, отримані після вказаної дати."
           }
         },
         "vi" : {
@@ -90649,7 +90649,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "”%@” ei ole enää paikallaan: siirretty tai poistettu sen jälkeen, mitään ei kumottu"
+            "value" : "”%@” ei ole enää paikallaan: siirretty tai poistettu sen jälkeen, mitään ei peruttu"
           }
         },
         "he" : {
@@ -90851,7 +90851,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "”%@” on nyt eri tiedosto: mitään ei kumottu"
+            "value" : "”%@” on nyt eri tiedosto: mitään ei peruttu"
           }
         },
         "he" : {

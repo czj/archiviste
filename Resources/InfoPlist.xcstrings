@@ -20,7 +20,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يقرأ Archiviste رسائل تصنيفات Gmail في Mail لترتيب ملفات PDF الخاصة بها، ويضع عليها تصنيفًا بعد الانتهاء."
+            "value" : "يقرأ Archiviste رسائل تصنيفات Gmail في البريد لترتيب ملفات PDF الخاصة بها، ويضع عليها تصنيفًا بعد الانتهاء."
           }
         },
         "ca" : {
@@ -68,13 +68,13 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste קורא את ההודעות של תוויות Gmail שלך ב-Mail כדי לתייק את קובצי ה-PDF שלהן, ומסמן אותן בתווית בסיום."
+            "value" : "Archiviste קורא את ההודעות של תוויות Gmail שלך ב״דואר״ כדי לתייק את קובצי ה-PDF שלהן, ומסמן אותן בתווית בסיום."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste आपके Gmail लेबल के मेल Mail में पढ़ता है ताकि उनके PDF फ़ाइल कर सके, और काम पूरा होने पर उन पर लेबल लगाता है।"
+            "value" : "Archiviste मेल में आपके Gmail लेबल वाले संदेश पढ़ता है ताकि उनके PDF फ़ाइल कर सके, और काम पूरा होने पर उन पर लेबल लगाता है।"
           }
         },
         "hr" : {
@@ -104,7 +104,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste は、Mail で Gmail ラベルのメールを読み取って PDF を整理し、処理が終わったメールにラベルを付けます。"
+            "value" : "Archiviste は、“メール”で Gmail ラベルのメールを読み取って PDF を整理し、処理が終わったメールにラベルを付けます。"
           }
         },
         "ko" : {
@@ -134,7 +134,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste odczytuje w Mail maile z Twoich etykiet Gmail, aby odłożyć ich PDF-y, i po przetworzeniu oznacza je etykietą."
+            "value" : "Archiviste odczytuje w aplikacji Poczta maile z Twoich etykiet Gmail, aby odłożyć ich PDF-y, i po przetworzeniu oznacza je etykietą."
           }
         },
         "pt-BR" : {
@@ -152,13 +152,13 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste citește în Mail e-mailurile din etichetele tale Gmail pentru a le clasa PDF-urile și le etichetează după procesare."
+            "value" : "Archiviste citește în Mail e-mailurile din etichetele dvs. Gmail pentru a le clasa PDF-urile și le etichetează după procesare."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste читает в Mail письма с Вашими ярлыками Gmail, чтобы разложить их PDF, и помечает их ярлыком после обработки."
+            "value" : "Archiviste читает в Почте письма с Вашими ярлыками Gmail, чтобы разложить их PDF, и помечает их ярлыком после обработки."
           }
         },
         "sk" : {
@@ -176,7 +176,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste อ่านเมลของป้ายกำกับ Gmail ของคุณใน Mail เพื่อจัดเก็บ PDF ของเมลเหล่านั้น และใส่ป้ายกำกับเมื่อจัดการเสร็จแล้ว"
+            "value" : "Archiviste อ่านข้อความของป้ายกำกับ Gmail ของคุณในเมล เพื่อจัดเก็บ PDF ของข้อความเหล่านั้น และใส่ป้ายกำกับเมื่อจัดการเสร็จแล้ว"
           }
         },
         "tr" : {
@@ -188,7 +188,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste читає в Mail листи з вашими мітками Gmail, щоб розкласти їхні PDF, і позначає їх міткою після обробки."
+            "value" : "Archiviste читає в Пошті листи з вашими мітками Gmail, щоб розкласти їхні PDF, і позначає їх міткою після обробки."
           }
         },
         "vi" : {
