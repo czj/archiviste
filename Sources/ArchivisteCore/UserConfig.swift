@@ -294,8 +294,11 @@ public struct UserConfig: Codable, Equatable, Sendable {
         try fm.createDirectory(at: backups, withIntermediateDirectories: true)
         let stamp = Backups.stamp(now, time: true)
         if !NSDictionary(dictionary: merged).isEqual(to: base) {
-            if fm.fileExists(atPath: url.path) {
-                try Data(contentsOf: url).write(to: backups.appendingPathComponent("config-\(stamp).json"), options: .atomic)
+            // Never over a copy made the same second by another process (the app and the
+            // command migrating at once): that one holds config.json from before the merge.
+            let copy = backups.appendingPathComponent("config-\(stamp).json")
+            if fm.fileExists(atPath: url.path), !fm.fileExists(atPath: copy.path) {
+                try Data(contentsOf: url).write(to: copy, options: .atomic)
             }
             try write(merged, to: url, backups: nil)
         }

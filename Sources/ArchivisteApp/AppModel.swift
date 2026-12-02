@@ -963,8 +963,12 @@ final class AppModel {
     private func saveConfig() {
         guard configError == nil else { return }
         do {
-            savedSettings = try settings.save(since: savedSettings)
-            if savedSettings != settings {
+            // The base stays what this window last agreed on, not the file: a second save before
+            // the reload below (several folders added at once) must not take the file's newer
+            // keys for changes made here.
+            let written = try settings.save(since: savedSettings)
+            savedSettings = settings
+            if written != settings {
                 DispatchQueue.main.async { [weak self] in self?.reloadConfig() }
             }
         } catch {

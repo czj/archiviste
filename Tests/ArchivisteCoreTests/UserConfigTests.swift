@@ -181,6 +181,27 @@ private func backups(_ dir: URL) -> [String] {
     #expect(try d.save(to: url, since: loaded) == saved)
 }
 
+/// The app saves again before reloading (several folders added at once): its base is then the
+/// settings it saved, still without the file's newer keys, which must survive the second save.
+@Test func `two saves before a reload keep a key changed in the file`() throws {
+    let dir = try tempDir()
+    defer { try? FileManager.default.removeItem(at: dir) }
+    let url = dir.appendingPathComponent("config.json")
+    try write(#"{"myNames": ["Alice"], "backupMaxAgeDays": 90}"#, url)
+    let loaded = try UserConfig.load(from: url)
+    try write(#"{"myNames": ["Alice", "Bob"], "backupMaxAgeDays": 90}"#, url)
+
+    var c = loaded
+    c.backupMaxAgeDays = 30
+    _ = try c.save(to: url, since: loaded)
+    let base = c  // what AppModel keeps as savedSettings
+    c.expireMaxAgeDays = 7
+    let saved = try c.save(to: url, since: base)
+    #expect(saved.myNames == ["Alice", "Bob"])
+    #expect(saved.backupMaxAgeDays == 30)
+    #expect(saved.expireMaxAgeDays == 7)
+}
+
 @Test func `a link to nothing: error, the link stays`() throws {
     let dir = try tempDir()
     defer { try? FileManager.default.removeItem(at: dir) }
