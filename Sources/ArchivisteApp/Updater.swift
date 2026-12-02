@@ -3,6 +3,7 @@ import ArchivisteCore
 import CryptoKit
 import OSLog
 import Security
+import UserNotifications
 
 /// Looks for a newer release on GitHub: one anonymous request, at launch and every 12 hours,
 /// unless turned off (Settings › General). Nothing about the user or their files is sent.
@@ -52,7 +53,9 @@ final class Updater {
         let prerelease: Bool
     }
 
-    func check() async {
+    /// `notify`: a notification the first time a version is found, for the automatic checks; a
+    /// check asked for (menus, Settings) answers on screen instead.
+    func check(notify: Bool = true) async {
         guard state != .checking, state != .installing else { return }
         state = .checking
         do {
@@ -72,6 +75,7 @@ final class Updater {
                Release.isNewer(version, than: Self.currentVersion) {
                 if state != .available(version) { log.info("Version \(version, privacy: .public) available") }
                 state = .available(version)
+                announce(version, notify: notify)
             } else {
                 state = .upToDate
             }
@@ -79,6 +83,32 @@ final class Updater {
             state = .failed
             log.error("Update check: \(error.localizedDescription, privacy: .public)")
         }
+    }
+
+    /// The last version announced, so each one is announced once (UserDefaults, per Mac).
+    private static let announcedKey = "announcedUpdate"
+
+    /// The checks are otherwise silent: a notification says a version is out, once per version,
+    /// with Install. A version seen on screen (a check asked for) counts as announced.
+    private func announce(_ version: String, notify: Bool) {
+        let defaults = UserDefaults.standard
+        guard defaults.string(forKey: Self.announcedKey) != version else { return }
+        defaults.set(version, forKey: Self.announcedKey)
+        guard notify, Bundle.main.bundleIdentifier != nil else { return }  // not from `swift run`
+        let content = UNMutableNotificationContent()
+        content.title = String(localized: "Archiviste \(version) is available")
+        content.body = String(localized: "Install it now, or later from the Archiviste menu.")
+        content.categoryIdentifier = Notifications.update
+        content.userInfo = [Notifications.version: version]
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "update-" + version, content: content, trigger: nil))
+    }
+
+    /// Install in the notification: the click is the confirmation. A version no newer than
+    /// this one (an old notification) is ignored.
+    func installNow(_ version: String) {
+        guard Release.isVersion(version), Release.isNewer(version, than: Self.currentVersion),
+              state != .installing else { return }
+        Task { await install(version) }
     }
 
     /// What the menus' update item says: the version found, or a check to run.
@@ -95,7 +125,7 @@ final class Updater {
     func checkFromMenu() {
         Task {
             while state == .checking { try? await Task.sleep(for: .milliseconds(200)) }
-            await check()
+            await check(notify: false)
             switch state {
             case .available(let version):
                 offerInstall(version)

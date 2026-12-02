@@ -117,7 +117,7 @@ struct GeneralPane: View {
                     default:
                         if model.updater.state == .upToDate { Text("Up to date").foregroundStyle(.secondary) }
                         if model.updater.state == .failed { Text("Check failed").foregroundStyle(.secondary) }
-                        Button("Find") { Task { await model.updater.check() } }
+                        Button("Check for Updates") { Task { await model.updater.check(notify: false) } }
                             .disabled(model.updater.state == .checking)
                     }
                 }
