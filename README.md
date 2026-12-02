@@ -337,7 +337,8 @@ and the install script refuse any other signature.
 
 **Test builds**: `scripts/build-app.sh` makes "Archiviste Dev" (`com.github.czj.archiviste.dev`),
 which installs beside Archiviste and never replaces it. It has its own permissions and
-preferences, keeps its settings and rules in `~/.config/archiviste-dev`, leaves
+preferences, keeps its settings and rules in `~/.config/archiviste-dev` and its backups in
+`~/Documents/Archiviste Dev/Originaux` by default, leaves
 `~/.local/bin/archiviste` alone and never updates itself. It is signed with the "Archiviste
 Dev" identity, a self-signed certificate kept in 1Password: `scripts/import-dev-identity.sh`
 puts it in the login keychain, once per Mac, so macOS keeps the test build's permissions from

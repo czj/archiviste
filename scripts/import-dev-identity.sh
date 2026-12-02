@@ -16,8 +16,9 @@ umask 077
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 op document get "$name signing identity" --out-file "$tmp/identity.pem" >/dev/null
-openssl x509 -in "$tmp/identity.pem" -out "$tmp/certificate.pem"
-openssl rsa -traditional -in "$tmp/identity.pem" -out "$tmp/key.pem" 2>/dev/null
+# macOS's own LibreSSL: it writes the key in the traditional format, the one security import reads.
+/usr/bin/openssl x509 -in "$tmp/identity.pem" -out "$tmp/certificate.pem"
+/usr/bin/openssl rsa -in "$tmp/identity.pem" -out "$tmp/key.pem"
 keychain=$(security default-keychain | tr -d ' "')
 security import "$tmp/certificate.pem" -k "$keychain" -t cert -f x509 >/dev/null
 security import "$tmp/key.pem" -k "$keychain" -t priv -f openssl -T /usr/bin/codesign >/dev/null

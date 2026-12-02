@@ -3,7 +3,7 @@
 #   scripts/build-app.sh [--no-install]
 #
 # Signing identity: ARCHIVISTE_SIGN_IDENTITY, by default "Archiviste Dev" (a self-signed
-# certificate of your own, see README › Development). A stable identity keeps the macOS
+# certificate kept in 1Password, see README › Building). A stable identity keeps the macOS
 # permissions (Automation of Mail) across builds; without one the app is signed ad hoc and
 # loses them.
 #   ARCHIVISTE_SIGN_KEYCHAIN        look for the identity in this keychain only (the release's own)
