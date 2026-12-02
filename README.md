@@ -62,7 +62,8 @@ Korean, Simplified and Traditional Chinese): it follows the system language (per
 in System Settings › General › Language & Region). File names stay in French.
 
 - Clicking the menu bar icon shows its menu: a new version to install first when there is
-  one, then open the window, tidy up now, pause, rules, settings, check for updates, quit.
+  one, then open the window, tidy up now, pause, rules, settings, about, check for updates,
+  help, quit.
   The Archiviste window has Activity (drop files, rename history with search, which you can
   clear), Rules, Folders (⌘1 to ⌘3). Preferences have their own Settings window (⌘,):
   General, Backups and Cleanup. With the window closed, the app stays in the menu bar.
