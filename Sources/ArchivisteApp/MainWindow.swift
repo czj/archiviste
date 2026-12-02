@@ -38,7 +38,7 @@ enum AppSection: String, CaseIterable, Identifiable {
 
 /// The work in one window: a sidebar of pages, the page on the right. Preferences are in
 /// their own Settings window (⌘,).
-/// The menu bar icon opens it, takes dropped files and has a short menu.
+/// The menu bar icon's menu opens it ("Open Archiviste"); files dropped on the icon land in it.
 struct MainWindow: View {
     @Environment(AppModel.self) private var model
 
