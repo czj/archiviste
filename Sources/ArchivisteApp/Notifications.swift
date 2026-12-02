@@ -2,8 +2,8 @@ import AppKit
 import UserNotifications
 
 /// The notifications for files renamed in watched folders: a click shows the file in the
-/// Finder, and Annuler puts its old name back without opening the app. Also the one for a new
-/// version (Updater): Installer installs it, a click checks again and offers the latest.
+/// Finder, and Undo puts its old name back without opening the app. Also the one for a new
+/// version (Updater): Install installs it, a click checks again and offers the latest.
 final class Notifications: NSObject, UNUserNotificationCenterDelegate {
     nonisolated static let renamed = "renamed"
     nonisolated static let entry = "entry"
@@ -23,14 +23,14 @@ final class Notifications: NSObject, UNUserNotificationCenterDelegate {
             UNNotificationCategory(
                 identifier: Self.renamed,
                 actions: [
-                    UNNotificationAction(identifier: Self.undoAction, title: String(localized: "undo-rename", defaultValue: "Annuler",
+                    UNNotificationAction(identifier: Self.undoAction, title: String(localized: "undo-rename", defaultValue: "Undo",
                                                                                          comment: "Undo a rename (not Cancel)")),
-                    UNNotificationAction(identifier: Self.revealAction, title: String(localized: "Afficher dans le Finder")),
+                    UNNotificationAction(identifier: Self.revealAction, title: String(localized: "Show in Finder")),
                 ],
                 intentIdentifiers: []),
             UNNotificationCategory(
                 identifier: Self.update,
-                actions: [UNNotificationAction(identifier: Self.installAction, title: String(localized: "Installer"))],
+                actions: [UNNotificationAction(identifier: Self.installAction, title: String(localized: "Install"))],
                 intentIdentifiers: []),
         ])
         center.requestAuthorization(options: [.alert]) { _, _ in }

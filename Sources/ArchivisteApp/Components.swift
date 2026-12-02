@@ -10,7 +10,7 @@ struct PauseButton: View {
         let paused = model.paused
         let color = paused ? Color.orange : Color.green
         Button { withAnimation(.snappy) { model.paused.toggle() } } label: {
-            Label(paused ? String(localized: "En pause") : String(localized: "Actif"), systemImage: paused ? "play.fill" : "pause.fill")
+            Label(paused ? String(localized: "Paused") : String(localized: "Active"), systemImage: paused ? "play.fill" : "pause.fill")
                 .contentTransition(.symbolEffect(.replace))
                 .font(.subheadline.weight(.medium))
                 .padding(.horizontal, 9).padding(.vertical, 4)
@@ -19,9 +19,9 @@ struct PauseButton: View {
                 .contentShape(Capsule())
         }
         .buttonStyle(.plain)
-        .help(paused ? String(localized: "Reprendre : renommer et ranger les fichiers en attente (⌥⌘P)")
-                     : String(localized: "Mettre en pause : les fichiers déposés ou arrivés attendent, rien n’est renommé (⌥⌘P)"))
-        .accessibilityLabel(paused ? String(localized: "En pause, reprendre") : String(localized: "Actif, mettre en pause"))
+        .help(paused ? String(localized: "Resume: rename and file the waiting files (⌥⌘P)")
+                     : String(localized: "Pause: dropped or arriving files wait, nothing is renamed (⌥⌘P)"))
+        .accessibilityLabel(paused ? String(localized: "Paused, resume") : String(localized: "Active, pause"))
     }
 }
 
@@ -32,11 +32,11 @@ struct DropZone: View {
     var body: some View {
         VStack(spacing: 8) {
             Image(systemName: "arrow.down.doc").font(.system(size: 30, weight: .light)).foregroundStyle(.tint)
-            Text("Déposez des PDF ou des images").font(.headline)
-            Button("Choisir des fichiers…", systemImage: "folder") { model.chooseFiles() }
+            Text("Drop PDFs or images").font(.headline)
+            Button("Choose Files…", systemImage: "folder") { model.chooseFiles() }
                 .buttonStyle(.bordered)
-                .help("Choisir des fichiers (⌘O)")
-            Text("ou collez-les avec ⌘V").font(.subheadline).foregroundStyle(.secondary)
+                .help("Choose files (⌘O)")
+            Text("or paste them with ⌘V").font(.subheadline).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, minHeight: 150)
         .background(Color.accentColor.opacity(targeted ? 0.15 : 0.06), in: RoundedRectangle(cornerRadius: 10))

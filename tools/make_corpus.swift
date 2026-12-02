@@ -50,4 +50,4 @@ for doc in corpus.documents {
     try (data as Data).write(to: folder.appendingPathComponent(doc.file))
     made += 1
 }
-print("✓ \(made) PDF dans \(folder.path)")
+print("✓ \(made) PDFs in \(folder.path)")

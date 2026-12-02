@@ -18,7 +18,7 @@ public struct Extracted: Sendable {
 public enum ExtractionError: LocalizedError {
     case unreadable(String)
     public var errorDescription: String? {
-        switch self { case .unreadable(let name): "Impossible d’ouvrir \(name)" }
+        switch self { case .unreadable(let name): String(localized: "Couldn’t open \(name)") }
     }
 }
 
@@ -131,7 +131,7 @@ public enum Extractor {
             // The accurate model can fail to load where the Neural Engine is out of reach (a
             // virtual Mac: "e5rt_e5_compiler_compile call failed"). The fast one still reads.
             Logger(subsystem: "com.github.czj.archiviste", category: "ocr")
-                .error("OCR précis indisponible, OCR rapide : \(error.localizedDescription, privacy: .public)")
+                .error("Accurate OCR unavailable, fast OCR: \(error.localizedDescription, privacy: .public)")
             request.recognitionLevel = .fast
             guard let fast = try? await request.perform(on: image) else { return nil }
             observations = fast

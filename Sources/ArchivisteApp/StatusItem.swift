@@ -21,7 +21,7 @@ final class StatusItem: NSObject, NSMenuDelegate {
         button.target = self
         button.action = #selector(clicked)
         button.sendAction(on: [.leftMouseUp, .rightMouseUp])
-        button.toolTip = String(localized: "Archiviste · clic droit : menu · déposez des fichiers ici")
+        button.toolTip = String(localized: "Archiviste · right-click: menu · drop files here")
         // Files dropped on the icon: the status item's window forwards drags to its delegate. A
         // view laid over the button would break ⌘-dragging the icon along the menu bar.
         button.window?.registerForDraggedTypes([.fileURL])
@@ -96,25 +96,25 @@ final class StatusItem: NSObject, NSMenuDelegate {
 
     private func menu() -> NSMenu {
         let menu = NSMenu()
-        menu.addItem(entry(String(localized: "Ouvrir Archiviste"), "0") { [weak self] in self?.show(nil) })
-        menu.addItem(entry(String(localized: "Ranger maintenant"), "") { [weak self] in
+        menu.addItem(entry(String(localized: "Open Archiviste"), "0") { [weak self] in self?.show(nil) })
+        menu.addItem(entry(String(localized: "Tidy Up Now"), "") { [weak self] in
             self?.model.tidyNow()
             self?.show(.activity)
         })
-        let pause = model.paused ? String(localized: "Reprendre") : String(localized: "Mettre en pause")
+        let pause = model.paused ? String(localized: "Resume") : String(localized: "Pause")
         menu.addItem(entry(pause, "") { [weak self] in self?.model.paused.toggle() })
         menu.addItem(.separator())
-        menu.addItem(entry(String(localized: "Règles…"), "") { [weak self] in self?.show(.rules) })
-        menu.addItem(entry(String(localized: "Réglages…"), ",") { [weak self] in self?.showSettings() })
+        menu.addItem(entry(String(localized: "Rules…"), "") { [weak self] in self?.show(.rules) })
+        menu.addItem(entry(String(localized: "Settings…"), ",") { [weak self] in self?.showSettings() })
         menu.addItem(.separator())
-        menu.addItem(entry(String(localized: "À propos d’Archiviste"), "") { About.show() })
+        menu.addItem(entry(String(localized: "About Archiviste"), "") { About.show() })
         let update = entry(model.updater.menuTitle, "") { [weak self] in self?.model.updater.checkFromMenu() }
         // An item with a target and an action is enabled unless the menu reads isEnabled.
         menu.autoenablesItems = false
         update.isEnabled = model.updater.menuEnabled
         menu.addItem(update)
-        menu.addItem(entry(String(localized: "Aide d’Archiviste"), "") { NSWorkspace.shared.open(About.readme) })
-        menu.addItem(entry(String(localized: "Quitter Archiviste"), "q") {
+        menu.addItem(entry(String(localized: "Archiviste Help"), "") { NSWorkspace.shared.open(About.readme) })
+        menu.addItem(entry(String(localized: "Quit Archiviste"), "q") {
             AppDelegate.quitting = true
             NSApp.terminate(nil)
         })

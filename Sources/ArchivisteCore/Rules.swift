@@ -146,7 +146,7 @@ public struct Rule: Codable, Equatable, Sendable, Identifiable {
     /// Why the filename pattern can't be used, nil when it is fine (or empty).
     public var patternError: String? {
         let pattern = namePattern
-        return pattern.isEmpty || nameRegex(pattern) != nil ? nil : "Expression invalide"
+        return pattern.isEmpty || nameRegex(pattern) != nil ? nil : "Invalid expression"
     }
 
     /// It has a condition, and a valid one: it can take files.

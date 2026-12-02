@@ -55,7 +55,7 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
 
 // MARK: Files that are not documents
 
-@Test func `fichiers système et verrous Office laissés aux règles`() throws {
+@Test func `system files and Office locks are left to the rules`() throws {
     for name in [".DS_Store", "Icon\r", "Thumbs.db", "desktop.ini", "._Facture.pdf", "~$Budget.xlsx", ".Facture.pdf.icloud"] {
         #expect(Config.isSystemFile(name), "\(name)")
     }
@@ -73,7 +73,7 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
 
 // MARK: Files still being written
 
-@Test func `copie du Finder en cours et téléchargement Firefox : pas encore prêts`() throws {
+@Test func `Finder copy in progress and Firefox download: not ready yet`() throws {
     let dir = try tempDir()
     defer { try? FileManager.default.removeItem(at: dir) }
     let copying = dir.appendingPathComponent("Scan.pdf")
@@ -96,7 +96,7 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
     #expect(FileReadiness.isBusy(placeholder))
 }
 
-@Test func `empreinte : la taille seule ne suffit pas`() throws {
+@Test func `fingerprint: the size alone is not enough`() throws {
     let dir = try tempDir()
     defer { try? FileManager.default.removeItem(at: dir) }
     let file = dir.appendingPathComponent("a.pdf")
@@ -111,7 +111,7 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
 
 // MARK: Undo
 
-@Test func `identité : suit le fichier renommé, pas le nom`() throws {
+@Test func `identity: follows the renamed file, not the name`() throws {
     let dir = try tempDir()
     defer { try? FileManager.default.removeItem(at: dir) }
     let file = dir.appendingPathComponent("Scan.pdf")
@@ -139,7 +139,7 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
 
 // MARK: Disks and shares
 
-@Test func `volume absent : seulement sous /Volumes, et pas monté`() {
+@Test func `missing volume: only under /Volumes, and not mounted`() {
     #expect(Volumes.missing(for: URL(fileURLWithPath: "/Volumes/Disque-\(UUID())/Factures/2026")) != nil)
     #expect(Volumes.missing(for: URL(fileURLWithPath: NSHomeDirectory() + "/Documents/Factures")) == nil)
     #expect(Volumes.missing(for: URL(fileURLWithPath: "/Volumes")) == nil)
@@ -147,7 +147,7 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
 
 // MARK: Finder tags
 
-@Test func `étiquettes : ajoutées une fois, retirées seules`() throws {
+@Test func `tags: added once, removed alone`() throws {
     let dir = try tempDir()
     defer { try? FileManager.default.removeItem(at: dir) }
     let file = dir.appendingPathComponent("Facture.pdf")
@@ -161,7 +161,7 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
 
 // MARK: Download origin
 
-@Test func `provenance : condition sur le site de téléchargement`() async throws {
+@Test func `origin: condition on the download site`() async throws {
     let dir = try tempDir()
     defer { try? FileManager.default.removeItem(at: dir) }
     let avis = dir.appendingPathComponent("avis.pdf"), other = dir.appendingPathComponent("autre.pdf")
@@ -192,7 +192,7 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
     #expect(DownloadOrigin.matches(echeancier, site: "blob:https://espaceclient.axa.fr"))
 }
 
-@Test func `rules.json : provenance et étiquettes écrites seulement si présentes`() throws {
+@Test func `rules.json: origin and tags written only when present`() throws {
     let dir = try tempDir()
     defer { try? FileManager.default.removeItem(at: dir) }
     let url = dir.appendingPathComponent("rules.json")
@@ -208,7 +208,7 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
 
 // MARK: Quarters
 
-@Test func `classeur par trimestre`() {
+@Test func `classeur by quarter`() {
     #expect(Rule.quarter("2026-01-31") == "2026-T1")
     #expect(Rule.quarter("2026-03-31") == "2026-T1")
     #expect(Rule.quarter("2026-04-01") == "2026-T2")
@@ -223,7 +223,7 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
 
 // MARK: Reading more formats
 
-@Test func `texte XML Office : balises ôtées, mots recollés, entités décodées`() {
+@Test func `Office XML text: tags stripped, words joined, entities decoded`() {
     let docx = #"<w:p><w:r><w:t>Fac</w:t></w:r><w:r><w:t>ture n&#176;12</w:t></w:r></w:p><w:p><w:r><w:t>AT&amp;T &lt;Pro&gt; &#xE9;t&#233;</w:t></w:r></w:p>"#
     let text = RuleText.xmlText(docx)
     #expect(text.contains("Facture n°12"))
@@ -232,7 +232,7 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
     #expect(RuleText.decodeEntities("&amp;lt;") == "&lt;")
 }
 
-@Test func `formats lus : texte, RTF, pptx, OpenDocument, iWork`() async throws {
+@Test func `formats read: text, RTF, pptx, OpenDocument, iWork`() async throws {
     let dir = try tempDir()
     defer { try? FileManager.default.removeItem(at: dir) }
 
@@ -284,7 +284,7 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
 
 // MARK: Fixes after 1.2.0
 
-@Test func `renommer seulement la casse : pas de « - 1 »`() throws {
+@Test func `renaming only the case: no “ - 1”`() throws {
     let dir = try tempDir()
     defer { try? FileManager.default.removeItem(at: dir) }
     let file = dir.appendingPathComponent("facture edf.PDF")
@@ -297,7 +297,7 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
     #expect(try Files.move(moved, to: "Autre.pdf").lastPathComponent == "Autre - 1.pdf")
 }
 
-@Test func `règle tirée d’un fichier daté : elle le reprend`() {
+@Test func `rule drawn from a dated file: it matches that file`() {
     for name in ["2026-09-16 - Facture EDF.pdf", "(1) Facture.pdf", "_Facture.pdf"] {
         let d = Rule.draft(from: name)
         #expect(d.nameMatch?.atStart == false, "\(name)")
@@ -306,26 +306,26 @@ private func setWhereFroms(_ addresses: [String], on url: URL) throws {
     #expect(Rule.draft(from: "Facture_EDF_10260541684.pdf").nameMatch?.atStart == true)
 }
 
-@Test func `mots : le point sépare aussi les morceaux d’un mot`() {
+@Test func `words: a dot also splits the parts of a word`() {
     let r = Rule(filename: NameMatch(words: ["Facture EDF"]).pattern)
     #expect(r.matches(filename: "Facture.EDF.pdf", text: nil))
     #expect(NameMatch(pattern: #"Facture[ _.-]+EDF"#)?.pattern == #"(?i)Facture[ _.-]*EDF"#)
 }
 
-@Test func `mois abrégés en français : avr., fév., aoû.`() {
+@Test func `abbreviated French months: avr., fév., aoû.`() {
     #expect(Candidates.month("avr") == 4)
     #expect(Candidates.month("fév") == 2)
     #expect(Candidates.month("aoû") == 8)
 }
 
-@Test func `jour : grégorien quel que soit le calendrier du Mac`() {
+@Test func `day: Gregorian whatever the Mac’s calendar`() {
     let noon = Date(timeIntervalSince1970: 1_795_000_000)  // 2026-11-18
     #expect(Day.calendar.identifier == .gregorian)
     #expect(Day(noon).y == 2026)
     #expect(Day(noon, Calendar(identifier: .buddhist)).y == 2569)  // what `.current` would give there
 }
 
-@Test func `rules.json relu : chaque règle garde son id`() {
+@Test func `rules.json read again: each rule keeps its id`() {
     let old = [Rule(name: "A", filename: "a"), Rule(name: "B", filename: "b"), Rule(name: "C", filename: "c")]
     var fresh = [old[2], old[0], old[1]].map { var r = $0; r.id = UUID(); return r }  // moved, as read from disk
     fresh[2].folder = "~/B"  // B edited

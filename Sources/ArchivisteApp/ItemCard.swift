@@ -30,7 +30,7 @@ struct ItemCard: View {
                         .fixedSize()
                 }
                 if let before {
-                    Text("était « \(before) »")
+                    Text("was “\(before)”")
                         .font(.subheadline).foregroundStyle(.secondary)
                         .lineLimit(1).truncationMode(.middle)
                 }
@@ -73,14 +73,14 @@ struct ItemCard: View {
 
     private var status: String {
         switch item.phase {
-        case .waiting: return model.paused ? String(localized: "en pause") : String(localized: "en attente")
-        case .reading: return String(localized: "lecture…")
-        case .analyzing: return String(localized: "analyse…")
-        case .proposed: return String(localized: "à valider")
-        case .unchanged: return String(localized: "déjà bien nommé")
-        case .cancelled: return String(localized: "annulé")
+        case .waiting: return model.paused ? String(localized: "paused") : String(localized: "waiting")
+        case .reading: return String(localized: "reading…")
+        case .analyzing: return String(localized: "analyzing…")
+        case .proposed: return String(localized: "to review")
+        case .unchanged: return String(localized: "already well named")
+        case .cancelled: return String(localized: "undone")
         case .skipped(let why): return why
-        case .failed: return String(localized: "erreur")
+        case .failed: return String(localized: "error")
         case .done: return item.took.map { String(format: "%.1f s", $0) } ?? ""
         }
     }
@@ -92,10 +92,10 @@ struct ItemCard: View {
         case .proposed, .done:
             if editing {
                 HStack {
-                    TextField("Nouveau nom", text: $draft).textFieldStyle(.roundedBorder)
+                    TextField("New name", text: $draft).textFieldStyle(.roundedBorder)
                         .onSubmit(commit)
                     Button("OK", action: commit).keyboardShortcut(.defaultAction)
-                    Button("Annuler") { editing = false }
+                    Button("Cancel") { editing = false }
                 }
             } else {
                 actions
@@ -113,12 +113,12 @@ struct ItemCard: View {
 
     /// "Files like this one: rename and file them so" — opens the Rules window on a drafted rule.
     private var ruleButton: some View {
-        Button("Créer une règle…", systemImage: "text.badge.plus") {
+        Button("Create Rule…", systemImage: "text.badge.plus") {
             model.makeRule(from: item.url, suggestion: item.suggestion, originalName: item.originalName,
                            dated: item.dating != nil)
             openWindow.main(model: model)  // makeRule already chose the Rules page
         }
-        .help("Une règle pour les fichiers nommés comme celui-ci : où les ranger et comment les nommer")
+        .help("A rule for files named like this one: where to file them and how to name them")
     }
 
     /// Real buttons, icon and text; in a narrow window they shrink to icons (each keeps its tooltip).
@@ -136,24 +136,25 @@ struct ItemCard: View {
             }
             Spacer(minLength: 8)
             if item.phase == .proposed {
-                Button("Modifier", systemImage: "pencil", action: startEditing)
-                    .help("Changer le nom proposé avant de renommer")
-                Button("Ignorer", systemImage: "xmark") { model.skip(item) }
-                    .help("Laisser ce fichier tel quel")
-                Button(item.suggestion?.match == nil ? String(localized: "Renommer") : String(localized: "Ranger"),
+                Button("Edit", systemImage: "pencil", action: startEditing)
+                    .help("Change the proposed name before renaming")
+                Button("Skip", systemImage: "xmark") { model.skip(item) }
+                    .help("Leave this file as is")
+                Button(item.suggestion?.match == nil ? String(localized: "Rename") : String(localized: "File"),
                        systemImage: "checkmark") { model.apply(item, name: title) }
                     .buttonStyle(.borderedProminent)
-                    .help("Appliquer ce nom (l’original est sauvegardé)")
+                    .help("Apply this name (the original is backed up)")
             } else {
-                Button("Modifier", systemImage: "pencil", action: startEditing)
-                    .help("Changer le nom donné")
-                Button(String(localized: "undo-rename", defaultValue: "Annuler", comment: "Undo a rename (not Cancel)"),
+                Button("Edit", systemImage: "pencil", action: startEditing)
+                    .help("Change the name given")
+                Button(String(localized: "undo-rename", defaultValue: "Undo", comment: "Undo a rename (not Cancel)"),
                        systemImage: "arrow.uturn.backward") {
                     model.undo(item)
                 }
-                    .help("Remettre le nom et le dossier d’origine")
-                Button("Afficher", systemImage: "folder") { model.reveal(item.url) }
-                    .help("Afficher le fichier dans le Finder")
+                    .help("Restore the original name and folder")
+                Button(String(localized: "reveal-short", defaultValue: "Show in Finder", comment: "Short button revealing a file"),
+                       systemImage: "folder") { model.reveal(item.url) }
+                    .help("Show the file in the Finder")
                 ruleButton
             }
         }

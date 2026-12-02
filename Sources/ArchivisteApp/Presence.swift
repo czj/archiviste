@@ -11,9 +11,9 @@ enum Presence {
         var id: Self { self }
         var title: String {
             switch self {
-            case .always: String(localized: "Toujours")
-            case .withWindow: String(localized: "Quand la fenêtre est ouverte")
-            case .never: String(localized: "Jamais")
+            case .always: String(localized: "Always")
+            case .withWindow: String(localized: "When the window is open")
+            case .never: String(localized: "Never")
             }
         }
     }
@@ -27,9 +27,9 @@ enum Presence {
         var id: Self { self }
         var title: String {
             switch self {
-            case .ask: String(localized: "Demander")
-            case .background: String(localized: "Laisser tourner en arrière-plan")
-            case .quit: String(localized: "Quitter")
+            case .ask: String(localized: "Ask")
+            case .background: String(localized: "Keep running in the background")
+            case .quit: String(localized: "Quit")
             }
         }
     }

@@ -18,7 +18,7 @@ public struct Suggestion: Sendable {
             let f = match.folder
             let place = match.subfolder == .none ? f.lastPathComponent
                 : f.deletingLastPathComponent().lastPathComponent + "/" + f.lastPathComponent
-            chips = ["Règle « \(match.rule.label) »", "→ " + place]
+            chips = [String(localized: "Rule “\(match.rule.label)”"), String(localized: "→ \(place)")]
         } else {
             chips = Naming.chips(fields)
         }

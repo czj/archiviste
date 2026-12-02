@@ -9,9 +9,9 @@ enum AppSection: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .activity: String(localized: "Activité")
-        case .rules: String(localized: "Règles")
-        case .folders: String(localized: "Dossiers")
+        case .activity: String(localized: "Activity")
+        case .rules: String(localized: "Rules")
+        case .folders: String(localized: "Folders")
         }
     }
 
@@ -60,7 +60,7 @@ struct MainWindow: View {
                 }
                 let inboxes = model.settings.watchedFolders
                 if !inboxes.isEmpty {
-                    Section("Boîtes d’arrivée") {
+                    Section("Inboxes") {
                         ForEach(inboxes) { InboxRow(folder: $0, paused: model.paused) }
                     }
                 }
@@ -79,7 +79,7 @@ struct MainWindow: View {
         }
         // Shortcuts (⌘1…⌘3, ⇧⌘R…) live in the menus: AppCommands.
         // By default a menu bar app has no Dock icon nor menu bar; while this window is open it
-        // gets both, so ⌘Tab finds it and Édition › Annuler shows (Réglages › Général changes that).
+        // gets both, so ⌘Tab finds it and Edit › Undo shows (Settings › General changes that).
         // Back to menu bar only when the window really closes: onDisappear also fires when it is
         // merely hidden or changes space, which would leave a visible window that can't be activated.
         .onAppear { Presence.applyDock(windowOpen: true) }
@@ -113,10 +113,10 @@ struct MainWindow: View {
                 switch model.engineState {
                 case .loading:
                     ProgressView().controlSize(.mini)
-                    Text("Chargement du modèle…")
+                    Text("Loading the model…")
                 case .ready:
                     Image(systemName: "apple.intelligence").foregroundStyle(.tint)
-                    Text("Modèle prêt, sur l’appareil")
+                    Text("Model ready, on device")
                 case .unavailable(let why):
                     Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.red)
                     Text(why)
@@ -128,10 +128,10 @@ struct MainWindow: View {
                 PauseButton()
                 Spacer(minLength: 6)
                 if today > 0 {
-                    Text("\(today) aujourd’hui")
+                    Text("\(today) today")
                         .font(.subheadline.monospacedDigit())
                         .foregroundStyle(.secondary)
-                        .help("Fichiers renommés ou rangés aujourd’hui")
+                        .help("Files renamed or filed today")
                 }
             }
         }
@@ -151,16 +151,16 @@ private struct InboxRow: View {
     var body: some View {
         let live = folder.enabled && !paused
         let (state, color): (String, Color) =
-            !folder.enabled ? (String(localized: "Désactivée"), .secondary)
-            : paused ? (String(localized: "En pause"), .orange)
-            : folder.relay != nil ? (String(localized: "Relais vers \(folder.relay?.lastPathComponent ?? "")"), .green)
-            : folder.usesModel ? (String(localized: "Règles, puis le modèle"), .green)
-            : (String(localized: "Règles seulement"), .green)
+            !folder.enabled ? (String(localized: "Disabled"), .secondary)
+            : paused ? (String(localized: "Paused"), .orange)
+            : folder.relay != nil ? (String(localized: "Relay to \(folder.relay?.lastPathComponent ?? "")"), .green)
+            : folder.usesModel ? (String(localized: "Rules, Then the Model"), .green)
+            : (String(localized: "Rules only"), .green)
         Button { NSWorkspace.shared.open(folder.url) } label: {
             Label {
                 Text(folder.name).lineLimit(1).truncationMode(.middle)
             } icon: {
-                Image(systemName: folder.relay != nil ? "arrow.right.circle" : "tray.and.arrow.down")
+                Image(systemName: folder.relay != nil ? "arrow.forward.circle" : "tray.and.arrow.down")
                     .foregroundStyle(live ? Color.accentColor : .secondary)
             }
             .badge(Text(Image(systemName: "circle.fill")).font(.system(size: 7)).foregroundStyle(color))
@@ -172,8 +172,8 @@ private struct InboxRow: View {
         .help("\(folder.path) · \(state)")
         .accessibilityValue(state)
         .contextMenu {
-            Button("Ouvrir dans le Finder") { NSWorkspace.shared.open(folder.url) }
-            Button("Réglages des dossiers…") { model.section = .folders }
+            Button("Open in Finder") { NSWorkspace.shared.open(folder.url) }
+            Button("Folder settings…") { model.section = .folders }
         }
     }
 }
@@ -204,7 +204,7 @@ struct ActivityPane: View {
                     TidyBanner(scan: scan).listRowSeparator(.hidden).selectionDisabled()
                     ForEach(model.tidyItems.filter { $0.phase != .waiting }) { ItemCard(item: $0).listRowSeparator(.hidden).selectionDisabled() }
                 } header: {
-                    Text("Ranger maintenant")
+                    Text("Tidy Up Now")
                 }
             }
             if !batch.isEmpty {
@@ -212,13 +212,13 @@ struct ActivityPane: View {
                     ForEach(batch) { ItemCard(item: $0).listRowSeparator(.hidden).selectionDisabled() }
                 } header: {
                     HStack {
-                        Text(busy ? String(localized: "En cours · \(batch.count { !$0.phase.isPending }) sur \(batch.count)")
-                                  : String(localized: "Dernier lot"))
+                        Text(busy ? String(localized: "In Progress · \(batch.count { !$0.phase.isPending }) of \(batch.count)")
+                                  : String(localized: "Last Batch"))
                         Spacer()
                         if busy {
-                            Button("Arrêter", systemImage: "stop.fill") { model.stop() }
+                            Button("Stop", systemImage: "stop.fill") { model.stop() }
                         } else {
-                            Button("Effacer", systemImage: "xmark.circle") { model.clear() }
+                            Button("Clear", systemImage: "xmark.circle") { model.clear() }
                         }
                     }
                     .buttonStyle(.bordered)
@@ -226,8 +226,8 @@ struct ActivityPane: View {
             }
             Section {
                 if history.isEmpty {
-                    Text(query.isEmpty ? String(localized: "Rien de renommé pour l’instant.")
-                                       : String(localized: "Aucun fichier ne contient « \(query) »."))
+                    Text(query.isEmpty ? String(localized: "Nothing renamed yet.")
+                                       : String(localized: "No file contains “\(query)”."))
                         .foregroundStyle(.secondary)
                         .selectionDisabled()
                 }
@@ -236,23 +236,23 @@ struct ActivityPane: View {
                 }
             } header: {
                 HStack {
-                    Text("Historique · \(model.recent.count) fichier(s)")
+                    Text("History · \(model.recent.count) files")
                     Spacer()
                     if !model.recent.isEmpty {
-                        Button("Effacer l’historique…", systemImage: "trash") { confirmClear = true }
+                        Button("Clear History…", systemImage: "trash") { confirmClear = true }
                             .buttonStyle(.bordered)
-                            .help("Vider cette liste : les fichiers restent où ils sont")
+                            .help("Empty this list: the files stay where they are")
                     }
                 }
             }
         }
-        .confirmationDialog("Effacer l’historique ?", isPresented: $confirmClear) {
-            Button("Effacer l’historique", role: .destructive) {
+        .confirmationDialog("Clear the history?", isPresented: $confirmClear) {
+            Button("Clear History", role: .destructive) {
                 model.recent = []
                 selection = []
             }
         } message: {
-            Text("Les fichiers restent où ils sont, sous leur nouveau nom, et leurs originaux dans les sauvegardes. Seule la possibilité de les annuler d’ici disparaît.")
+            Text("The files stay where they are, under their new name, and their originals in the backups. Only the option to undo them from here goes away.")
         }
         .listStyle(.inset)
         .contextMenu(forSelectionType: RecentEntry.ID.self) { ids in
@@ -268,7 +268,7 @@ struct ActivityPane: View {
         }
         .quickLookPreview($preview, in: history.filter { selection.count < 2 || selection.contains($0.id) }.map(\.url))
         .onPasteCommand(of: [.fileURL]) { _ in model.paste() }  // ⌘V: copied files from the Finder
-        .searchable(text: $query, placement: .toolbar, prompt: "Nom, ancien nom, règle…")
+        .searchable(text: $query, placement: .toolbar, prompt: "Name, old name, rule…")
         .searchFocused($searching)
         .focusedSceneValue(\.search, $searching)
         .dropDestination(for: URL.self) { urls, _ in
@@ -277,18 +277,18 @@ struct ActivityPane: View {
         } isTargeted: { targeted = $0 }
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
-                Button("Ranger maintenant", systemImage: "tray.and.arrow.down") { model.tidyNow() }
+                Button("Tidy Up Now", systemImage: "tray.and.arrow.down") { model.tidyNow() }
                     .disabled(model.isTidying || !model.settings.watchedFolders.contains(where: \.enabled))
-                    .help("Passer les règles sur les fichiers déjà présents dans les dossiers surveillés, avec un aperçu avant de ranger (⇧⌘R)")
+                    .help("Run the rules over the files already in the watched folders, with a preview before filing (⇧⌘R)")
             }
             ToolbarSpacer(.fixed, placement: .primaryAction)
             ToolbarItem(placement: .primaryAction) {
-                Button("Choisir des fichiers…", systemImage: "plus") { model.chooseFiles() }
-                    .help("Choisir des fichiers à renommer (⌘O)")
+                Button("Choose Files…", systemImage: "plus") { model.chooseFiles() }
+                    .help("Choose files to rename (⌘O)")
             }
             ToolbarItem(placement: .primaryAction) {
-                Button("Afficher les sauvegardes", systemImage: "archivebox") { model.showBackups() }
-                    .help("Ouvrir le dossier des originaux")
+                Button("Show Backups", systemImage: "archivebox") { model.showBackups() }
+                    .help("Open the originals folder")
             }
         }
     }
@@ -316,21 +316,21 @@ private struct TidyBanner: View {
                 .symbolEffect(.pulse, isActive: tidying)
                 .frame(width: 34)
             VStack(alignment: .leading, spacing: 3) {
-                Text(tidying ? String(localized: "Lecture des fichiers… encore \(reading)")
-                     : ready > 0 ? String(localized: "\(ready) fichier(s) à ranger") : String(localized: "Rien à ranger"))
+                Text(tidying ? String(localized: "Reading files… \(reading) left")
+                     : ready > 0 ? String(localized: "\(ready) files ready to file") : String(localized: "Nothing to file"))
                     .font(.headline)
                 Text(details).font(.subheadline).foregroundStyle(.secondary)
             }
             Spacer()
             if tidying {
-                Button("Arrêter") { model.tidyDismiss() }
+                Button("Stop") { model.tidyDismiss() }
             } else {
-                Button("Fermer") { model.tidyDismiss() }
-                    .help("Oublier ces propositions : les fichiers restent où ils sont")
+                Button("Close") { model.tidyDismiss() }
+                    .help("Forget these proposals: the files stay where they are")
                 if ready > 0 {
-                    Button("Tout ranger (\(ready))") { model.tidyAll() }
+                    Button("File All (\(ready))") { model.tidyAll() }
                         .buttonStyle(.borderedProminent)
-                        .help("Ranger chaque fichier comme proposé ci-dessous (⌘↩). Chacun reste annulable.")
+                        .help("File each one as proposed below (⌘↩). Each can still be undone.")
                 }
             }
         }
@@ -341,10 +341,10 @@ private struct TidyBanner: View {
 
     private var details: String {
         let folders = (scan.folders + scan.dated).formatted(.list(type: .and))
-        var parts = [String(localized: "\(scan.scanned) fichier(s) dans \(folders)")]
-        if scan.relayed > 0 { parts.append(String(localized: "\(scan.relayed) passé(s) par un dossier relais")) }
-        if scan.noRule > 0 { parts.append(String(localized: "\(scan.noRule) sans règle, laissés en place")) }
-        if scan.alreadyHandled > 0 { parts.append(String(localized: "\(scan.alreadyHandled) déjà traités ou en place")) }
+        var parts = [String(localized: "\(scan.scanned) files in \(folders)")]
+        if scan.relayed > 0 { parts.append(String(localized: "\(scan.relayed) passed on by a relay folder")) }
+        if scan.noRule > 0 { parts.append(String(localized: "\(scan.noRule) without a rule, left in place")) }
+        if scan.alreadyHandled > 0 { parts.append(String(localized: "\(scan.alreadyHandled) already handled or in place")) }
         return parts.joined(separator: " · ")
     }
 }
@@ -358,7 +358,7 @@ private struct HistoryRow: View {
             FileBadge(ext: url.pathExtension)
             VStack(alignment: .leading, spacing: 3) {
                 Text(entry.newName).lineLimit(1).truncationMode(.middle)
-                Text("était « \(entry.oldName) »").font(.subheadline).foregroundStyle(.secondary)
+                Text("was “\(entry.oldName)”").font(.subheadline).foregroundStyle(.secondary)
                     .lineLimit(1).truncationMode(.middle)
             }
             Spacer(minLength: 12)
@@ -366,7 +366,7 @@ private struct HistoryRow: View {
                 if let rule = entry.rule {
                     Label(rule, systemImage: "line.3.horizontal.decrease").lineLimit(1)
                 } else {
-                    Label("Modèle", systemImage: "apple.intelligence")
+                    Label("Model", systemImage: "apple.intelligence")
                 }
                 Text(entry.date.formatted(.relative(presentation: .named)))
             }
@@ -393,25 +393,25 @@ private struct HistoryMenu: View {
     var body: some View {
         let urls = entries.map(\.url)
         if !entries.isEmpty {
-            Button("Ouvrir") { urls.forEach { NSWorkspace.shared.open($0) } }
-            Button("Aperçu (Espace)") { preview = urls.first }
-            Button("Afficher dans le Finder") { NSWorkspace.shared.activateFileViewerSelecting(urls) }
-            ShareLink(items: urls) { Text("Partager…") }
+            Button("Open") { urls.forEach { NSWorkspace.shared.open($0) } }
+            Button("Quick Look (Space)") { preview = urls.first }
+            Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting(urls) }
+            ShareLink(items: urls) { Text("Share…") }
             Divider()
-            Button("Copier le nom") { copy(entries.map(\.newName)) }
-            Button("Copier le chemin") { copy(entries.map(\.path)) }
+            Button("Copy Name") { copy(entries.map(\.newName)) }
+            Button("Copy Path") { copy(entries.map(\.path)) }
             if let entry = entries.first, entries.count == 1 {
                 Divider()
-                Button("Créer une règle pour ce type de fichier…") {
+                Button("Create Rule for This Kind of File…") {
                     model.makeRule(from: entry.url, originalName: entry.oldName)
                 }
             }
             Divider()
-            Button(entries.count == 1 ? String(localized: "Annuler le renommage")
-                                      : String(localized: "Annuler ces \(entries.count) renommages")) {
+            Button(entries.count == 1 ? String(localized: "Undo Rename")
+                                      : String(localized: "Undo These \(entries.count) Renames")) {
                 entries.forEach(model.undo)
             }
-            .help("Remettre le nom et le dossier d’origine")
+            .help("Restore the original name and folder")
         }
     }
 

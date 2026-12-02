@@ -6,7 +6,7 @@ import Security
 import UserNotifications
 
 /// Looks for a newer release on GitHub: one anonymous request, at launch and every 12 hours,
-/// unless turned off (Réglages › Général). Nothing about the user or their files is sent.
+/// unless turned off (Settings › General). Nothing about the user or their files is sent.
 /// Installing downloads the release, checks its SHA-256 and that the app is signed with the
 /// Archiviste Release key, swaps it in and reopens it. Nothing downloaded runs before that check.
 @Observable
@@ -54,7 +54,7 @@ final class Updater {
     }
 
     /// `notify`: a notification the first time a version is found, for the automatic checks; a
-    /// check asked for (menus, Réglages) answers on screen instead.
+    /// check asked for (menus, Settings) answers on screen instead.
     func check(notify: Bool = true) async {
         guard state != .checking, state != .installing else { return }
         state = .checking
@@ -73,7 +73,7 @@ final class Updater {
             let version = String(latest.tagName.drop { $0 == "v" })
             if !latest.draft, !latest.prerelease, Release.isVersion(version),
                Release.isNewer(version, than: Self.currentVersion) {
-                if state != .available(version) { log.info("Version \(version, privacy: .public) disponible") }
+                if state != .available(version) { log.info("Version \(version, privacy: .public) available") }
                 state = .available(version)
                 announce(version, notify: notify)
             } else {
@@ -81,7 +81,7 @@ final class Updater {
             }
         } catch {
             state = .failed
-            log.error("Recherche de mise à jour : \(error.localizedDescription, privacy: .public)")
+            log.error("Update check: \(error.localizedDescription, privacy: .public)")
         }
     }
 
@@ -89,21 +89,21 @@ final class Updater {
     private static let announcedKey = "announcedUpdate"
 
     /// The checks are otherwise silent: a notification says a version is out, once per version,
-    /// with Installer. A version seen on screen (a check asked for) counts as announced.
+    /// with Install. A version seen on screen (a check asked for) counts as announced.
     private func announce(_ version: String, notify: Bool) {
         let defaults = UserDefaults.standard
         guard defaults.string(forKey: Self.announcedKey) != version else { return }
         defaults.set(version, forKey: Self.announcedKey)
         guard notify, Bundle.main.bundleIdentifier != nil else { return }  // not from `swift run`
         let content = UNMutableNotificationContent()
-        content.title = String(localized: "Archiviste \(version) est disponible")
-        content.body = String(localized: "Installez-la maintenant, ou plus tard depuis le menu Archiviste.")
+        content.title = String(localized: "Archiviste \(version) is available")
+        content.body = String(localized: "Install it now, or later from the Archiviste menu.")
         content.categoryIdentifier = Notifications.update
         content.userInfo = [Notifications.version: version]
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "update-" + version, content: content, trigger: nil))
     }
 
-    /// Installer in the notification: the click is the confirmation. A version no newer than
+    /// Install in the notification: the click is the confirmation. A version no newer than
     /// this one (an old notification) is ignored.
     func installNow(_ version: String) {
         guard Release.isVersion(version), Release.isNewer(version, than: Self.currentVersion),
@@ -113,8 +113,8 @@ final class Updater {
 
     /// What the menus' update item says: the version found, or a check to run.
     var menuTitle: String {
-        if let available { String(localized: "Installer Archiviste \(available)…") }
-        else { String(localized: "Rechercher les mises à jour…") }
+        if let available { String(localized: "Install Archiviste \(available)…") }
+        else { String(localized: "Check for Updates…") }
     }
 
     /// Whether the menus' update item can be used (not while a check or an install runs).
@@ -130,11 +130,11 @@ final class Updater {
             case .available(let version):
                 offerInstall(version)
             case .upToDate:
-                inform(String(localized: "Archiviste est à jour"),
-                       String(localized: "La version \(Self.currentVersion) est la plus récente."))
+                inform(String(localized: "Archiviste is up to date"),
+                       String(localized: "Version \(Self.currentVersion) is the latest."))
             case .failed:
-                inform(String(localized: "Recherche impossible"),
-                       String(localized: "Vérifiez la connexion à Internet, puis réessayez."))
+                inform(String(localized: "Check failed"),
+                       String(localized: "Check your internet connection, then try again."))
             default:
                 break
             }
@@ -153,11 +153,11 @@ final class Updater {
     func offerInstall(_ version: String) {
         guard Release.isVersion(version) else { return }
         let alert = NSAlert()
-        alert.messageText = String(localized: "Installer Archiviste \(version) ?")
-        alert.informativeText = String(localized: "Archiviste télécharge la nouvelle version, vérifie qu’elle est bien signée avec sa clé de publication, la met à la place de celle-ci, puis se rouvre.")
-        alert.addButton(withTitle: String(localized: "Installer"))
-        alert.addButton(withTitle: String(localized: "Plus tard"))
-        alert.addButton(withTitle: String(localized: "Voir les nouveautés"))
+        alert.messageText = String(localized: "Install Archiviste \(version)?")
+        alert.informativeText = String(localized: "Archiviste downloads the new version, checks that it is signed with its release key, puts it in place of this one, then reopens.")
+        alert.addButton(withTitle: String(localized: "Install"))
+        alert.addButton(withTitle: String(localized: "Later"))
+        alert.addButton(withTitle: String(localized: "See what’s new"))
         NSApp.activate()
         switch alert.runModal() {
         case .alertFirstButtonReturn:
@@ -174,18 +174,18 @@ final class Updater {
 
         var errorDescription: String? {
             switch self {
-            case .download: String(localized: "Le téléchargement a échoué.")
-            case .checksum: String(localized: "L’archive téléchargée est abîmée.")
-            case .archive: String(localized: "L’archive ne contient pas l’app attendue.")
-            case .signature: String(localized: "L’app téléchargée n’est pas signée avec la clé de publication d’Archiviste.")
-            case .version: String(localized: "L’app téléchargée n’est pas la version attendue.")
-            case .destination: String(localized: "Impossible d’écrire dans le dossier Applications.")
+            case .download: String(localized: "The download failed.")
+            case .checksum: String(localized: "The downloaded archive is damaged.")
+            case .archive: String(localized: "The archive does not contain the expected app.")
+            case .signature: String(localized: "The downloaded app is not signed with Archiviste’s release key.")
+            case .version: String(localized: "The downloaded app is not the expected version.")
+            case .destination: String(localized: "Cannot write to the Applications folder.")
             }
         }
     }
 
     private func install(_ version: String) async {
-        log.info("Installation de \(version, privacy: .public)")
+        log.info("Installing \(version, privacy: .public)")
         let before = state
         state = .installing
         do {
@@ -218,14 +218,14 @@ final class Updater {
             } else {
                 try fm.moveItem(at: app, to: destination)
             }
-            log.info("\(version, privacy: .public) installée dans \(destination.path, privacy: .public), réouverture")
+            log.info("\(version, privacy: .public) installed in \(destination.path, privacy: .public), reopening")
             relaunch(destination)
         } catch {
             state = before
-            log.error("\(version, privacy: .public) non installée : \(error.localizedDescription, privacy: .public)")
+            log.error("\(version, privacy: .public) not installed: \(error.localizedDescription, privacy: .public)")
             let alert = NSAlert()
-            alert.messageText = String(localized: "La mise à jour n’a pas pu s’installer")
-            alert.informativeText = error.localizedDescription + " " + String(localized: "Rien n’a été modifié.")
+            alert.messageText = String(localized: "The update could not be installed")
+            alert.informativeText = error.localizedDescription + " " + String(localized: "Nothing was changed.")
             NSApp.activate()
             alert.runModal()
         }

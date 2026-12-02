@@ -9,15 +9,15 @@ import ArchivisteCore
 
 func err(_ s: String) { FileHandle.standardError.write(Data((s + "\n").utf8)) }
 
-let usage = "usage: archiviste <fichier> [--json] | --rename [--dry-run] [--force] [--backup-dir <dir>] <fichiers…> | --rules <fichiers…> | --eval <dossiers…>"
+let usage = "usage: archiviste <file> [--json] | --rename [--dry-run] [--force] [--backup-dir <dir>] <files…> | --rules <files…> | --eval <folders…>"
 
 let config: UserConfig
 do { config = try UserConfig.load() } catch {
-    err("✗ \(UserConfig.fileURL.path) illisible : \(error.localizedDescription)"); exit(1)
+    err("✗ \(UserConfig.fileURL.path) unreadable: \(error.localizedDescription)"); exit(1)
 }
 let rules: [Rule]
 do { rules = try Rules.load() } catch {
-    err("✗ \(Rules.fileURL.path) illisible : \(error.localizedDescription)"); exit(1)
+    err("✗ \(Rules.fileURL.path) unreadable: \(error.localizedDescription)"); exit(1)
 }
 var files: [String] = [], json = false, rename = false, dryRun = false, force = false, rulesTest = false
 var backupDir = config.backupURL
@@ -31,7 +31,7 @@ while let a = args.popFirst() {
         for f in args {
             let ex = try await Extractor.extract(URL(fileURLWithPath: f))
             let t = ex.text ?? ""
-            print("── \(f)\n\(t)\n── dates: \(Candidates.dates(t))\n── montants: \(Candidates.amounts(t))")
+            print("── \(f)\n\(t)\n── dates: \(Candidates.dates(t))\n── amounts: \(Candidates.amounts(t))")
         }
         exit(0)
     case "--audit-dates":  // read-only: dated names whose date is a US date read day first
@@ -50,11 +50,11 @@ while let a = args.popFirst() {
                 }
             }
         }
-        print("\(found) nom(s) mal daté(s) sur \(seen) PDF datés lus")
+        print("\(found) misdated name(s) out of \(seen) dated PDFs read")
         exit(0)
     case "--strategy":
         guard let spec = args.popFirst(), let s = Strategy(spec) else {
-            err("--strategy : baseline, ou une combinaison de reasoning, other, twoPass, headTail, filename, guards, blend, textOnly (a+b)"); exit(1)
+            err("--strategy: baseline, or a combination of reasoning, other, twoPass, headTail, filename, guards, blend, textOnly (a+b)"); exit(1)
         }
         strategy = s
     case "--eval":  // score the model on labelled corpora (corpus.json): see Evaluation
@@ -83,7 +83,7 @@ while let a = args.popFirst() {
                     for s in Evaluation.score(doc, fields) {
                         totals[s.field, default: (0, 0)].all += 1
                         if s.ok { totals[s.field]!.ok += 1 }
-                        if !s.ok { print("   ✗ \(s.field) : « \(s.got) » au lieu de « \(s.expected) »") }
+                        if !s.ok { print("   ✗ \(s.field): “\(s.got)” instead of “\(s.expected)”") }
                     }
                 } catch {
                     print("   ✗ \(error.localizedDescription)")
@@ -95,14 +95,14 @@ while let a = args.popFirst() {
             guard let t = totals[field] else { continue }
             print("   \(field.padding(toLength: 7, withPad: " ", startingAt: 0)) \(t.ok)/\(t.all)  \(t.ok * 100 / max(t.all, 1)) %")
         }
-        print(String(format: "   durée   %.1f s par document", seconds / Double(max(timed, 1))))
+        print(String(format: "   time    %.1f s per document", seconds / Double(max(timed, 1))))
         exit(0)
     case "--rules": rulesTest = true
     case "--rename": rename = true
     case "--dry-run": dryRun = true; rename = true
     case "--force": force = true
     case "--backup-dir":
-        guard let d = args.popFirst() else { err("--backup-dir: dossier manquant"); exit(1) }
+        guard let d = args.popFirst() else { err("--backup-dir: missing folder"); exit(1) }
         backupDir = UserConfig.expand(d)
         customBackupDir = true
     case "-h", "--help":
@@ -124,9 +124,9 @@ let anyFile = (rename || rulesTest) && !rules.isEmpty
 var urls: [URL] = []
 for f in files {
     let url = UserConfig.expand(f)
-    if !FileManager.default.fileExists(atPath: url.path) { say("⚠ Introuvable : \(f)") }
-    else if !Config.isSupported(url) && !anyFile { say("⚠ Ni PDF ni image : \(f)") }
-    else if !Config.isFileForRules(url) { say("⚠ Dossier ou téléchargement en cours, ignoré : \(f)") }
+    if !FileManager.default.fileExists(atPath: url.path) { say("⚠ Not found: \(f)") }
+    else if !Config.isSupported(url) && !anyFile { say("⚠ Neither a PDF nor an image: \(f)") }
+    else if !Config.isFileForRules(url) { say("⚠ Folder or download in progress, skipped: \(f)") }
     else { urls.append(url) }
 }
 
@@ -135,47 +135,47 @@ let dateEngine = rules.isEmpty ? nil : try? Engine()
 let readDate = dateEngine.map(Namer.dateReader)
 func dateNote(_ m: Rules.Match) -> String {
     switch m.dateSource {
-    case .document: " · date du document"
-    case .name: " · date du nom"
-    case .file: " · date du fichier"
+    case .document: " · document date"
+    case .name: " · date from the name"
+    case .file: " · file date"
     case .unused: ""
     }
 }
 
 /// How the content conditions read a file, for --rules.
 func describe(_ r: RuleText.Reading) -> String {
-    let n = r.text.map { " (\($0.count) caractères)" } ?? ""
+    let n = r.text.map { " (\($0.count) characters)" } ?? ""
     return switch r.source {
-    case .pdfText: "texte du PDF\(n)"
-    case .pdfOCR: "PDF scanné, lu par OCR\(n)"
-    case .imageOCR: "image lue par OCR\(n)"
-    case .document: "document texte\(n)"
-    case .spreadsheet: "tableur\(n)"
-    case .presentation: "présentation\(n)"
-    case .iWork: "aperçu du document iWork\(n)"
-    case .plainText: "fichier texte\(n)"
-    case .unsupported: "format sans texte lisible : seules les règles sur le nom ou la provenance s’appliquent"
-    case .empty: "aucun texte trouvé (page vide, document iWork enregistré sans aperçu…)"
+    case .pdfText: "PDF text\(n)"
+    case .pdfOCR: "scanned PDF, read by OCR\(n)"
+    case .imageOCR: "image read by OCR\(n)"
+    case .document: "text document\(n)"
+    case .spreadsheet: "spreadsheet\(n)"
+    case .presentation: "presentation\(n)"
+    case .iWork: "iWork document preview\(n)"
+    case .plainText: "text file\(n)"
+    case .unsupported: "format with no readable text: only rules on the name or the origin apply"
+    case .empty: "no text found (blank page, iWork document saved without a preview…)"
     }
 }
 
 if rulesTest {
-    if rules.isEmpty { say("Aucune règle dans \(short(Rules.fileURL))"); exit(0) }
+    if rules.isEmpty { say("No rules in \(short(Rules.fileURL))"); exit(0) }
     for url in urls {
         print("── \(url.lastPathComponent)")
-        if Marker.isMarked(url), let original = Marker.originalName(url) { print("   déjà traité par Archiviste (avant : « \(original) »)") }
+        if Marker.isMarked(url), let original = Marker.originalName(url) { print("   already handled by Archiviste (was “\(original)”)") }
         if rules.contains(where: { $0.enabled && $0.needsText }) {
-            print("   contenu : \(describe(await RuleText.reading(url)))")
+            print("   content: \(describe(await RuleText.reading(url)))")
         }
         let origins = DownloadOrigin.addresses(url)
-        if !origins.isEmpty { print("   provenance : \(origins.joined(separator: " · "))") }
+        if !origins.isEmpty { print("   origin: \(origins.joined(separator: " · "))") }
         for (i, rule, missing) in await Rules.nearMisses(rules, for: url) {
-            print("   · règle \(i + 1) « \(rule.label) » : manque \(missing.map { "« \($0) »" }.joined(separator: ", "))")
+            print("   · rule \(i + 1) “\(rule.label)”: missing \(missing.map { "“\($0)”" }.joined(separator: ", "))")
         }
         if let m = await Rules.firstMatch(rules, for: url, readDate: readDate, sorted: config.datedFolders) {
-            print("   ✓ règle \(m.index + 1) « \(m.rule.label) » → \(short(m.folder))/\(m.name)\(dateNote(m))")
+            print("   ✓ rule \(m.index + 1) “\(m.rule.label)” → \(short(m.folder))/\(m.name)\(dateNote(m))")
         } else {
-            print("   – aucune règle\(Config.isSupported(url) ? " : nommé par le modèle" : "")")
+            print("   – no rule\(Config.isSupported(url) ? ": named by the model" : "")")
         }
     }
     exit(0)
@@ -186,13 +186,13 @@ if rename && !force {
     let marked = urls.filter(Marker.isMarked)
     urls.removeAll(where: Marker.isMarked)
     if !marked.isEmpty {
-        say("\(marked.count) fichier(s) déjà traité(s) par Archiviste laissé(s) tel(s) quel(s) · --force pour les reprendre")
+        say("\(marked.count) file(s) already handled by Archiviste left as is · --force to take them again")
     }
-    if urls.isEmpty { say("✓ Rien à renommer"); exit(0) }
+    if urls.isEmpty { say("✓ Nothing to rename"); exit(0) }
 }
-guard !urls.isEmpty else { say("✗ Aucun PDF ni image valide"); exit(2) }
+guard !urls.isEmpty else { say("✗ No valid PDF or image"); exit(2) }
 
-if batch { say("── Archiviste · \(urls.count) fichier(s)\(dryRun ? " · simulation" : "") ──") }
+if batch { say("── Archiviste · \(urls.count) file(s)\(dryRun ? " · dry run" : "") ──") }
 
 var renamed = 0, filed = 0, unchanged = 0, skipped = 0, errors = 0
 let start = Date()
@@ -200,12 +200,12 @@ let start = Date()
 if rename {
     let report = await Files.housekeeping(backupDir, dryRun: dryRun, backupMaxAgeDays: config.backupMaxAge,
                                           expireMaxAgeDays: customBackupDir ? nil : config.expireMaxAge)
-    let would = dryRun ? "seraient " : ""
+    let would = dryRun ? "would be " : ""
     if !report.purged.isEmpty {
-        print("✓ \(report.purged.count) sauvegarde(s) de plus de \(config.backupMaxAgeDays) jours \(would)supprimée(s)")
+        print("✓ \(report.purged.count) backup(s) older than \(config.backupMaxAgeDays) days \(would)deleted")
     }
     if !report.trashed.isEmpty {
-        print("✓ \(report.trashed.count) élément(s) de plus de \(config.expireMaxAgeDays / 30) mois \(would)mis à la corbeille :")
+        print("✓ \(report.trashed.count) item(s) older than \(config.expireMaxAgeDays / 30) months \(would)moved to the Trash:")
         for t in report.trashed { print("    · \(t)") }
     }
     print()
@@ -214,40 +214,40 @@ if rename {
     var left: [URL] = []
     for url in urls {
         guard let m = await Rules.firstMatch(rules, for: url, readDate: readDate, sorted: config.datedFolders) else { left.append(url); continue }
-        print("règle     « \(m.rule.label) »\(dateNote(m))\n  avant    \(url.lastPathComponent)")
+        print("rule      “\(m.rule.label)”\(dateNote(m))\n  before   \(url.lastPathComponent)")
         do {
             if dryRun {
-                print("  ○ irait  \(short(m.folder))/\(m.name)\n")
+                print("  ○ would  \(short(m.folder))/\(m.name)\n")
             } else {
                 if let volume = Volumes.missing(for: m.folder) { throw CocoaError(.fileNoSuchFile, userInfo: [
-                    NSLocalizedDescriptionKey: "disque « \(volume) » non connecté"]) }
+                    NSLocalizedDescriptionKey: "disk “\(volume)” not connected"]) }
                 let final = try Files.rename(url, to: m.name, in: m.folder, backupDir: backupDir)
                 let tags = (try? FinderTags.add(m.rule.tagsToAdd, to: final)) ?? []
-                print("  ✓ rangé  \(short(final))\(tags.isEmpty ? "" : " · étiquettes \(tags.joined(separator: ", "))")\n")
+                print("  ✓ filed  \(short(final))\(tags.isEmpty ? "" : " · tags \(tags.joined(separator: ", "))")\n")
             }
             filed += 1
         } catch {
-            print("  ✗ erreur   \(error.localizedDescription)\n"); errors += 1
+            print("  ✗ error    \(error.localizedDescription)\n"); errors += 1
         }
     }
     // 2. The model, for PDFs and images no rule took, unless already named "AAAA-MM-JJ - …".
     let named = left.filter { Config.isSupported($0) && !force && Naming.isNamed($0.lastPathComponent) }
     if !named.isEmpty {
-        print("\(named.count) fichier(s) déjà nommé(s) (« AAAA-MM-JJ - … ») laissé(s) tel(s) quel(s) · --force pour les renommer quand même")
+        print("\(named.count) file(s) already named (“AAAA-MM-JJ - …”) left as is · --force to rename them anyway")
     }
     let other = left.filter { !Config.isSupported($0) }
-    if !other.isEmpty { print("\(other.count) fichier(s) ni PDF ni image sans règle, laissé(s) tel(s) quel(s)") }
+    if !other.isEmpty { print("\(other.count) file(s) neither PDF nor image with no rule, left as is") }
     skipped += named.count + other.count
     urls = left.filter { Config.isSupported($0) && (force || !Naming.isNamed($0.lastPathComponent)) }
 }
 
 /// Prints the summary and exits: 2 if anything failed.
 func finish() -> Never {
-    let stats = [(filed, dryRun ? "à ranger par règle" : "rangé(s) par règle"),
-                 (renamed, preview ? "à renommer" : "renommé(s)"), (unchanged, "inchangé(s)"),
-                 (skipped, "ignoré(s)"), (errors, "erreur(s)")].filter { $0.0 > 0 }.map { "\($0.0) \($0.1)" }
+    let stats = [(filed, dryRun ? "to file by rule" : "filed by rule"),
+                 (renamed, preview ? "to rename" : "renamed"), (unchanged, "unchanged"),
+                 (skipped, "skipped"), (errors, "error(s)")].filter { $0.0 > 0 }.map { "\($0.0) \($0.1)" }
     print(String(repeating: "─", count: 60))
-    print("\(stats.isEmpty ? "Rien à faire" : stats.joined(separator: " · "))  · \(files.count) fichier(s) en \(Int(Date().timeIntervalSince(start).rounded()))s\(preview ? " · simulation, rien n’a été modifié" : "")")
+    print("\(stats.isEmpty ? "Nothing to do" : stats.joined(separator: " · "))  · \(files.count) file(s) in \(Int(Date().timeIntervalSince(start).rounded()))s\(preview ? " · dry run, nothing was changed" : "")")
     exit(errors > 0 ? 2 : 0)
 }
 if urls.isEmpty { finish() }
@@ -277,12 +277,12 @@ var nextExtraction = prefetch(0)
 
 let engine: Engine
 do { engine = try dateEngine ?? Engine() } catch { say("✗ \(error.localizedDescription)"); exit(3) }
-say("✓ Modèle Apple prêt")
+say("✓ Apple model ready")
 
 if !batch {
     do {
         guard let s = try await Namer.suggest(urls[0], try await nextExtraction!.value, engine: engine, myNames: config.myNames) else {
-            err("✗ Rien de lisible dans ce fichier"); exit(2)
+            err("✗ Nothing readable in this file"); exit(2)
         }
         try emit(s.name)
     } catch {
@@ -293,28 +293,28 @@ if !batch {
 
 for (n, url) in urls.enumerated() {
     let filename = url.lastPathComponent, t0 = Date()
-    print("\(n + 1)/\(urls.count) avant    \(filename)")
+    print("\(n + 1)/\(urls.count) before   \(filename)")
     let extraction = nextExtraction!
     nextExtraction = prefetch(n + 1)
     do {
         guard let s = try await Namer.suggest(url, try await extraction.value, engine: engine, myNames: config.myNames) else {
-            print("  – ignoré   rien de lisible\n"); skipped += 1; continue
+            print("  – skipped  nothing readable\n"); skipped += 1; continue
         }
         let took = String(format: "%.1fs", Date().timeIntervalSince(t0))
         if s.name == filename {
             if !preview { Marker.set(url, originalName: filename) }  // don't ask the model again next time
-            print("  = inchangé déjà bien nommé \(took)\n"); unchanged += 1; continue
+            print("  = unchanged already well named \(took)\n"); unchanged += 1; continue
         }
         if preview {
-            print("  ○ proposé  \(s.name) \(took)\n")
+            print("  ○ proposed \(s.name) \(took)\n")
         } else {
             let final = try Files.rename(url, to: s.name, backupDir: backupDir)
             if config.tagDocumentType, let type = s.fields["type"], !type.isEmpty { _ = try? FinderTags.add([type], to: final) }
-            print("  ✓ après    \(final.lastPathComponent) \(took)\n")
+            print("  ✓ after    \(final.lastPathComponent) \(took)\n")
         }
         renamed += 1
     } catch {
-        print("  ✗ erreur   \(error.localizedDescription)\n"); errors += 1
+        print("  ✗ error    \(error.localizedDescription)\n"); errors += 1
     }
 }
 finish()

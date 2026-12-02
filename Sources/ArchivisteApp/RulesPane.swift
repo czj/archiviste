@@ -26,8 +26,8 @@ struct RulesPane: View {
             TesterPanel(tester: tester, run: run)
                 .inspectorColumnWidth(min: 260, ideal: 320, max: 460)
         }
-        .navigationSubtitle("\(model.rules.count) règles · sur le nom, puis sur le contenu : la première qui correspond gagne")
-        .searchable(text: $query, placement: .toolbar, prompt: "Nom, dossier, expression…")
+        .navigationSubtitle("\(model.rules.count) rules · by name, then by content: the first match wins")
+        .searchable(text: $query, placement: .toolbar, prompt: "Name, folder, phrase…")
         .searchFocused($searching)
         .toolbar { toolbar }
         .focusedSceneValue(\.rules, commands)
@@ -70,7 +70,7 @@ struct RulesPane: View {
                 }
                 .onEnded { _ in dragStartWidth = nil })
             .onTapGesture(count: 2) { listWidth = 310 }  // double-click: back to the default
-            .help("Glisser pour élargir la liste · double-clic : largeur par défaut")
+            .help("Drag to widen the list · double-click: default width")
     }
 
     private var sidebar: some View {
@@ -81,12 +81,12 @@ struct RulesPane: View {
                 Label(error, systemImage: "exclamationmark.triangle.fill").foregroundStyle(.red).font(.subheadline)
             }
             if shown.isEmpty, !query.isEmpty {
-                Text("Aucune règle ne contient « \(query) »").foregroundStyle(.secondary)
+                Text("No rule contains “\(query)”").foregroundStyle(.secondary)
             }
             switch sort {
             case .priority where query.isEmpty:
                 ForEach(shown, id: \.rule.id) { row($0.rule, rank: $0.rank) }
-                    .onMove { from, to in model.changeRules(String(localized: "Déplacer")) { $0.move(fromOffsets: from, toOffset: to) } }
+                    .onMove { from, to in model.changeRules(String(localized: "Move")) { $0.move(fromOffsets: from, toOffset: to) } }
             case .priority, .name:
                 ForEach(shown, id: \.rule.id) { row($0.rule, rank: $0.rank) }
             case .folder:
@@ -135,13 +135,13 @@ struct RulesPane: View {
     private func subtitle(_ rule: Rule) -> String {
         let folder = RuleStyle.folderTitle(rule)
         if sort != .folder, !rule.label.localizedStandardContains(folder) {
-            return rule.folder.isEmpty ? String(localized: "reste sur place") : "→ " + folder
+            return rule.folder.isEmpty ? String(localized: "stays in place") : String(localized: "→ \(folder)")
         }
         if !rule.contains.isEmpty {
-            return String(localized: "contient \(rule.contains.map(RuleStyle.quoted).joined(separator: " + "))")
+            return String(localized: "contains \(rule.contains.map(RuleStyle.quoted).joined(separator: " + "))")
         }
-        if !rule.site.isEmpty && rule.filename.isEmpty { return String(localized: "téléchargé depuis \(rule.site)") }
-        if rule.filename.isEmpty { return String(localized: "aucune condition") }
+        if !rule.site.isEmpty && rule.filename.isEmpty { return String(localized: "downloaded from \(rule.site)") }
+        if rule.filename.isEmpty { return String(localized: "no condition") }
         return rule.nameMatch.map(RuleStyle.describe) ?? rule.filename
     }
 
@@ -149,36 +149,36 @@ struct RulesPane: View {
         HStack(spacing: 10) {
             RuleIcon(rule: rule)
             VStack(alignment: .leading, spacing: 1) {
-                Text(rule.label.isEmpty ? String(localized: "Nouvelle règle") : rule.label).lineLimit(1)
+                Text(rule.label.isEmpty ? String(localized: "New Rule") : rule.label).lineLimit(1)
                 Text(subtitle(rule))
                     .font(.subheadline).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
             }
             Spacer(minLength: 4)
             if !rule.isUsable {
                 Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-                    .help(rule.hasCondition ? String(localized: "Expression invalide") : String(localized: "Aucune condition : la règle ne s’applique jamais"))
+                    .help(rule.hasCondition ? String(localized: "Invalid expression") : String(localized: "No condition: the rule never applies"))
             }
             if sort != .priority || !query.isEmpty {
                 Text(verbatim: "#\(rank)").font(.subheadline.monospacedDigit()).foregroundStyle(.secondary)
-                    .help("Rang : les règles s’appliquent dans l’ordre de priorité")
+                    .help("Rank: rules apply in order of priority")
             }
         }
         .padding(.vertical, 3)
         .opacity(rule.enabled ? 1 : 0.45)
         .tag(rule.id)
         .contextMenu {
-            Button(rule.enabled ? String(localized: "Désactiver") : String(localized: "Activer")) { toggle(rule.id) }
-            Button("Dupliquer") { duplicate(rule.id) }
+            Button(rule.enabled ? String(localized: "Disable") : String(localized: "Enable")) { toggle(rule.id) }
+            Button("Duplicate") { duplicate(rule.id) }
             Divider()
-            Button("Monter") { move(rule.id, by: -1) }.disabled(rank == 1)
-            Button("Descendre") { move(rule.id, by: 1) }.disabled(rank == model.rules.count)
+            Button("Move Up") { move(rule.id, by: -1) }.disabled(rank == 1)
+            Button("Move Down") { move(rule.id, by: 1) }.disabled(rank == model.rules.count)
             if !rule.folder.isEmpty {
-                Button("Afficher le dossier dans le Finder") {
+                Button("Show Folder in Finder") {
                     NSWorkspace.shared.open(UserConfig.expand(rule.folder))
                 }
             }
             Divider()
-            Button("Supprimer", role: .destructive) { delete(rule.id) }
+            Button("Delete", role: .destructive) { delete(rule.id) }
         }
     }
 
@@ -198,12 +198,12 @@ struct RulesPane: View {
                 .id(shown.id)
         } else {
             ContentUnavailableView {
-                Label("Aucune règle choisie", systemImage: "line.3.horizontal.decrease.circle")
+                Label("No Rule Selected", systemImage: "line.3.horizontal.decrease.circle")
             } description: {
-                Text("Une règle range et renomme un fichier d’après son nom ou son contenu, avant tout passage par le modèle.")
+                Text("A rule files and renames a file based on its name or content, before the model sees it.")
             } actions: {
-                Button("Nouvelle règle", action: add).buttonStyle(.borderedProminent)
-                Button("Tester un fichier…") { model.chooseTestFile() }.buttonStyle(.bordered)
+                Button("New Rule", action: add).buttonStyle(.borderedProminent)
+                Button("Test a File…") { model.chooseTestFile() }.buttonStyle(.bordered)
             }
         }
     }
@@ -212,37 +212,37 @@ struct RulesPane: View {
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
         ToolbarItemGroup(placement: .primaryAction) {
-            Button("Nouvelle règle", systemImage: "plus", action: add)
-                .help("Nouvelle règle, après celle choisie (⌘N)")
-            Button("Dupliquer", systemImage: "plus.square.on.square") { selection.map(duplicate) }
+            Button("New Rule", systemImage: "plus", action: add)
+                .help("New rule, after the selected one (⌘N)")
+            Button("Duplicate", systemImage: "plus.square.on.square") { selection.map(duplicate) }
                 .disabled(selection == nil)
-                .help("Dupliquer la règle (⌘D)")
-            Button("Supprimer", systemImage: "trash") { selection.map(delete) }
+                .help("Duplicate the rule (⌘D)")
+            Button("Delete", systemImage: "trash") { selection.map(delete) }
                 .disabled(selection == nil)
-                .help("Supprimer la règle (⌫, annulable par ⌘Z)")
+                .help("Delete the rule (⌫, undo with ⌘Z)")
         }
         ToolbarSpacer(.fixed, placement: .primaryAction)
         ToolbarItem(placement: .primaryAction) {
             Menu {
-                Picker("Trier par", selection: $sort) {
+                Picker("Sort By", selection: $sort) {
                     ForEach(RuleSort.allCases) { Label($0.title, systemImage: $0.icon).tag($0) }
                 }
                 .pickerStyle(.inline)
             } label: {
-                Label("Trier", systemImage: "arrow.up.arrow.down")
+                Label("Sort", systemImage: "arrow.up.arrow.down")
             }
-            .help("Trier la liste : l’ordre d’application reste celui de priorité")
+            .help("Sort the list: rules still apply in order of priority")
         }
         ToolbarSpacer(.fixed, placement: .primaryAction)
         ToolbarItem(placement: .primaryAction) {
             Toggle(isOn: $showTester) {
-                Label("Tester", systemImage: "testtube.2")
+                Label("Test", systemImage: "testtube.2")
             }
-            .help("Tester les règles sur un fichier (⌥⌘T) : déposez-le n’importe où dans la fenêtre")
+            .help("Test the rules on a file (⌥⌘T): drop it anywhere in the window")
         }
     }
 
-    /// The Règles menu acts on the selection through this.
+    /// The Rules menu acts on the selection through this.
     private var commands: RulesCommands {
         let i = selectedIndex
         return RulesCommands(
@@ -263,9 +263,9 @@ struct RulesPane: View {
     private var selectedIndex: Int? { model.rules.firstIndex { $0.id == selection } }
 
     private func add() {
-        let rule = Rule(name: String(localized: "Nouvelle règle"))
+        let rule = Rule(name: String(localized: "New Rule"))
         let at = selectedIndex.map { $0 + 1 } ?? model.rules.count
-        model.changeRules(String(localized: "Nouvelle règle")) { $0.insert(rule, at: at) }
+        model.changeRules(String(localized: "New Rule")) { $0.insert(rule, at: at) }
         model.selectedRuleID = rule.id
         query = ""
     }
@@ -274,8 +274,8 @@ struct RulesPane: View {
         guard let i = model.rules.firstIndex(where: { $0.id == id }) else { return }
         var copy = model.rules[i]
         copy.id = UUID()
-        copy.name = String(localized: "\(copy.label) (copie)")
-        model.changeRules(String(localized: "Dupliquer")) { $0.insert(copy, at: i + 1) }
+        copy.name = String(localized: "\(copy.label) (copy)")
+        model.changeRules(String(localized: "Duplicate")) { $0.insert(copy, at: i + 1) }
         model.selectedRuleID = copy.id
     }
 
@@ -284,7 +284,7 @@ struct RulesPane: View {
     /// Deletes and selects the next rule, so ⌫ ⌫ ⌫ walks down the list.
     private func delete(_ id: Rule.ID) {
         guard let i = model.rules.firstIndex(where: { $0.id == id }) else { return }
-        model.changeRules(String(localized: "Supprimer « \(model.rules[i].label) »")) { $0.remove(at: i) }
+        model.changeRules(String(localized: "Delete “\(model.rules[i].label)”")) { $0.remove(at: i) }
         if model.selectedRuleID == id {
             model.selectedRuleID = model.rules.indices.contains(i) ? model.rules[i].id : model.rules.last?.id
         }
@@ -292,12 +292,12 @@ struct RulesPane: View {
 
     private func toggle(_ id: Rule.ID) {
         guard let i = model.rules.firstIndex(where: { $0.id == id }) else { return }
-        model.changeRules(model.rules[i].enabled ? String(localized: "Désactiver") : String(localized: "Activer")) { $0[i].enabled.toggle() }
+        model.changeRules(model.rules[i].enabled ? String(localized: "Disable") : String(localized: "Enable")) { $0[i].enabled.toggle() }
     }
 
     private func move(_ id: Rule.ID, by step: Int) {
         guard let i = model.rules.firstIndex(where: { $0.id == id }), model.rules.indices.contains(i + step) else { return }
-        model.changeRules(step < 0 ? String(localized: "Monter") : String(localized: "Descendre")) { $0.swapAt(i, i + step) }
+        model.changeRules(step < 0 ? String(localized: "Move Up") : String(localized: "Move Down")) { $0.swapAt(i, i + step) }
     }
 
     private func run(_ url: URL) {
@@ -319,9 +319,9 @@ enum RuleSort: String, CaseIterable, Identifiable {
     var id: Self { self }
     var title: String {
         switch self {
-        case .priority: String(localized: "Priorité")
-        case .folder: String(localized: "Dossier de destination")
-        case .name: String(localized: "Nom de règle")
+        case .priority: String(localized: "Priority")
+        case .folder: String(localized: "Destination Folder")
+        case .name: String(localized: "Rule Name")
         }
     }
     var icon: String {
@@ -350,17 +350,17 @@ enum RuleStyle {
     }
 
     static func folderTitle(_ rule: Rule) -> String {
-        rule.folder.isEmpty ? String(localized: "Sur place") : URL(fileURLWithPath: rule.folder).lastPathComponent
+        rule.folder.isEmpty ? String(localized: "In Place") : URL(fileURLWithPath: rule.folder).lastPathComponent
     }
 
     /// A phrase between the language's quotation marks: « … » in French, “…” in English.
-    static func quoted(_ text: String) -> String { String(localized: "« \(text) »") }
+    static func quoted(_ text: String) -> String { String(localized: "“\(text)”") }
 
-    /// "nom : « Facture » … « Power UP » · PDF"
+    /// "name: “Facture” … “Power UP” · PDF"
     static func describe(_ match: NameMatch) -> String {
         var parts: [String] = []
         if !match.cleanWords.isEmpty {
-            parts.append(String(localized: "nom : \(match.cleanWords.map(quoted).joined(separator: " … "))"))
+            parts.append(String(localized: "name: \(match.cleanWords.map(quoted).joined(separator: " … "))"))
         }
         switch match.kind {
         case .any: break
@@ -391,9 +391,9 @@ struct RuleIcon: View {
             }
             .frame(width: size, height: size)
             .saturation(rule.enabled ? 1 : 0)
-            .help(rule.needsText ? String(localized: "D’après le contenu") : String(localized: "D’après le nom"))
+            .help(rule.needsText ? String(localized: "By content") : String(localized: "By name"))
             .accessibilityElement()
-            .accessibilityLabel(rule.needsText ? String(localized: "D’après le contenu") : String(localized: "D’après le nom"))
+            .accessibilityLabel(rule.needsText ? String(localized: "By content") : String(localized: "By name"))
     }
 }
 
@@ -420,11 +420,11 @@ struct RuleTest {
 
     static func run(_ rules: [Rule], _ url: URL, readDate: Rules.DateReader?, sorted: [UserConfig.DatedFolder]) async -> RuleTest {
         let misses = await Rules.nearMisses(rules, for: url).map { i, rule, missing in
-            String(localized: "Règle \(i + 1) « \(rule.label) » : manque \(missing.map(RuleStyle.quoted).joined(separator: ", "))")
+            String(localized: "Rule \(i + 1) “\(rule.label)”: missing \(missing.map(RuleStyle.quoted).joined(separator: ", "))")
         }
         var note: [String] = []
         if Marker.isMarked(url), let original = Marker.originalName(url) {
-            note.append(String(localized: "Déjà traité par Archiviste (avant : « \(original) ») : l’app le laisse de côté, seule la commande archiviste --force le reprend"))
+            note.append(String(localized: "Already handled by Archiviste (was “\(original)”): the app leaves it alone, only the archiviste --force command takes it again"))
         }
         var reading: RuleText.Reading?
         if rules.contains(where: { $0.enabled && $0.needsText }) { reading = await RuleText.reading(url) }
@@ -437,16 +437,16 @@ struct RuleTest {
     static func describe(_ r: RuleText.Reading) -> String {
         let n = r.text?.count ?? 0
         return switch r.source {
-        case .pdfText: String(localized: "Contenu : texte du PDF (\(n) caractères)")
-        case .pdfOCR: String(localized: "Contenu : PDF scanné, lu par OCR (\(n) caractères)")
-        case .imageOCR: String(localized: "Contenu : image lue par OCR (\(n) caractères)")
-        case .document: String(localized: "Contenu : document texte (\(n) caractères)")
-        case .spreadsheet: String(localized: "Contenu : tableur (\(n) caractères)")
-        case .presentation: String(localized: "Contenu : présentation (\(n) caractères)")
-        case .iWork: String(localized: "Contenu : aperçu du document iWork (\(n) caractères)")
-        case .plainText: String(localized: "Contenu : fichier texte (\(n) caractères)")
-        case .unsupported: String(localized: "Contenu illisible : format sans texte, seules les règles sur le nom ou la provenance s’appliquent")
-        case .empty: String(localized: "Contenu illisible : aucun texte trouvé (page vide, document iWork enregistré sans aperçu…)")
+        case .pdfText: String(localized: "Content: PDF text (\(n) characters)")
+        case .pdfOCR: String(localized: "Content: scanned PDF, read by OCR (\(n) characters)")
+        case .imageOCR: String(localized: "Content: image read by OCR (\(n) characters)")
+        case .document: String(localized: "Content: text document (\(n) characters)")
+        case .spreadsheet: String(localized: "Content: spreadsheet (\(n) characters)")
+        case .presentation: String(localized: "Content: presentation (\(n) characters)")
+        case .iWork: String(localized: "Content: iWork document preview (\(n) characters)")
+        case .plainText: String(localized: "Content: text file (\(n) characters)")
+        case .unsupported: String(localized: "Content unreadable: a format with no text, only rules on the name or origin apply")
+        case .empty: String(localized: "Content unreadable: no text found (blank page, iWork document saved without a preview…)")
         }
     }
 }
@@ -472,11 +472,11 @@ private struct TesterPanel: View {
         VStack(spacing: 6) {
             if tester.running {
                 ProgressView().controlSize(.small)
-                Text("Lecture de \(tester.url?.lastPathComponent ?? "…")").font(.subheadline).lineLimit(1).truncationMode(.middle)
+                Text("Reading \(tester.url?.lastPathComponent ?? "…")").font(.subheadline).lineLimit(1).truncationMode(.middle)
             } else {
                 Image(systemName: "arrow.down.doc").font(.system(size: 26, weight: .light)).foregroundStyle(.tint)
-                Text("Déposez un fichier").font(.headline)
-                Text("dans la fenêtre, ou ⌥⌘O").font(.subheadline).foregroundStyle(.secondary)
+                Text("Drop a file").font(.headline)
+                Text("in the window, or ⌥⌘O").font(.subheadline).foregroundStyle(.secondary)
             }
         }
         .frame(maxWidth: .infinity, minHeight: 110)
@@ -490,7 +490,7 @@ private struct TesterPanel: View {
 
     @ViewBuilder private func outcome(_ result: RuleTest, url: URL) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            FileRow(name: result.file, detail: String(localized: "fichier testé"))
+            FileRow(name: result.file, detail: String(localized: "file tested"))
             if let match = result.match {
                 Image(systemName: "arrow.down").foregroundStyle(.secondary).frame(width: 26)
                 FileRow(name: match.name, detail: UserConfig.abbreviate(match.folder.path))
@@ -500,24 +500,24 @@ private struct TesterPanel: View {
                 } label: {
                     HStack(spacing: 8) {
                         RuleIcon(rule: match.rule, size: 20)
-                        Text("Règle \(match.index + 1) · \(match.rule.label)").lineLimit(1)
+                        Text("Rule \(match.index + 1) · \(match.rule.label)").lineLimit(1)
                         Spacer(minLength: 0)
-                        Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+                        Image(systemName: "chevron.forward").foregroundStyle(.tertiary)
                     }
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .help("Afficher cette règle")
+                .help("Show this rule")
                 if match.dateSource != .unused {
-                    Label(match.dateSource == .document ? String(localized: "Date du document, lue par le modèle : \(match.date)")
-                          : match.dateSource == .name ? String(localized: "Date déjà dans le nom : \(match.date)")
-                          : String(localized: "Pas de date dans le document : date du fichier, \(match.date)"),
+                    Label(match.dateSource == .document ? String(localized: "Document date, read by the model: \(match.date)")
+                          : match.dateSource == .name ? String(localized: "Date already in the name: \(match.date)")
+                          : String(localized: "No date in the document: file date, \(match.date)"),
                           systemImage: "calendar")
                         .font(.subheadline).foregroundStyle(.secondary)
                 }
             } else {
-                Label(result.nameable ? String(localized: "Aucune règle : le modèle le nommera")
-                                      : String(localized: "Aucune règle : le fichier ne sera pas touché"),
+                Label(result.nameable ? String(localized: "No rule: the model will name it")
+                                      : String(localized: "No rule: the file won’t be touched"),
                       systemImage: "minus.circle")
                     .foregroundStyle(.secondary)
             }
@@ -526,16 +526,16 @@ private struct TesterPanel: View {
                     .font(.subheadline).foregroundStyle(.secondary)
             }
             if !result.origins.isEmpty {
-                Label(String(localized: "Téléchargé depuis \(result.origins.joined(separator: " · "))"), systemImage: "globe")
+                Label(String(localized: "Downloaded from \(result.origins.joined(separator: " · "))"), systemImage: "globe")
                     .font(.subheadline).foregroundStyle(.secondary).lineLimit(3).truncationMode(.middle)
             }
             if !result.nearMisses.isEmpty {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Presque").font(.headline)
+                    Text("Almost").font(.headline)
                     ForEach(result.nearMisses, id: \.self) { Text($0).font(.subheadline).foregroundStyle(.secondary) }
                 }
             }
-            Button(result.match == nil ? String(localized: "Créer une règle depuis ce fichier") : String(localized: "Créer une variante pour ce fichier")) {
+            Button(result.match == nil ? String(localized: "Create Rule from This File") : String(localized: "Create Variant for This File")) {
                 model.makeRule(from: url, suggestion: result.match.map(Suggestion.init))
             }
             .buttonStyle(.bordered)
@@ -580,38 +580,38 @@ private struct RuleEditor: View {
                 HStack(spacing: 14) {
                     RuleIcon(rule: rule, size: 44)
                     VStack(alignment: .leading, spacing: 2) {
-                        TextField("Nom de la règle", text: $rule.name, prompt: Text("ex. Factures OVH"))
+                        TextField("Rule name", text: $rule.name, prompt: Text("e.g. OVH invoices"))
                             .labelsHidden()
                             .textFieldStyle(.plain)
                             .font(.title2.weight(.semibold))
                         Group {
                             if rule.needsText {
-                                Text("Priorité \(position) sur \(count) · lit le contenu : essayée après les règles sur le nom")
+                                Text("Priority \(position) of \(count) · reads the content: tried after the rules on the name")
                             } else {
-                                Text("Priorité \(position) sur \(count) · sur le nom : essayée avant les règles sur le contenu")
+                                Text("Priority \(position) of \(count) · on the name: tried before the rules on the content")
                             }
                         }
                         .font(.subheadline).foregroundStyle(.secondary)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     ControlGroup {
-                        Button("Monter", systemImage: "chevron.up") { move(-1) }.disabled(position == 1)
-                        Button("Descendre", systemImage: "chevron.down") { move(1) }.disabled(position == count)
+                        Button("Move Up", systemImage: "chevron.up") { move(-1) }.disabled(position == 1)
+                        Button("Move Down", systemImage: "chevron.down") { move(1) }.disabled(position == count)
                     }
                     .labelStyle(.iconOnly)
                     .fixedSize()
-                    .help("Changer la priorité (⌥⌘↑ / ⌥⌘↓)")
-                    Toggle("Active", isOn: $rule.enabled)
+                    .help("Change the priority (⌥⌘↑ / ⌥⌘↓)")
+                    Toggle("Enabled", isOn: $rule.enabled)
                         .toggleStyle(.switch)
                         .labelsHidden()
-                        .help(rule.enabled ? String(localized: "Active (Espace dans la liste pour basculer)") : String(localized: "Désactivée"))
+                        .help(rule.enabled ? String(localized: "Enabled (Space in the list to toggle)") : String(localized: "Disabled"))
                 }
                 .padding(.vertical, 4)
             }
             Section {
                 RuleNameEditor(rule: $rule)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("Le texte contient (toutes ces phrases, une par ligne)")
+                    Text("The text contains (all these phrases, one per line)")
                     TextEditor(text: $phrasesText)
                         .font(.body.monospaced())
                         .frame(minHeight: 54, maxHeight: 110)
@@ -619,69 +619,69 @@ private struct RuleEditor: View {
                         .padding(.horizontal, 2).padding(.vertical, 4)
                         .background(.background, in: RoundedRectangle(cornerRadius: 6))
                         .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(.separator))
-                        .accessibilityLabel("Le texte contient")
+                        .accessibilityLabel("The text contains")
                         .onChange(of: phrasesText) { _, text in
                             let phrases = Self.phrases(text)
                             if phrases != rule.contains { rule.contains = phrases }
                         }
-                    Text("Majuscules et accents ignorés. PDF (scans compris), images, Word, Excel, PowerPoint, OpenDocument, Pages, Numbers, Keynote, fichiers texte.")
+                    Text("Case and accents ignored. PDFs (scans too), images, Word, Excel, PowerPoint, OpenDocument, Pages, Numbers, Keynote, text files.")
                         .font(.subheadline).foregroundStyle(.secondary)
                 }
                 VStack(alignment: .leading, spacing: 3) {
-                    TextField("Téléchargé depuis", text: $rule.from, prompt: Text("ex. impots.gouv.fr"))
-                    Text("Un morceau de l’adresse de la page ou du fichier, comme la « Provenance » des Informations du Finder. Vide : d’où qu’il vienne.")
+                    TextField("Downloaded from", text: $rule.from, prompt: Text("e.g. impots.gouv.fr"))
+                    Text("Part of the page or file address, like “Where from” in the Finder’s Get Info. Empty: wherever it comes from.")
                         .font(.subheadline).foregroundStyle(.secondary)
                 }
             } header: {
-                Label("Quand", systemImage: "line.3.horizontal.decrease")
+                Label("When", systemImage: "line.3.horizontal.decrease")
             } footer: {
                 if !rule.hasCondition {
-                    Text("Ajoutez un nom, une expression ou une provenance : sans condition, la règle ne s’applique jamais.")
+                    Text("Add a name, a phrase or an origin: with no condition, the rule never applies.")
                         .font(.subheadline).foregroundStyle(.orange)
                 }
             }
             Section {
-                LabeledContent("Ranger dans") {
+                LabeledContent("File in") {
                     HStack {
-                        Text(rule.folder.isEmpty ? String(localized: "le même dossier") : rule.folder)
+                        Text(rule.folder.isEmpty ? String(localized: "the same folder") : rule.folder)
                             .foregroundStyle(.secondary).lineLimit(1).truncationMode(.head)
-                        Button("Choisir…", action: chooseFolder)
+                        Button("Choose…", action: chooseFolder)
                         if !rule.folder.isEmpty {
                             Button { rule.folder = "" } label: { Image(systemName: "xmark.circle.fill") }
                                 .buttonStyle(.borderless).foregroundStyle(.secondary)
-                                .help("Laisser le fichier sur place")
+                                .help("Leave the file where it is")
                         }
                     }
                 }
                 if !rule.folder.isEmpty {
                     ClasseurPicker(folder: rule.folder)
                 }
-                TextField("Renommer en", text: $rule.rename, prompt: Text("garder le nom du fichier"))
-                Toggle("Préfixer par la date du document (AAAA-MM-JJ - …)", isOn: $rule.datePrefix)
-                TextField("Étiquettes du Finder", text: $tagsText, prompt: Text("ex. Factures, À payer"))
+                TextField("Rename to", text: $rule.rename, prompt: Text("keep the file name"))
+                Toggle("Prefix with the document date (YYYY-MM-DD - …)", isOn: $rule.datePrefix)
+                TextField("Finder tags", text: $tagsText, prompt: Text("e.g. Invoices, To pay"))
                     .onChange(of: tagsText) { _, text in
                         let tags = text.commaList
                         if tags != rule.tags { rule.tags = tags }
                     }
             } header: {
-                Label("Alors", systemImage: "arrow.turn.down.right")
+                Label("Then", systemImage: "arrow.turn.down.right")
             } footer: {
                 Group {
                     if rule.subfolder != .none && !rule.folder.isEmpty
                         && UserConfig.DatedFolder.find(UserConfig.expand(rule.folder), in: model.settings.datedFolders) == nil {
                         if rule.subfolder == .year {
-                            Text("Cette règle range encore elle-même dans un sous-dossier d’année (ancien format). Choisissez un classement du dossier pour le remplacer.")
+                            Text("This rule still files into a year subfolder itself (old format). Choose a sorting for the folder to replace it.")
                         } else {
-                            Text("Cette règle range encore elle-même dans un sous-dossier de mois (ancien format). Choisissez un classement du dossier pour le remplacer.")
+                            Text("This rule still files into a month subfolder itself (old format). Choose a sorting for the folder to replace it.")
                         }
                     } else {
-                        Text("Le classement par année ou par mois est celui du dossier : il vaut pour toutes les règles qui y rangent et pour les fichiers posés là à la main (page Dossiers). La date est celle du document, lue par le modèle ; à défaut, celle de création du fichier. L’original est sauvegardé comme pour un renommage.")
+                        Text("Sorting by year or by month belongs to the folder: it applies to every rule filing there and to files put there by hand (Folders page). The date is the document’s, read by the model; failing that, the file’s creation date. The original is backed up as for a rename.")
                     }
                 }
                 .font(.subheadline).foregroundStyle(.secondary)
             }
-            Section("Exemple") {
-                FileRow(name: "facture_2026_1185.pdf", detail: "~/Downloads")
+            Section("Example") {
+                FileRow(name: "invoice_2026_1185.pdf", detail: "~/Downloads")
                 FileRow(name: example.name, detail: example.folder)
             }
         }
@@ -704,7 +704,7 @@ private struct RuleEditor: View {
     static func phrases(_ text: String) -> [String] { text.components(separatedBy: .newlines).filter { !$0.isEmpty } }
 
     private var example: (name: String, folder: String) {
-        let sample = UserConfig.expand("~/Downloads/facture_2026_1185.pdf")
+        let sample = UserConfig.expand("~/Downloads/invoice_2026_1185.pdf")
         let d = rule.destination(for: sample, date: Day.today().iso, sorted: model.settings.datedFolders)
         return (d.name, UserConfig.abbreviate(d.folder.path))
     }

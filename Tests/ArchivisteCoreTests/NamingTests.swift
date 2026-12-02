@@ -21,11 +21,11 @@ import Testing
     ("SIRET 247 428 493 19087", "aucun"),
     ("SA", "SA"),  // a form alone is left: nothing better to show
 ])
-func `formes juridiques retirées de l’émetteur`(issuer: String, expected: String) {
+func `legal forms removed from the issuer`(issuer: String, expected: String) {
     #expect(Naming.cleanFields(["issuer": issuer])["issuer"] == expected)
 }
 
-@Test func `mes noms ne sont jamais l’émetteur`() {
+@Test func `my names are never the issuer`() {
     let mine = ["Clémence Martin", "Martin Conseil Solutions"]
     #expect(Naming.cleanFields(["issuer": "MARTIN CONSEIL SOLUTIONS SAS"], myNames: mine)["issuer"] == "aucun")
     #expect(Naming.cleanFields(["issuer": "Martin Conseil"], myNames: mine)["issuer"] == "aucun")
@@ -34,7 +34,7 @@ func `formes juridiques retirées de l’émetteur`(issuer: String, expected: St
     #expect(Naming.cleanFields(["issuer": "Orange"], myNames: ["Orangerie du Parc"])["issuer"] == "Orange")
 }
 
-@Test func `mes noms retirés du détail`() {
+@Test func `my names removed from the detail`() {
     let mine = ["Clémence Martin", "Martin Conseil Solutions"]
     #expect(Naming.cleanFields(["issuer": "Nuage", "detail": "Forfait mobile Martin Conseil"], myNames: mine)["detail"]
             == "Forfait mobile")
@@ -52,11 +52,11 @@ func `formes juridiques retirées de l’émetteur`(issuer: String, expected: St
     ("Caisse d'allocations familiales du Rhône", "CAF du Rhône"),
     ("Sipelia Conseil", "Sipelia Conseil"),  // "Sip…" in a word is not the tax office
 ])
-func `administrations sous leur nom usuel`(issuer: String, expected: String) {
+func `public bodies under their usual name`(issuer: String, expected: String) {
     #expect(Naming.cleanFields(["issuer": issuer])["issuer"] == expected)
 }
 
-@Test func `fiche de paie et relevé : le mois comme détail`() {
+@Test func `payslip and bank statement: the month as detail`() {
     let pay = Naming.cleanFields(["type": "Bulletin de paie", "issuer": "Alpine", "date": "2026-09-30",
                                   "detail": "Salaire de base"], text: "Période du 01/09/2026 au 30/09/2026")
     #expect(pay["detail"] == "Septembre 2026")
@@ -70,7 +70,7 @@ func `administrations sous leur nom usuel`(issuer: String, expected: String) {
     #expect(invoice["detail"] == "Fibre")
 }
 
-@Test func `un nom de fichier relu en champs (stratégie filename)`() {
+@Test func `a file name read back into fields (filename strategy)`() {
     let f = Naming.parseName("2025-03-14 - Relevé de compte Banque Rhodanienne - Octobre 2025", types: Config.types)
     #expect(f["date"] == "2025-03-14")
     #expect(f["type"] == "Relevé de compte")
@@ -82,7 +82,7 @@ func `administrations sous leur nom usuel`(issuer: String, expected: String) {
     #expect(g["detail"] == "Stream Deck")
 }
 
-@Test func `stratégies : lues depuis la ligne de commande`() {
+@Test func `strategies: read from the command line`() {
     #expect(Strategy("baseline") == .baseline)
     #expect(Strategy("reasoning+twoPass")?.description == "reasoning+twoPass")
     #expect(Strategy("nimportequoi") == nil)
@@ -90,7 +90,7 @@ func `administrations sous leur nom usuel`(issuer: String, expected: String) {
     #expect(Strategy.app.description == "reasoning+twoPass+headTail+guards+blend")
 }
 
-@Test func `nom complet : émetteur nettoyé, le reste intact`() {
+@Test func `full name: issuer cleaned, the rest untouched`() {
     let fields = Naming.cleanFields(["type": "Facture", "issuer": "Amazon EU S.à r.l.", "date": "2026-11-18",
                                      "detail": "Elgato Stream Deck Neo", "amount": "88.00 EUR"])
     #expect(Naming.buildFilename(fields, original: "invoice3.pdf", today: Day(iso: "2026-11-25")!)

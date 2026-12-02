@@ -19,7 +19,7 @@ struct Fixture: Decodable, Sendable {
     }
     struct FixCase: Decodable, Sendable, CustomTestStringConvertible {
         let s: String, sentence: Bool, expected: String
-        var testDescription: String { "\(s) (\(sentence ? "phrase" : "nom"))" }
+        var testDescription: String { "\(s) (\(sentence ? "sentence" : "name"))" }
     }
     struct Trim: Decodable, Sendable, CustomTestStringConvertible {
         let s: String, limit: Int, expected: String
@@ -52,51 +52,51 @@ struct Fixture: Decodable, Sendable {
 private let fx = Fixture.shared
 private let today = Day(iso: fx.today)!
 
-@Suite struct `Parité avec le script Python` {
+@Suite struct `Parity with the Python script` {
     // The prompt itself now moves on from the script's, measured with `archiviste --eval` on
     // corpus/ rather than pinned here; the type lists still match.
-    @Test func `types identiques`() {
+    @Test func `same types`() {
         #expect(Config.types == fx.types)
         #expect(Config.imageTypes == fx.image_types)
     }
 
     @Test(arguments: fx.fix_case)
-    func `casse`(_ c: Fixture.FixCase) {
+    func `letter case`(_ c: Fixture.FixCase) {
         #expect(Naming.fixCase(c.s, sentence: c.sentence) == c.expected)
     }
 
     @Test(arguments: fx.sanitize)
-    func `nettoyage`(_ c: Fixture.Text) {
+    func `cleanup`(_ c: Fixture.Text) {
         #expect(Naming.sanitize(c.s) == c.expected)
     }
 
     @Test(arguments: fx.parse_amount)
-    func `montant`(_ c: Fixture.OptText) {
+    func `amount`(_ c: Fixture.OptText) {
         #expect(Naming.parseAmount(c.s) == c.expected)
     }
 
     @Test(arguments: fx.trim_words)
-    func `coupe aux mots`(_ c: Fixture.Trim) {
+    func `cut at word boundaries`(_ c: Fixture.Trim) {
         #expect(Naming.trimWords(c.s, c.limit) == c.expected)
     }
 
     @Test(arguments: fx.date_candidates)
-    func `dates candidates`(_ c: Fixture.Cand) {
+    func `candidate dates`(_ c: Fixture.Cand) {
         #expect(Candidates.dates(c.text, today: today) == c.expected)
     }
 
     @Test(arguments: fx.amount_candidates)
-    func `montants candidats`(_ c: Fixture.Cand) {
+    func `candidate amounts`(_ c: Fixture.Cand) {
         #expect(Candidates.amounts(c.text) == c.expected)
     }
 
     @Test(arguments: fx.build_filename)
-    func `nom final`(_ c: Fixture.Case) {
+    func `final name`(_ c: Fixture.Case) {
         #expect(Naming.buildFilename(c.fields, original: c.original, captureDate: c.capture, today: today) == c.expected)
     }
 }
 
-@Test func `sauvegardes et fichiers déjà nommés`() {
+@Test func `backups and files already named`() {
     #expect(Files.backupName("x.pdf", day: Day(2026, 10, 1)!) == "RENAME BACKUP 2026-10-01 - x.pdf")
     #expect(Naming.isNamed("2026-11-05 - Facture EDF.pdf"))
     #expect(!Naming.isNamed("2026-11-05-Facture.pdf"))
@@ -105,7 +105,7 @@ private let today = Day(iso: fx.today)!
     #expect("/a/b.c/file".pySplitExt == ("/a/b.c/file", ""))
 }
 
-@Test func `page géante rendue à taille plafonnée`() throws {
+@Test func `huge page rendered at a capped size`() throws {
     // A 5 m × 5 m page would be ~28 000 px at 144 dpi without the cap.
     let page = try #require(PDFKitTestPage.make(width: 14_400, height: 14_400))
     let img = try #require(Extractor.render(page, dpi: Config.ocrDPI))

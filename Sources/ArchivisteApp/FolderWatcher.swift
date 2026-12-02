@@ -44,7 +44,7 @@ final class FolderWatcher {
         let fd = open(url.path, O_EVTONLY)
         guard fd >= 0 else {
             Logger(subsystem: "com.github.czj.archiviste", category: "watch")
-                .error("Impossible de surveiller \(url.path, privacy: .private)")
+                .error("Cannot watch \(url.path, privacy: .private)")
             return
         }
         // Dispatch sources predate Swift concurrency; the handler runs on the main queue.

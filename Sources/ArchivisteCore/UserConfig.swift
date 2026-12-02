@@ -137,7 +137,7 @@ public struct UserConfig: Codable, Equatable, Sendable {
 
         /// The rule that dates a loose file of this folder (matches any name).
         public var rule: Rule {
-            Rule(name: "Classement par date", filename: ".", folder: path, subfolder: subfolder, datePrefix: datePrefix)
+            Rule(name: String(localized: "Sort by date"), filename: ".", folder: path, subfolder: subfolder, datePrefix: datePrefix)
         }
 
         /// The classeur for `folder`, if it is one. Switched off or not: `enabled` only stops

@@ -14,12 +14,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return false
     }
 
-    /// Set by an explicit "Quitter Archiviste" (menu bar icon): no question then.
+    /// Set by an explicit "Quit Archiviste" (menu bar icon): no question then.
     static var quitting = false
 
     /// ⌘Q on a menu bar app usually means "close this", rarely "stop watching my folders": ask
     /// (or do what was chosen once and for all). A quit sent by the system (logout, the Dock's
-    /// Quitter, `osascript`) arrives as an Apple event and goes through untouched.
+    /// Quit, `osascript`) arrives as an Apple event and goes through untouched.
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         let event = NSAppleEventManager.shared().currentAppleEvent
         if Self.quitting || event?.eventID == kAEQuitApplication { return .terminateNow }
@@ -30,16 +30,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return .terminateCancel
         case .ask:
             let alert = NSAlert()
-            alert.messageText = String(localized: "Quitter Archiviste ?")
+            alert.messageText = String(localized: "Quit Archiviste?")
             alert.informativeText = String(localized: """
-                En arrière-plan, il continue de surveiller vos dossiers, sans fenêtre. \
-                Quitté, il rattrapera au prochain lancement ce qui sera arrivé entre-temps.
+                In the background, it keeps watching your folders, with no window. \
+                If it quits, it catches up at the next launch on whatever arrived in the meantime.
                 """)
-            alert.addButton(withTitle: String(localized: "Laisser tourner"))
-            alert.addButton(withTitle: String(localized: "Quitter"))
-            alert.addButton(withTitle: String(localized: "Annuler")).keyEquivalent = "\u{1b}"
+            alert.addButton(withTitle: String(localized: "Keep Running"))
+            alert.addButton(withTitle: String(localized: "Quit"))
+            alert.addButton(withTitle: String(localized: "Cancel")).keyEquivalent = "\u{1b}"
             alert.showsSuppressionButton = true
-            alert.suppressionButton?.title = String(localized: "Ne plus demander (modifiable dans Réglages › Général)")
+            alert.suppressionButton?.title = String(localized: "Don’t ask again (can be changed in Settings › General)")
             let answer = alert.runModal()
             let remember = alert.suppressionButton?.state == .on
             switch answer {
@@ -74,7 +74,7 @@ struct ArchivisteApp: App {
     }
 
     var body: some Scene {
-        // The menu bar icon opens the main window; Réglages… the Settings window.
+        // The menu bar icon opens the main window; Settings… the Settings window.
         let _ = status.open = { [openWindow] in openWindow(id: MainWindow.id) }
         let _ = delegate.open = { [status] in status.show(nil) }
         let _ = status.openSettings = { [openSettings] in openSettings() }

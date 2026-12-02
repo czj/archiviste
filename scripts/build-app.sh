@@ -25,10 +25,10 @@ cp "$BIN/ArchivisteApp" "$APP/Contents/MacOS/ArchivisteApp"
 if ! xcrun actool "$ROOT/Resources/AppIcon.icon" --compile "$APP/Contents/Resources" --platform macosx \
      --minimum-deployment-target 27.0 --app-icon AppIcon \
      --output-partial-info-plist "$ROOT/build/icon-partial.plist" > "$ROOT/build/actool.log"; then
-  echo "✗ actool : voir build/actool.log" >&2
+  echo "✗ actool: see build/actool.log" >&2
   exit 1
 fi
-# UI strings (French source, English) → fr.lproj and en.lproj
+# UI strings (English source, translated) → one .lproj per language
 for catalog in Resources/Localizable.xcstrings Resources/InfoPlist.xcstrings; do
   xcrun xcstringstool compile "$catalog" --output-directory "$APP/Contents/Resources"
 done
@@ -38,10 +38,10 @@ keychain=()
 if security find-identity -p codesigning "${keychain[@]}" | grep -qF "\"$identity\""; then
   codesign --force --timestamp=none ${keychain:+--keychain} "${keychain[@]}" --sign "$identity" "$APP"
 elif [[ ${ARCHIVISTE_REQUIRE_SIGNATURE:-} == 1 ]]; then
-  echo "✗ pas d’identité de signature « $identity », et une signature est exigée" >&2
+  echo "✗ no signing identity \"$identity\", and a signature is required" >&2
   exit 1
 else
-  echo "(pas d’identité « $identity » : signature ad hoc, macOS redemandera les autorisations)" >&2
+  echo "(no identity \"$identity\": ad hoc signature, macOS will ask for permissions again)" >&2
   codesign --force --sign - --timestamp=none "$APP"
 fi
 codesign --verify --strict "$APP"
@@ -56,5 +56,5 @@ if [[ "${1:-}" != "--no-install" ]]; then
          ~/Applications/"PDF Namer.app" ~/.local/bin/pdf-namer
   cp -R "$APP" /Applications/
   cp "$BIN/archiviste" ~/.local/bin/archiviste
-  echo "✓ installé : /Applications/Archiviste.app et ~/.local/bin/archiviste"
+  echo "✓ installed: /Applications/Archiviste.app and ~/.local/bin/archiviste"
 fi

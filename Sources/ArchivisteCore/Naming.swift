@@ -289,8 +289,7 @@ public enum Naming {
         if !t.isEmpty { out.append(fixCase(t, sentence: true).upperFirst) }
         if let d = f["date"], let day = Day(iso: d) {
             let fmt = DateFormatter()
-            fmt.locale = Locale(identifier: "fr_FR")
-            fmt.dateFormat = "d MMM yyyy"
+            fmt.setLocalizedDateFormatFromTemplate("d MMM yyyy")  // the user's language and order
             out.append(fmt.string(from: day.date()))
         }
         if amountTypes.contains(where: { t.lowercased().contains($0) }), let a = parseAmount(f["amount"] ?? "") {

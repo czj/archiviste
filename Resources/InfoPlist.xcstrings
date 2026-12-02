@@ -1,5 +1,5 @@
 {
-  "sourceLanguage" : "fr",
+  "sourceLanguage" : "en",
   "strings" : {
     "NSAppleEventsUsageDescription" : {
       "comment" : "Privacy - AppleEvents Sending Usage Description",
@@ -15,6 +15,198 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Archiviste lit dans Mail les mails de vos libellés Gmail pour en ranger les PDF, et leur ajoute un libellé une fois traités."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يقرأ Archiviste رسائل تصنيفات Gmail في البريد لترتيب ملفات PDF الخاصة بها، ويضع عليها تصنيفًا بعد الانتهاء."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’Archiviste llegeix al Mail els correus de les teves etiquetes de Gmail per arxivar-ne els PDF, i els posa una etiqueta un cop processats."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste čte v Mailu e-maily z vašich štítků Gmailu, aby zařadil jejich PDF, a po zpracování je označí štítkem."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste læser mails fra dine Gmail-etiketter i Mail for at arkivere deres PDF’er og giver dem en etiket, når det er gjort."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste liest die Mails deiner Gmail-Labels in Mail, um ihre PDFs abzulegen, und versieht sie danach mit einem Label."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Archiviste διαβάζει στο Mail τα email των ετικετών σας του Gmail για να αρχειοθετήσει τα PDF τους, και τους προσθέτει ετικέτα όταν ολοκληρωθεί η επεξεργασία."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste lee en Mail los correos de tus etiquetas de Gmail para archivar sus PDF, y les añade una etiqueta una vez procesados."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste lukee Gmail-tunnisteidesi viestit Mailissa arkistoidakseen niiden PDF:t ja lisää viesteihin tunnisteen, kun ne on käsitelty."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste קורא את ההודעות של תוויות Gmail שלך ב״דואר״ כדי לתייק את קובצי ה-PDF שלהן, ומסמן אותן בתווית בסיום."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste मेल में आपके Gmail लेबल वाले संदेश पढ़ता है ताकि उनके PDF फ़ाइल कर सके, और काम पूरा होने पर उन पर लेबल लगाता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste u Mailu čita poruke vaših Gmail oznaka kako bi razvrstao njihove PDF-ove te ih označava nakon obrade."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az Archiviste a Mailben olvassa a Gmail-címkéi leveleit, hogy iktassa a PDF-jeiket, majd feldolgozás után címkével látja el őket."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste membaca email dari label Gmail Anda di Mail untuk mengarsipkan PDF-nya, dan memberinya label setelah selesai."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste legge in Mail le e-mail delle tue etichette Gmail per archiviarne i PDF, e assegna loro un’etichetta una volta elaborate."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste は、“メール”で Gmail ラベルのメールを読み取って PDF を整理し、処理が終わったメールにラベルを付けます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste는 Mail에서 Gmail 라벨의 메일을 읽어 PDF를 정리하고, 처리가 끝나면 라벨을 붙입니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste membaca e-mel label Gmail anda dalam Mail untuk memfailkan PDF-nya, dan melabelkannya setelah selesai."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste leser e-postene for Gmail-etikettene dine i Mail for å arkivere PDF-ene deres, og setter en etikett på dem når de er behandlet."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste leest de mails van je Gmail-labels in Mail om hun pdf’s op te bergen, en voorziet ze daarna van een label."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste odczytuje w aplikacji Poczta maile z Twoich etykiet Gmail, aby odłożyć ich PDF-y, i po przetworzeniu oznacza je etykietą."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Archiviste lê no Mail os e-mails dos seus marcadores do Gmail para arquivar os PDFs deles, e adiciona um marcador depois de processá-los."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Archiviste lê no Mail os e-mails das suas etiquetas do Gmail para arquivar os respetivos PDF, e adiciona-lhes uma etiqueta depois de processados."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste citește în Mail e-mailurile din etichetele dvs. Gmail pentru a le clasa PDF-urile și le etichetează după procesare."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste читает в Почте письма с Вашими ярлыками Gmail, чтобы разложить их PDF, и помечает их ярлыком после обработки."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste číta v Maile e-maily z vašich štítkov Gmailu, aby zaradil ich PDF, a po spracovaní ich označí štítkom."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste läser breven för dina Gmail-etiketter i Mail för att arkivera deras PDF-filer och sätter en etikett på dem när de är klara."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste อ่านข้อความของป้ายกำกับ Gmail ของคุณในเมล เพื่อจัดเก็บ PDF ของข้อความเหล่านั้น และใส่ป้ายกำกับเมื่อจัดการเสร็จแล้ว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste, PDF’lerini yerleştirmek için Gmail etiketlerinizdeki e-postaları Mail’de okur ve işlem bitince bunları etiketler."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste читає в Пошті листи з вашими мітками Gmail, щоб розкласти їхні PDF, і позначає їх міткою після обробки."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste đọc thư của các nhãn Gmail của bạn trong Mail để xếp các tệp PDF, và gắn nhãn cho thư sau khi xong."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste会在“邮件”中读取你的Gmail标签下的邮件以归档其中的PDF，并在处理完成后为邮件加上标签。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiviste會在「郵件」中讀取你的Gmail標籤下的郵件以歸檔其中的PDF，並在處理完成後為郵件加上標籤。"
           }
         }
       }
@@ -33,6 +225,198 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "© 2026 Clément Joubert · Licence MIT"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · ترخيص MIT"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · Llicència MIT"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · Licence MIT"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · MIT-licens"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · MIT-Lizenz"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · Άδεια MIT"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · Licencia MIT"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · MIT-lisenssi"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · רישיון MIT"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · MIT लाइसेंस"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · MIT licenca"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · MIT licenc"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · Lisensi MIT"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · Licenza MIT"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · MIT ライセンス"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · MIT 라이선스"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · Lesen MIT"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · MIT-lisens"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · MIT-licentie"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · Licencja MIT"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · Licença MIT"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · Licença MIT"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · Licență MIT"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · Лицензия MIT"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · Licencia MIT"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · MIT-licens"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · สัญญาอนุญาต MIT"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · MIT Lisansı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · Ліцензія MIT"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · Giấy phép MIT"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · MIT许可证"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 Clément Joubert · MIT授權條款"
           }
         }
       }

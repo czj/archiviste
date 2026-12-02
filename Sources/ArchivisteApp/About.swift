@@ -16,11 +16,11 @@ enum About {
             .paragraphStyle: style,
         ]
         let credits = NSMutableAttributedString(
-            string: String(localized: "Renomme vos PDF, scans et images d’après leur contenu, entièrement sur votre Mac.") + "\n\n",
+            string: String(localized: "Renames your PDFs, scans and images from their content, entirely on your Mac.") + "\n\n",
             attributes: small)
         var link = small
         link[.link] = repository
-        credits.append(NSAttributedString(string: String(localized: "Code source sur GitHub"), attributes: link))
+        credits.append(NSAttributedString(string: String(localized: "Source code on GitHub"), attributes: link))
         NSApp.activate()
         NSApp.orderFrontStandardAboutPanel(options: [.credits: credits])
     }

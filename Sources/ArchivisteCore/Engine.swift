@@ -10,8 +10,8 @@ public enum EngineError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .unavailable(let reason):
-            "Modèle Apple indisponible (\(reason)). Réglages → Apple Intelligence et Siri doit être activé."
-        case .model(let msg): "modèle Apple : \(msg)"
+            String(localized: "Apple model unavailable (\(reason)). Turn on Apple Intelligence in System Settings › Apple Intelligence & Siri.")
+        case .model(let msg): String(localized: "Apple model: \(msg)")
         }
     }
 }

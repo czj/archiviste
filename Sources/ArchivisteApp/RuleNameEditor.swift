@@ -18,11 +18,11 @@ struct RuleNameEditor: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("Le nom du fichier")
+                Text("The file name")
                 Spacer()
                 Picker("Mode", selection: Binding(get: { advanced }, set: switchMode)) {
-                    Text("Mots").tag(false)
-                    Text("Expression régulière").tag(true)
+                    Text("Words").tag(false)
+                    Text("Regular expression").tag(true)
                 }
                 .pickerStyle(.segmented)
                 .labelsHidden()
@@ -39,13 +39,13 @@ struct RuleNameEditor: View {
         }
         // Undone or edited in rules.json into a regex that words can't say: show it as such.
         .onChange(of: rule.filename) { _, _ in if !advanced && rule.nameMatch == nil { advanced = true } }
-        .confirmationDialog("Repartir de mots ?", isPresented: $confirmReset) {
-            Button("Effacer l’expression", role: .destructive) {
+        .confirmationDialog("Start over with words?", isPresented: $confirmReset) {
+            Button("Clear the expression", role: .destructive) {
                 rule.filename = ""
                 advanced = false
             }
         } message: {
-            Text("Cette expression dit plus que des mots dans un ordre (alternatives, chiffres, caractères au choix…) : elle ne se traduit pas en mots.")
+            Text("This expression says more than words in an order (alternatives, digits, character choices…): it can't be turned into words.")
         }
     }
 
@@ -55,14 +55,14 @@ struct RuleNameEditor: View {
 
     private var regexField: some View {
         VStack(alignment: .leading, spacing: 3) {
-            TextField("Nom du fichier", text: $rule.filename, prompt: Text("expression régulière, ex. ^Facture_EDF_"))
+            TextField("File name", text: $rule.filename, prompt: Text("regular expression, e.g. ^Facture_EDF_"))
                 .labelsHidden()
                 .textFieldStyle(.roundedBorder)
                 .font(.body.monospaced())
             if rule.patternError != nil {
-                Text("Expression invalide").font(.subheadline).foregroundStyle(.red)
+                Text("Invalid expression").font(.subheadline).foregroundStyle(.red)
             } else {
-                Text("Vide : tout nom convient. (?i) au début ignore la casse.").font(.subheadline).foregroundStyle(.secondary)
+                Text("Empty: any name matches. (?i) at the start ignores case.").font(.subheadline).foregroundStyle(.secondary)
             }
         }
     }
@@ -79,12 +79,12 @@ private struct WordsEditor: View {
             FlowLayout(spacing: 6) {
                 ForEach(Array(match.cleanWords.enumerated()), id: \.offset) { i, word in
                     if i > 0 {
-                        Text("puis").font(.subheadline).foregroundStyle(.secondary)
+                        Text("then").font(.subheadline).foregroundStyle(.secondary)
                     }
                     WordChip(word: word) { remove(at: i) }
                 }
-                TextField("Mot", text: $newWord,
-                          prompt: Text(match.cleanWords.isEmpty ? "Ajouter un mot du nom, ex. Facture" : "Ajouter un mot"))
+                TextField("Word", text: $newWord,
+                          prompt: Text(match.cleanWords.isEmpty ? "Add a word of the name, e.g. Invoice" : "Add a word"))
                     .labelsHidden()
                     .textFieldStyle(.plain)
                     .focused($typing)
@@ -99,23 +99,23 @@ private struct WordsEditor: View {
             .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(.separator))
 
             if !match.cleanWords.isEmpty {
-                Toggle("Le nom commence par le premier mot", isOn: $match.atStart)
+                Toggle("The name starts with the first word", isOn: $match.atStart)
             }
-            Picker("Type de fichier", selection: Binding(
+            Picker("Kind of file", selection: Binding(
                 get: { match.kind },
                 set: { if $0 != .custom { match.extensions = $0.extensions } })) {
                 ForEach(NameMatch.Kind.allCases.filter { $0 != .custom }) { Text($0.title).tag($0) }
                 if match.kind == .custom {
-                    Text("Autres : \(match.extensions.joined(separator: ", "))").tag(NameMatch.Kind.custom)
+                    Text("Others: \(match.extensions.joined(separator: ", "))").tag(NameMatch.Kind.custom)
                 }
             }
             VStack(alignment: .leading, spacing: 2) {
-                Text("Majuscules ignorées ; espace, _ et - se valent. N’importe quoi peut se trouver entre les mots.")
+                Text("Case ignored; space, _ and - are the same. Anything may come between the words.")
                 if !match.pattern.isEmpty {
-                    Text("Expression : \(Text(match.pattern).font(.subheadline.monospaced()))")
+                    Text("Expression: \(Text(match.pattern).font(.subheadline.monospaced()))")
                         .textSelection(.enabled)
                 } else {
-                    Text("Sans mot ni type : tout nom convient.")
+                    Text("No word nor kind: any name matches.")
                 }
             }
             .font(.subheadline).foregroundStyle(.secondary)
@@ -146,8 +146,8 @@ private struct WordChip: View {
             Button(action: remove) { Image(systemName: "xmark.circle.fill") }
                 .buttonStyle(.plain)
                 .foregroundStyle(.secondary)
-                .help("Retirer « \(word) »")
-                .accessibilityLabel("Retirer \(word)")
+                .help("Remove “\(word)”")
+                .accessibilityLabel("Remove \(word)")
         }
         .padding(.leading, 9).padding(.trailing, 5).padding(.vertical, 3)
         .background(Color.accentColor.opacity(0.15), in: Capsule())
@@ -165,18 +165,18 @@ private struct NameMatchesPreview: View {
             let hits = names.filter(rule.matchesName)
             VStack(alignment: .leading, spacing: 3) {
                 Label(hits.isEmpty
-                      ? String(localized: "Aucun des \(names.count) derniers fichiers n’a un tel nom")
-                      : String(localized: "Parmi les \(names.count) derniers fichiers, \(hits.count) ont un tel nom"),
+                      ? String(localized: "None of the last \(names.count) files has such a name")
+                      : String(localized: "Of the last \(names.count) files, \(hits.count) have such a name"),
                       systemImage: hits.isEmpty ? "circle.dashed" : "checkmark.circle")
                 ForEach(hits.prefix(4), id: \.self) { name in
                     Text(name).lineLimit(1).truncationMode(.middle).padding(.leading, 22)
                 }
                 if hits.count > 4 {
-                    Text("et \(hits.count - 4) autre(s)").padding(.leading, 22)
+                    Text("and \(hits.count - 4) more").padding(.leading, 22)
                 }
             }
             .font(.subheadline).foregroundStyle(.secondary)
-            .help("Le nom d’origine des fichiers de l’historique. Une règle qui lit aussi le contenu en prendra peut-être moins.")
+            .help("The original name of the files in the history. A rule that also reads the content may take fewer.")
         }
     }
 }
@@ -184,13 +184,13 @@ private struct NameMatchesPreview: View {
 extension NameMatch.Kind {
     var title: String {
         switch self {
-        case .any: String(localized: "Tous les fichiers")
+        case .any: String(localized: "All files")
         case .pdf: String(localized: "PDF")
         case .image: String(localized: "Images")
         case .audio: String(localized: "Audio")
-        case .video: String(localized: "Vidéos")
-        case .sheet: String(localized: "Tableurs")
-        case .custom: String(localized: "Autres")
+        case .video: String(localized: "Videos")
+        case .sheet: String(localized: "Spreadsheets")
+        case .custom: String(localized: "Others")
         }
     }
 }
