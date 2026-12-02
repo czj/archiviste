@@ -149,21 +149,11 @@ struct GeneralPane: View {
                                       comment: "Short button revealing a file")) { model.openConfigFolder() }
                     }
                 }
-                if model.localKeys.isEmpty {
-                    Text("This Mac follows config.json.").font(.subheadline).foregroundStyle(.secondary)
-                } else {
-                    HStack {
-                        Text("Specific to this Mac: \(model.localKeys.joined(separator: ", "))")
-                            .font(.subheadline).foregroundStyle(.secondary)
-                        Spacer()
-                        Button("Revert to config.json") { model.resetLocalConfig() }
-                    }
-                }
                 if let configError = model.configError {
                     Text(configError).font(.subheadline).foregroundStyle(.red)
                 }
             } footer: {
-                Text("config.json is the shared configuration (to keep with your dotfiles); the app never changes it. What you change here goes to config.local.json, which only applies to this Mac. The archiviste command reads both.")
+                Text("Settings and rules are saved in config.json and rules.json in this folder, which the archiviste command reads too. Earlier versions are kept in its “backups” folder.")
                     .font(.subheadline).foregroundStyle(.secondary)
             }
         }
@@ -199,6 +189,19 @@ struct CleanupPane: View {
                     Spacer()
                     if let last = model.lastHousekeeping { Text(last).font(.subheadline).foregroundStyle(.secondary) }
                 }
+            }
+            Section {
+                Toggle("Back up settings and rules", isOn: $model.settings.configBackups)
+                Picker("Backups to keep", selection: $model.settings.configBackupsKept) {
+                    // A number written by hand in config.json, none of these, is shown as it is.
+                    ForEach(Set([7, 30, 90, 365, model.settings.configBackupsKept]).sorted(), id: \.self) { n in
+                        Text(n, format: .number).tag(n)
+                    }
+                }
+                .disabled(!model.settings.configBackups)
+            } footer: {
+                Text("Before config.json or rules.json is changed, its previous version is copied to the “backups” folder of the configuration folder, at most once a day. Beyond the number kept, the oldest are deleted.")
+                    .font(.subheadline).foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)
