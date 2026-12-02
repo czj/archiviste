@@ -310,9 +310,10 @@ Apache-2.0), downloaded into `corpus/public/` (not versioned):
 
 ## Building
 
-    scripts/build-app.sh               # release build, signs, installs in /Applications
-                                       # and the command in ~/.local/bin
-    scripts/build-app.sh --no-install  # only build/Archiviste.app
+    scripts/build-app.sh               # release build, signs, installs "Archiviste Dev"
+                                       # in /Applications, beside Archiviste
+    scripts/build-app.sh --no-install  # only build/Archiviste Dev.app
+    scripts/import-dev-identity.sh     # once per Mac: the "Archiviste Dev" identity, from 1Password
     scripts/release.sh                 # from a clean main: tests, build, GitHub release of the
                                        # Info.plist version, notes taken from the CHANGELOG (tag v1.2.0)
     swift test
@@ -332,9 +333,15 @@ Release". Its key is stored, as a base64-encoded `.p12`, with its password, in t
 environment `release`, restricted to `main`. The workflow imports it into a throwaway
 keychain (`scripts/import-certificate.sh`), then deletes it. The certificate's SHA-1
 fingerprint is in `Sources/ArchivisteCore/Release.swift` and `scripts/install.sh`: the app
-and the install script refuse any other signature. Locally, `scripts/build-app.sh` signs
-with the "Archiviste Dev" identity if you create one (a self-signed certificate of your
-own), else ad hoc: macOS then asks for permissions again at each build.
+and the install script refuse any other signature.
+
+**Test builds**: `scripts/build-app.sh` makes "Archiviste Dev" (`com.github.czj.archiviste.dev`),
+which installs beside Archiviste and never replaces it. It has its own permissions and
+preferences, keeps its settings and rules in `~/.config/archiviste-dev`, leaves
+`~/.local/bin/archiviste` alone and never updates itself. It is signed with the "Archiviste
+Dev" identity, a self-signed certificate kept in 1Password: `scripts/import-dev-identity.sh`
+puts it in the login keychain, once per Mac, so macOS keeps the test build's permissions from
+one build to the next. Without it the build is signed ad hoc and macOS asks again each time.
 
 Xcode must be selected (`sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`):
 the script compiles the icon (`Resources/AppIcon.icon`, Icon Composer format with Liquid

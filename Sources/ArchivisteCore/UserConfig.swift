@@ -203,7 +203,9 @@ public struct UserConfig: Codable, Equatable, Sendable {
     public var backupMaxAge: Int? { backupMaxAgeDays > 0 ? backupMaxAgeDays : nil }
     public var expireMaxAge: Int? { expireMaxAgeDays > 0 ? expireMaxAgeDays : nil }
 
+    /// `archiviste-dev` for Archiviste Dev, so a test build never touches the real settings and rules.
     public static var directory: URL {
+        if Release.isDevBuild { return configBase.appendingPathComponent("archiviste-dev") }
         _ = migrated
         return configBase.appendingPathComponent("archiviste")
     }

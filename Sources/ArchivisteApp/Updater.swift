@@ -38,7 +38,8 @@ final class Updater {
     @ObservationIgnored private let log = Logger(subsystem: "com.github.czj.archiviste", category: "update")
 
     func start() {
-        guard loop == nil, Bundle.main.bundleIdentifier != nil else { return }  // not from `swift run`
+        // Neither from `swift run` nor in Archiviste Dev (an update would replace it with the release).
+        guard loop == nil, Bundle.main.bundleIdentifier != nil, !Release.isDevBuild else { return }
         loop = Task { [weak self] in
             while !Task.isCancelled {
                 if self?.automatic == true { await self?.check() }
@@ -56,7 +57,7 @@ final class Updater {
     /// `notify`: a notification the first time a version is found, for the automatic checks; a
     /// check asked for (menus, Settings) answers on screen instead.
     func check(notify: Bool = true) async {
-        guard state != .checking, state != .installing else { return }
+        guard state != .checking, state != .installing, !Release.isDevBuild else { return }
         state = .checking
         do {
             var request = URLRequest(url: URL(string: "https://api.github.com/repos/\(Release.repository)/releases/latest")!)

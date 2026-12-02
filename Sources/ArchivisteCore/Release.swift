@@ -4,6 +4,11 @@ import Foundation
 public enum Release {
     public static let repository = "czj/archiviste"
     public static let bundleID = "com.github.czj.archiviste"
+    /// A build signed "Archiviste Dev" (scripts/build-app.sh) is "Archiviste Dev",
+    /// `com.github.czj.archiviste.dev`: it lives beside the installed app, with its own
+    /// permissions, preferences and config folder, and never updates itself.
+    public static let devBundleID = bundleID + ".dev"
+    public static var isDevBuild: Bool { Bundle.main.bundleIdentifier == devBundleID }
     /// SHA-1 of the "Archiviste Release" certificate (self-signed), which signs every published app:
     /// macOS keeps its permissions (Automation of Mail…) from one version to the next.
     public static let certificateSHA1 = "dab2a6c1e10ea4f7b169bb54c60595183e37c439"

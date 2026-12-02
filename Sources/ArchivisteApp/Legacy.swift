@@ -1,3 +1,4 @@
+import ArchivisteCore
 import Foundation
 import ServiceManagement
 
@@ -12,6 +13,7 @@ enum Legacy {
 
     /// Before anything reads UserDefaults.
     static func migrate() {
+        if Release.isDevBuild { return }
         let defaults = UserDefaults.standard
         if !defaults.bool(forKey: doneKey) {
             defaults.set(true, forKey: doneKey)
