@@ -8570,7 +8570,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "תג Finder, כדי למצוא אותם שוב ב-Finder או ב-Spotlight. לכללים יש תגים משלהם. מוסר אם תבטל את שינוי השם."
+            "value" : "תג Finder, כדי למצוא אותם שוב ב-Finder או ב-Spotlight. לכללים יש תגים משלהם. מוסר בעת ביטול שינוי השם."
           }
         },
         "hi" : {
@@ -9176,7 +9176,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "בקשה אנונימית אחת ל-GitHub, בהפעלה ולאחר מכן כל 12 שעות. גרסה חדשה מותקנת רק אם אישרת אותה, ורק אם היא חתומה במפתח השחרור של Archiviste."
+            "value" : "בקשה אנונימית אחת ל-GitHub, בהפעלה ולאחר מכן כל 12 שעות. גרסה חדשה מותקנת רק לאחר אישור, ורק אם היא חתומה במפתח השחרור של Archiviste."
           }
         },
         "hi" : {
@@ -9782,7 +9782,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "פעיל, השהה"
+            "value" : "פעיל, השהיה"
           }
         },
         "hi" : {
@@ -10186,7 +10186,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הוסף קלסר…"
+            "value" : "הוספת קלסר…"
           }
         },
         "hi" : {
@@ -10388,7 +10388,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הוסף תווית…"
+            "value" : "הוספת תווית…"
           }
         },
         "hi" : {
@@ -10590,7 +10590,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הוסף שם, ביטוי או מקור: ללא תנאי, הכלל לעולם לא חל."
+            "value" : "יש להוסיף שם, ביטוי או מקור: ללא תנאי, הכלל לעולם לא חל."
           }
         },
         "hi" : {
@@ -10792,7 +10792,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הוסף מילה"
+            "value" : "הוספת מילה"
           }
         },
         "hi" : {
@@ -10994,7 +10994,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הוסף מילה מהשם, למשל חשבונית"
+            "value" : "הוספת מילה מהשם, למשל חשבונית"
           }
         },
         "hi" : {
@@ -11196,7 +11196,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הוסף תיבת נכנסים…"
+            "value" : "הוספת תיבת נכנסים…"
           }
         },
         "hi" : {
@@ -11546,7 +11546,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "À autoriser dans Réglages Système › Général › Ouverture."
+            "value" : "À autoriser dans Réglages Système › Général › Ouverture et extensions."
           }
         },
         "ar" : {
@@ -11600,7 +11600,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "אפשר זאת בהגדרות המערכת › כללי › פריטי התחברות והרחבות."
+            "value" : "יש לאפשר זאת בהגדרות המערכת › כללי › פריטי התחברות והרחבות."
           }
         },
         "hi" : {
@@ -12206,7 +12206,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "כבר טופל על ידי Archiviste (היה “%@”): היישום לא נוגע בו, רק הפקודה archiviste --force מטפלת בו שוב"
+            "value" : "כבר טופל על ידי Archiviste (היה ״%@״): היישום לא נוגע בו, רק הפקודה archiviste --force מטפלת בו שוב"
           }
         },
         "hi" : {
@@ -12610,7 +12610,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "כבר בעל שם (“YYYY-MM-DD - …”)"
+            "value" : "כבר בעל שם (״YYYY-MM-DD - …״)"
           }
         },
         "hi" : {
@@ -13894,7 +13894,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "כל קובץ שמונח ברמה העליונה של קלסר, ידנית או על ידי כלל, עובר לתת־התיקייה של השנה או החודש שלו: תאריך המסמך, אחרת התאריך שבשם, אחרת תאריך הקובץ. כלל שמתייק לכאן מניח את הקובץ ישירות במקום הנכון. עבור קבצים שכבר מפוזרים, השתמש ב“סדר עכשיו” (⇧⌘R): תוצג תצוגה מקדימה לפני שמשהו יועבר."
+            "value" : "כל קובץ שמונח ברמה העליונה של קלסר, ידנית או על ידי כלל, עובר לתת־התיקייה של השנה או החודש שלו: תאריך המסמך, אחרת התאריך שבשם, אחרת תאריך הקובץ. כלל שמתייק לכאן מניח את הקובץ ישירות במקום הנכון. עבור קבצים שכבר מפוזרים, יש להשתמש ב״סידור עכשיו״ (⇧⌘R): תוצג תצוגה מקדימה לפני שמשהו יועבר."
           }
         },
         "hi" : {
@@ -14096,7 +14096,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "המודל של Apple אינו זמין (%@). הפעל את Apple Intelligence בהגדרות המערכת › Apple Intelligence ו-Siri."
+            "value" : "המודל של Apple אינו זמין (%@). יש להפעיל את Apple Intelligence בהגדרות המערכת › Apple Intelligence ו-Siri."
           }
         },
         "hi" : {
@@ -14704,7 +14704,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "החל שם זה (המקור מגובה)"
+            "value" : "החלת שם זה (המקור מגובה)"
           }
         },
         "hi" : {
@@ -15916,7 +15916,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste אינו רשאי לשלוט ב״דואר״: אפשר זאת בהגדרות המערכת › פרטיות ואבטחה › פעולות אוטומטיות."
+            "value" : "Archiviste אינו רשאי לשלוט ב״דואר״: יש לאפשר זאת בהגדרות המערכת › פרטיות ואבטחה › פעולות אוטומטיות."
           }
         },
         "hi" : {
@@ -16320,7 +16320,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · לחיצה ימנית: תפריט · שחרר קבצים כאן"
+            "value" : "Archiviste · לחיצה ימנית: תפריט · שחרור קבצים כאן"
           }
         },
         "hi" : {
@@ -16522,7 +16522,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שאל"
+            "value" : "לשאול"
           }
         },
         "hi" : {
@@ -19754,7 +19754,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ללא הבחנה בין אותיות רישיות וקטנות; רווח, _ ו-- זהים. כל דבר יכול להופיע בין המילים."
+            "value" : "ללא הבחנה בין אותיות רישיות וקטנות; רווח, ״_״ ו״-״ נחשבים זהים. כל דבר יכול להופיע בין המילים."
           }
         },
         "hi" : {
@@ -19956,7 +19956,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שנה את השם שניתן"
+            "value" : "שינוי השם שניתן"
           }
         },
         "hi" : {
@@ -20158,7 +20158,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שנה את העדיפות (⌥⌘↑ / ⌥⌘↓)"
+            "value" : "שינוי העדיפות (⌥⌘↑ / ⌥⌘↓)"
           }
         },
         "hi" : {
@@ -20360,7 +20360,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שנה את השם המוצע לפני שינוי השם"
+            "value" : "שינוי השם המוצע לפני שינוי השם"
           }
         },
         "hi" : {
@@ -20562,7 +20562,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שנה…"
+            "value" : "שינוי…"
           }
         },
         "hi" : {
@@ -20966,7 +20966,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "חפש עדכונים"
+            "value" : "חיפוש עדכונים"
           }
         },
         "hi" : {
@@ -21168,7 +21168,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "חפש עדכונים באופן אוטומטי"
+            "value" : "חיפוש עדכונים באופן אוטומטי"
           }
         },
         "hi" : {
@@ -21370,7 +21370,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "חפש עדכונים…"
+            "value" : "חיפוש עדכונים…"
           }
         },
         "hi" : {
@@ -21572,7 +21572,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "בדוק עכשיו"
+            "value" : "בדיקה עכשיו"
           }
         },
         "hi" : {
@@ -21774,7 +21774,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "בדוק את החיבור לאינטרנט ונסה שוב."
+            "value" : "יש לבדוק את החיבור לאינטרנט ולנסות שוב."
           }
         },
         "hi" : {
@@ -22184,7 +22184,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "בחר קבצים (⌘O)"
+            "value" : "בחירת קבצים (⌘O)"
           }
         },
         "hi" : {
@@ -22386,7 +22386,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "בחר קבצים לשינוי שם (⌘O)"
+            "value" : "בחירת קבצים לשינוי שם (⌘O)"
           }
         },
         "hi" : {
@@ -22588,7 +22588,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "בחר קבצים לשינוי שם…"
+            "value" : "בחירת קבצים לשינוי שם…"
           }
         },
         "hi" : {
@@ -22790,7 +22790,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "בחר קבצים…"
+            "value" : "בחירת קבצים…"
           }
         },
         "hi" : {
@@ -22992,7 +22992,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "בחר…"
+            "value" : "בחירה…"
           }
         },
         "hi" : {
@@ -23194,7 +23194,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "נקה עכשיו"
+            "value" : "ניקוי עכשיו"
           }
         },
         "hi" : {
@@ -23396,7 +23396,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "נקה"
+            "value" : "ניקוי"
           }
         },
         "hi" : {
@@ -23598,7 +23598,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "נקה היסטוריה"
+            "value" : "ניקוי ההיסטוריה"
           }
         },
         "hi" : {
@@ -23800,7 +23800,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "נקה היסטוריה…"
+            "value" : "ניקוי ההיסטוריה…"
           }
         },
         "hi" : {
@@ -24002,7 +24002,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "נקה את הביטוי"
+            "value" : "ניקוי הביטוי"
           }
         },
         "hi" : {
@@ -24406,7 +24406,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "סגור"
+            "value" : "סגירה"
           }
         },
         "hi" : {
@@ -24608,7 +24608,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "config.json הוא התצורה המשותפת (לשמירה יחד עם קובצי ה-dotfiles שלך); היישום לעולם אינו משנה אותו. מה שתשנה כאן נשמר ב-config.local.json, שחל רק על Mac זה. הפקודה archiviste קוראת את שניהם."
+            "value" : "config.json הוא התצורה המשותפת (לשמירה יחד עם קובצי ה-dotfiles שלך); היישום לעולם אינו משנה אותו. שינויים שמבוצעים כאן נשמרים ב-config.local.json, שחל רק על Mac זה. הפקודה archiviste קוראת את שניהם."
           }
         },
         "hi" : {
@@ -25012,7 +25012,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "אשר כל שם לפני שינוי השם (קבצים ששוחררו)"
+            "value" : "אישור כל שם לפני שינוי השם (קבצים ששוחררו)"
           }
         },
         "hi" : {
@@ -29078,7 +29078,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "העתק שם"
+            "value" : "העתקת שם"
           }
         },
         "hi" : {
@@ -29280,7 +29280,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "העתק נתיב"
+            "value" : "העתקת נתיב"
           }
         },
         "hi" : {
@@ -29888,7 +29888,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "צור כלל לסוג קובץ זה…"
+            "value" : "יצירת כלל לסוג קובץ זה…"
           }
         },
         "hi" : {
@@ -30090,7 +30090,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "צור כלל מקובץ זה"
+            "value" : "יצירת כלל מקובץ זה"
           }
         },
         "hi" : {
@@ -30292,7 +30292,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "צור כלל…"
+            "value" : "יצירת כלל…"
           }
         },
         "hi" : {
@@ -30494,7 +30494,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "צור גרסה חלופית לקובץ זה"
+            "value" : "יצירת גרסה חלופית לקובץ זה"
           }
         },
         "hi" : {
@@ -31100,7 +31100,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הוסף תאריך לשמות"
+            "value" : "הוספת תאריך לשמות"
           }
         },
         "hi" : {
@@ -31302,7 +31302,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "מחק"
+            "value" : "מחיקה"
           }
         },
         "hi" : {
@@ -31504,7 +31504,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "מחק גיבויים לאחר"
+            "value" : "מחיקת גיבויים לאחר"
           }
         },
         "hi" : {
@@ -31706,7 +31706,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "מחק כלל"
+            "value" : "מחיקת כלל"
           }
         },
         "hi" : {
@@ -31908,7 +31908,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "מחק את הכלל (⌫, ביטול עם ⌘Z)"
+            "value" : "מחיקת הכלל (⌫, ביטול עם ⌘Z)"
           }
         },
         "hi" : {
@@ -32110,7 +32110,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "מחק את “%@”"
+            "value" : "מחיקת ״%@״"
           }
         },
         "hi" : {
@@ -32716,7 +32716,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "השבת"
+            "value" : "השבתה"
           }
         },
         "hi" : {
@@ -32918,7 +32918,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "השבת כלל"
+            "value" : "השבתת כלל"
           }
         },
         "hi" : {
@@ -33322,7 +33322,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הדיסק “%@” אינו מחובר"
+            "value" : "הדיסק ״%@״ אינו מחובר"
           }
         },
         "hi" : {
@@ -33928,7 +33928,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "אל תשאל שוב (ניתן לשנות בהגדרות › כללי)"
+            "value" : "לא לשאול שוב (ניתן לשנות בהגדרות › כללי)"
           }
         },
         "hi" : {
@@ -34130,7 +34130,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הורד מ"
+            "value" : "מקור ההורדה"
           }
         },
         "hi" : {
@@ -34736,7 +34736,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "גרור כדי להרחיב את הרשימה · לחיצה כפולה: רוחב ברירת מחדל"
+            "value" : "יש לגרור כדי להרחיב את הרשימה · לחיצה כפולה: רוחב ברירת מחדל"
           }
         },
         "hi" : {
@@ -34938,7 +34938,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שחרר קובץ"
+            "value" : "יש לשחרר קובץ"
           }
         },
         "hi" : {
@@ -35140,7 +35140,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שחרר קובצי PDF או תמונות"
+            "value" : "יש לשחרר קובצי PDF או תמונות"
           }
         },
         "hi" : {
@@ -35342,7 +35342,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שכפל"
+            "value" : "שכפול"
           }
         },
         "hi" : {
@@ -35544,7 +35544,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שכפל כלל"
+            "value" : "שכפול כלל"
           }
         },
         "hi" : {
@@ -35746,7 +35746,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שכפל את הכלל (⌘D)"
+            "value" : "שכפול הכלל (⌘D)"
           }
         },
         "hi" : {
@@ -36958,7 +36958,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "כל קובץ שמגיע עובר דרך הכללים: תחילה אלה על השם, אחר כך אלה על התוכן. הראשון שמתאים משנה את שמו ומתייק אותו. ללא כלל, המודל נותן שמות לקובצי PDF ולתמונות במקומם (“תאריך - סוג מנפיק - פרט”). ממסר מעביר את הקבצים שלו כמו שהם לתיקייה אחרת, למשל סריקות של יישום סריקה אל המכתבה."
+            "value" : "כל קובץ שמגיע עובר דרך הכללים: תחילה אלה על השם, אחר כך אלה על התוכן. הראשון שמתאים משנה את שמו ומתייק אותו. ללא כלל, המודל נותן שמות לקובצי PDF ולתמונות במקומם (״תאריך - סוג מנפיק - פרט״). ממסר מעביר את הקבצים שלו כמו שהם לתיקייה אחרת, למשל סריקות של יישום סריקה אל המכתבה."
           }
         },
         "hi" : {
@@ -37160,7 +37160,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "כל מקור מועתק בשם “RENAME BACKUP <date> - …” לפני ששמו משתנה. קבצים אחרים בתיקייה זו (שהונחו בה ידנית) יכולים גם לעבור לפח לאחר זמן מה, לפי תאריך ההוספה שלהם."
+            "value" : "כל מקור מועתק בשם ״RENAME BACKUP <date> - …״ לפני ששמו משתנה. קבצים אחרים בתיקייה זו (שהונחו בה ידנית) יכולים גם לעבור לפח לאחר זמן מה, לפי תאריך ההוספה שלהם."
           }
         },
         "hi" : {
@@ -37564,7 +37564,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ערוך כלל"
+            "value" : "עריכת כלל"
           }
         },
         "hi" : {
@@ -37968,7 +37968,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "רוקן רשימה זו: הקבצים נשארים במקומם"
+            "value" : "ריקון רשימה זו: הקבצים נשארים במקומם"
           }
         },
         "hi" : {
@@ -38372,7 +38372,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הפעל"
+            "value" : "הפעלה"
           }
         },
         "hi" : {
@@ -38574,7 +38574,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הפעל כלל"
+            "value" : "הפעלת כלל"
           }
         },
         "hi" : {
@@ -40190,7 +40190,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "תייק"
+            "value" : "תיוק"
           }
         },
         "hi" : {
@@ -40392,7 +40392,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "תייק הכל"
+            "value" : "תיוק הכול"
           }
         },
         "hi" : {
@@ -40594,7 +40594,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "תייק הכל (%lld)"
+            "value" : "תיוק הכול (%lld)"
           }
         },
         "hi" : {
@@ -40796,7 +40796,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "תייק כל קובץ כפי שמוצע למטה (⌘↩). עדיין ניתן לבטל כל אחד מהם."
+            "value" : "תיוק כל קובץ כפי שמוצע למטה (⌘↩). עדיין ניתן לבטל כל אחד מהם."
           }
         },
         "hi" : {
@@ -40998,7 +40998,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "תייק ב"
+            "value" : "תיוק בתיקייה"
           }
         },
         "hi" : {
@@ -41610,7 +41610,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "תויק ב-%1$@: “%2$@”"
+            "value" : "תויק ב-%1$@: ״%2$@״"
           }
         },
         "hi" : {
@@ -42014,7 +42014,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "קבצים שהונחו כאן ידנית: הוסף “YYYY-MM-DD - ” לפני שמם. קבצים שכלל מניח כאן שומרים על השם שהוא נותן להם."
+            "value" : "קבצים שהונחו כאן ידנית: הוספת ״YYYY-MM-DD - ״ לפני שמם. קבצים שכלל מניח כאן שומרים על השם שהוא נותן להם."
           }
         },
         "hi" : {
@@ -42620,7 +42620,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "חפש"
+            "value" : "חיפוש"
           }
         },
         "hi" : {
@@ -43832,7 +43832,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "התעלם מהצעות אלה: הקבצים נשארים במקומם"
+            "value" : "התעלמות מהצעות אלה: הקבצים נשארים במקומם"
           }
         },
         "hi" : {
@@ -46528,7 +46528,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "התקן"
+            "value" : "התקנה"
           }
         },
         "hi" : {
@@ -46730,7 +46730,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "התקן את %@…"
+            "value" : "התקנת %@…"
           }
         },
         "hi" : {
@@ -47134,7 +47134,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "התקן את Archiviste %@…"
+            "value" : "התקנת Archiviste %@…"
           }
         },
         "hi" : {
@@ -48144,7 +48144,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "המשך לפעול"
+            "value" : "המשך פעולה"
           }
         },
         "hi" : {
@@ -48346,7 +48346,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "המשך לפעול ברקע"
+            "value" : "להמשיך לפעול ברקע"
           }
         },
         "hi" : {
@@ -48548,7 +48548,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שמור את שם הקובץ"
+            "value" : "שמירת שם הקובץ"
           }
         },
         "hi" : {
@@ -49760,7 +49760,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "השאר את הקובץ במקומו"
+            "value" : "השארת הקובץ במקומו"
           }
         },
         "hi" : {
@@ -49962,7 +49962,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "השאר קובץ זה כמו שהוא"
+            "value" : "השארת קובץ זה כמו שהוא"
           }
         },
         "hi" : {
@@ -50770,7 +50770,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הפוך לקלסר"
+            "value" : "הפיכה לקלסר"
           }
         },
         "hi" : {
@@ -51780,7 +51780,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "העבר"
+            "value" : "העברה"
           }
         },
         "hi" : {
@@ -51982,7 +51982,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הזז למטה"
+            "value" : "הזזה למטה"
           }
         },
         "hi" : {
@@ -52184,7 +52184,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "העבר קבצים אחרים לפח לאחר"
+            "value" : "העברת קבצים אחרים לפח לאחר"
           }
         },
         "hi" : {
@@ -52386,7 +52386,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "העבר אל %@"
+            "value" : "העברה אל %@"
           }
         },
         "hi" : {
@@ -52588,7 +52588,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הזז למעלה"
+            "value" : "הזזה למעלה"
           }
         },
         "hi" : {
@@ -54002,7 +54002,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שם של קובץ חדש שונה: “%@”"
+            "value" : "שם של קובץ חדש שונה: ״%@״"
           }
         },
         "hi" : {
@@ -55618,7 +55618,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "אין קובץ שמכיל “%@”."
+            "value" : "אין קובץ שמכיל ״%@״."
           }
         },
         "hi" : {
@@ -56224,7 +56224,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "אין כלל שמכיל “%@”"
+            "value" : "אין כלל שמכיל ״%@״"
           }
         },
         "hi" : {
@@ -60134,7 +60134,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "רק העבר אל…"
+            "value" : "העברה בלבד אל…"
           }
         },
         "hi" : {
@@ -60336,7 +60336,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "פתח"
+            "value" : "פתיחה"
           }
         },
         "hi" : {
@@ -60538,7 +60538,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "פתח את Archiviste"
+            "value" : "פתיחת Archiviste"
           }
         },
         "hi" : {
@@ -60686,7 +60686,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrir à l’ouverture de session"
+            "value" : "Ouvrir avec la session"
           }
         },
         "ar" : {
@@ -60942,7 +60942,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "פתח את תיקיית התצורה"
+            "value" : "פתיחת תיקיית התצורה"
           }
         },
         "hi" : {
@@ -61144,7 +61144,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "פתח ב-Finder"
+            "value" : "פתיחה ב-Finder"
           }
         },
         "hi" : {
@@ -61346,7 +61346,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "פתח את ההגדרות"
+            "value" : "פתיחת ההגדרות"
           }
         },
         "hi" : {
@@ -61548,7 +61548,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "פתח את תיקיית המקורות"
+            "value" : "פתיחת תיקיית המקורות"
           }
         },
         "hi" : {
@@ -61750,7 +61750,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "או הדבק אותם עם ⌘V"
+            "value" : "או להדביק אותם עם ⌘V"
           }
         },
         "hi" : {
@@ -62706,7 +62706,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un morceau de l’adresse de la page ou du fichier, comme la « Provenance » des Informations du Finder. Vide : d’où qu’il vienne."
+            "value" : "Un morceau de l’adresse de la page ou du fichier, comme la « Provenance » de la fenêtre « Lire les informations » du Finder. Vide : d’où qu’il vienne."
           }
         },
         "ar" : {
@@ -62760,7 +62760,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "חלק מכתובת הדף או הקובץ, כמו “מאיפה” בחלון הצגת פרטים של Finder. ריק: לא משנה מאיפה הוא מגיע."
+            "value" : "חלק מכתובת הדף או הקובץ, כמו ״מאיפה״ בחלון הצגת פרטים של Finder. ריק: לא משנה מאיפה הוא מגיע."
           }
         },
         "hi" : {
@@ -62962,7 +62962,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "השהה"
+            "value" : "השהיה"
           }
         },
         "hi" : {
@@ -64376,7 +64376,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הוסף את תאריך המסמך כקידומת (YYYY-MM-DD - …)"
+            "value" : "הוספת תאריך המסמך כקידומת (YYYY-MM-DD - …)"
           }
         },
         "hi" : {
@@ -65344,7 +65344,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aperçu (Espace)"
+            "value" : "Coup d’œil (Espace)"
           }
         },
         "ar" : {
@@ -67870,7 +67870,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הסר"
+            "value" : "הסרה"
           }
         },
         "hi" : {
@@ -68072,7 +68072,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הסר את %@"
+            "value" : "הסרת %@"
           }
         },
         "hi" : {
@@ -68274,7 +68274,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הסר קלסר זה (הקבצים שלו נשארים במקומם)"
+            "value" : "הסרת קלסר זה (הקבצים שלו נשארים במקומם)"
           }
         },
         "hi" : {
@@ -68476,7 +68476,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הסר את “%@”"
+            "value" : "הסרת ״%@״"
           }
         },
         "hi" : {
@@ -68678,7 +68678,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שנה שם"
+            "value" : "שינוי השם"
           }
         },
         "hi" : {
@@ -68880,7 +68880,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שנה שם ל"
+            "value" : "שם חדש"
           }
         },
         "hi" : {
@@ -69082,7 +69082,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "משנה את שמות קובצי ה-PDF, הסריקות והתמונות שלך לפי התוכן שלהם, כולו ב-Mac שלך."
+            "value" : "משנה את שמות קובצי ה-PDF, הסריקות והתמונות שלך לפי התוכן שלהם, כשהכול מתבצע ב-Mac שלך."
           }
         },
         "hi" : {
@@ -69486,7 +69486,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "דווח על בעיה…"
+            "value" : "דיווח על בעיה…"
           }
         },
         "hi" : {
@@ -69688,7 +69688,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שחזר את השם והתיקייה המקוריים"
+            "value" : "שחזור השם והתיקייה המקוריים"
           }
         },
         "hi" : {
@@ -70092,7 +70092,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "המשך: שנה שמות ותייק את הקבצים הממתינים (⌥⌘P)"
+            "value" : "המשך: שינוי שמות ותיוק הקבצים הממתינים (⌥⌘P)"
           }
         },
         "hi" : {
@@ -70300,7 +70300,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הצג ב-Finder"
+            "value" : "הצגה ב-Finder"
           }
         },
         "hi" : {
@@ -70502,7 +70502,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "חזור ל-config.json"
+            "value" : "חזרה ל-config.json"
           }
         },
         "hi" : {
@@ -70918,7 +70918,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "כלל %1$lld “%2$@”: חסר %3$@"
+            "value" : "כלל %1$lld ״%2$@״: חסר %3$@"
           }
         },
         "hi" : {
@@ -71728,7 +71728,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הכלל “%@”"
+            "value" : "הכלל ״%@״"
           }
         },
         "hi" : {
@@ -72738,7 +72738,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הרץ את הכללים על הקבצים שכבר נמצאים בתיקיות שבמעקב, עם תצוגה מקדימה לפני התיוק (⇧⌘R)"
+            "value" : "הרצת הכללים על הקבצים שכבר נמצאים בתיקיות שבמעקב, עם תצוגה מקדימה לפני התיוק (⇧⌘R)"
           }
         },
         "hi" : {
@@ -72940,7 +72940,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שמור הודעות דואר ללא קובץ PDF מצורף כ-PDF"
+            "value" : "שמירת הודעות דואר ללא קובץ PDF מצורף כ-PDF"
           }
         },
         "hi" : {
@@ -73344,7 +73344,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הגדרה של התיקייה “%@” (עמוד תיקיות): חלה על כל כלל שמתייק לשם ועל קבצים שמונחים בה ידנית."
+            "value" : "הגדרה של התיקייה ״%@״ (עמוד תיקיות): חלה על כל כלל שמתייק לשם ועל קבצים שמונחים בה ידנית."
           }
         },
         "hi" : {
@@ -73748,7 +73748,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שתף…"
+            "value" : "שיתוף…"
           }
         },
         "hi" : {
@@ -73950,7 +73950,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הצג גיבויים"
+            "value" : "הצגת גיבויים"
           }
         },
         "hi" : {
@@ -74152,7 +74152,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הצג תיקייה ב-Finder"
+            "value" : "הצגת התיקייה ב-Finder"
           }
         },
         "hi" : {
@@ -74354,7 +74354,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הצג ב-Finder"
+            "value" : "הצגה ב-Finder"
           }
         },
         "hi" : {
@@ -74556,7 +74556,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הצג בודק"
+            "value" : "הצגת הבודק"
           }
         },
         "hi" : {
@@ -74758,7 +74758,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הצג את הקובץ ב-Finder"
+            "value" : "הצגת הקובץ ב-Finder"
           }
         },
         "hi" : {
@@ -74960,7 +74960,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הצג כלל זה"
+            "value" : "הצגת כלל זה"
           }
         },
         "hi" : {
@@ -75364,7 +75364,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "דלג"
+            "value" : "דילוג"
           }
         },
         "hi" : {
@@ -75768,7 +75768,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "מיין"
+            "value" : "מיון"
           }
         },
         "hi" : {
@@ -75970,7 +75970,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "מיין לפי"
+            "value" : "מיון לפי"
           }
         },
         "hi" : {
@@ -76376,7 +76376,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "מיין את הרשימה: הכללים עדיין חלים לפי סדר העדיפות"
+            "value" : "מיון הרשימה: הכללים עדיין חלים לפי סדר העדיפות"
           }
         },
         "hi" : {
@@ -77992,7 +77992,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "עצור"
+            "value" : "עצירה"
           }
         },
         "hi" : {
@@ -78194,7 +78194,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הפסק לעקוב אחר תיקייה זו (הקבצים שלה נשארים במקומם)"
+            "value" : "הפסקת המעקב אחר תיקייה זו (הקבצים שלה נשארים במקומם)"
           }
         },
         "hi" : {
@@ -78800,7 +78800,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "תייג קבצים שקיבלו שם לפי סוג המסמך שלהם (Facture, Relevé de compte…)"
+            "value" : "תיוג קבצים שקיבלו שם לפי סוג המסמך שלהם (Facture, Relevé de compte…)"
           }
         },
         "hi" : {
@@ -79002,7 +79002,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "בדוק"
+            "value" : "בדיקה"
           }
         },
         "hi" : {
@@ -79204,7 +79204,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "בדוק קובץ מול הכללים…"
+            "value" : "בדיקת קובץ מול הכללים…"
           }
         },
         "hi" : {
@@ -79406,7 +79406,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "בדוק קובץ…"
+            "value" : "בדיקת קובץ…"
           }
         },
         "hi" : {
@@ -79608,7 +79608,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "בדוק את הכללים על קובץ (⌥⌘T): שחרר אותו בכל מקום בחלון"
+            "value" : "בדיקת הכללים על קובץ (⌥⌘T): יש לשחרר אותו בכל מקום בחלון"
           }
         },
         "hi" : {
@@ -84052,7 +84052,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הודעות אלה מקבלות את התווית “%@”: יש להוריד את החשבונית מאתר השולח. תוכל למצוא אותן ב-Gmail תחת תווית זו."
+            "value" : "הודעות אלה מקבלות את התווית ״%@״: יש להוריד את החשבונית מאתר השולח. ניתן למצוא אותן ב-Gmail תחת תווית זו."
           }
         },
         "hi" : {
@@ -84658,7 +84658,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "כלל זה עדיין מתייק בעצמו לתת־תיקייה של חודש (תבנית ישנה). בחר מיון לתיקייה כדי להחליף אותו."
+            "value" : "כלל זה עדיין מתייק בעצמו לתת־תיקייה של חודש (תבנית ישנה). יש לבחור מיון לתיקייה כדי להחליף אותו."
           }
         },
         "hi" : {
@@ -84860,7 +84860,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "כלל זה עדיין מתייק בעצמו לתת־תיקייה של שנה (תבנית ישנה). בחר מיון לתיקייה כדי להחליף אותו."
+            "value" : "כלל זה עדיין מתייק בעצמו לתת־תיקייה של שנה (תבנית ישנה). יש לבחור מיון לתיקייה כדי להחליף אותו."
           }
         },
         "hi" : {
@@ -85062,7 +85062,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "סדר עכשיו"
+            "value" : "סידור עכשיו"
           }
         },
         "hi" : {
@@ -85668,7 +85668,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "בטל שינוי שם"
+            "value" : "ביטול שינוי השם"
           }
         },
         "hi" : {
@@ -85897,19 +85897,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "בטל את %lld שינוי השם"
+                  "value" : "ביטול %lld שינוי השם"
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "בטל את %lld שינויי השם האלה"
+                  "value" : "ביטול %lld שינויי השם האלה"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "בטל את %lld שינויי השם האלה"
+                  "value" : "ביטול %lld שינויי השם האלה"
                 }
               }
             }
@@ -86211,7 +86211,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "בטל"
+            "value" : "ביטול"
           }
         },
         "hi" : {
@@ -88231,7 +88231,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ממתין לדיסק “%@”"
+            "value" : "ממתין לדיסק ״%@״"
           }
         },
         "hi" : {
@@ -88635,7 +88635,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "היה “%@”"
+            "value" : "היה ״%@״"
           }
         },
         "hi" : {
@@ -89039,7 +89039,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "במעקב: כבה כדי להשהות תיקייה זו בלבד"
+            "value" : "במעקב: יש לכבות כדי להשהות תיקייה זו בלבד"
           }
         },
         "hi" : {
@@ -89645,7 +89645,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "לאן צריכים ללכת קבצים שמגיעים אל “%@”?"
+            "value" : "לאן צריכים ללכת קבצים שמגיעים אל ״%@״?"
           }
         },
         "hi" : {
@@ -89847,7 +89847,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ללא צלמית, Archiviste פועל ברקע: פתח אותו שוב מ-Finder, מ-Spotlight או מ-Raycast כדי לקבל את החלון הזה בחזרה."
+            "value" : "ללא צלמית, Archiviste פועל ברקע: יש לפתוח אותו שוב מ-Finder, מ-Spotlight או מ-Raycast כדי לקבל את החלון הזה בחזרה."
           }
         },
         "hi" : {
@@ -90049,7 +90049,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "עם “כללים בלבד”, מה שאף כלל לא תופס שומר על שמו: עבור הורדות או המכתבה, שמלאים בקבצים שיש להשאיר כמו שהם."
+            "value" : "עם ״כללים בלבד״, מה שאף כלל לא תופס שומר על שמו: עבור הורדות או המכתבה, שמלאים בקבצים שיש להשאיר כמו שהם."
           }
         },
         "hi" : {
@@ -90655,7 +90655,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "אתה והחברות שלך, מופרדים בפסיקים. במסמכים שלך אתה הנמען: שמות אלה לעולם אינם נחשבים למנפיק."
+            "value" : "השם שלך ושמות החברות שלך, מופרדים בפסיקים. במסמכים שלך, אלה הנמענים: שמות אלה לעולם אינם נחשבים למנפיק."
           }
         },
         "hi" : {
@@ -90857,7 +90857,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "המסננים שלך ב-Gmail קובעים את התוויות; Archiviste קורא את ההודעות שלהן ב״דואר״ של Apple, שבו כל תווית היא תיקייה של החשבון. קובצי PDF מצורפים עוברים לתיקייה שנבחרה, ומקבלים שם כמו קבצים אחרים (או לפי הכללים שלך אם התיקייה הזו במעקב). לאחר מכן ההודעה מקבלת את התווית “%@” ואינה נקראת שוב, בשום Mac. נקראות רק הודעות שהתקבלו מאז התאריך המוצג."
+            "value" : "המסננים שלך ב-Gmail קובעים את התוויות; Archiviste קורא את ההודעות שלהן ב״דואר״ של Apple, שבו כל תווית היא תיקייה של החשבון. קובצי PDF מצורפים עוברים לתיקייה שנבחרה, ומקבלים שם כמו קבצים אחרים (או לפי הכללים שלך אם התיקייה הזו במעקב). לאחר מכן ההודעה מקבלת את התווית ״%@״ ואינה נקראת שוב, בשום Mac. נקראות רק הודעות שהתקבלו מאז התאריך המוצג."
           }
         },
         "hi" : {
@@ -91059,7 +91059,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“%@”"
+            "value" : "״%@״"
           }
         },
         "hi" : {
@@ -91261,7 +91261,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“%@” כבר לא שם: הועבר או נמחק מאז, דבר לא בוטל"
+            "value" : "״%@״ כבר לא שם: הועבר או נמחק מאז, דבר לא בוטל"
           }
         },
         "hi" : {
@@ -91463,7 +91463,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“%@” הוא כעת קובץ אחר: דבר לא בוטל"
+            "value" : "״%@״ הוא כעת קובץ אחר: דבר לא בוטל"
           }
         },
         "hi" : {
