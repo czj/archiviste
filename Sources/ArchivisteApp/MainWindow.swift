@@ -46,18 +46,18 @@ struct MainWindow: View {
     /// The sidebar was hidden to make room for the rule tester: shown again when it goes.
     @State private var hidSidebar = false
     @State private var width = 0.0
-    /// As last seen: what it will take back when shown again.
-    @State private var sidebarWidth = 230.0
+    /// What the sidebar takes when shown (its ideal width).
+    private let sidebarWidth = 230.0
     @AppStorage(RulesPane.testerWidthKey) private var testerWidth = 300.0
 
     /// The Rules page at its narrowest, the tester at its widest: it fits without the sidebar.
     static let minWidth = RulesPane.minWidth + RulesPane.testerMaxWidth
 
-    /// The Rules page with its tester, in a window too narrow for the sidebar as well: the
-    /// sidebar steps aside (four columns at their minimum would hide the editor under the tester).
+    /// The Rules page with its tester, in a window too narrow for the sidebar as well: one of
+    /// them gives way. Four columns squeezed to their minimum would hide the editor under the tester.
     private var crowded: Bool {
         model.section == .rules && rulesTester && width > 0
-            && width < sidebarWidth + RulesPane.minWidth + testerWidth
+            && width < sidebarWidth + RulesPane.comfortableWidth + testerWidth
     }
 
     var body: some View {
@@ -84,7 +84,6 @@ struct MainWindow: View {
                 }
             }
             .navigationSplitViewColumnWidth(min: 210, ideal: 230, max: 280)
-            .onGeometryChange(for: Double.self) { $0.size.width } action: { if $0 > 0 { sidebarWidth = $0 } }
             .safeAreaInset(edge: .bottom, spacing: 0) { status }
         } detail: {
             Group {
@@ -110,15 +109,20 @@ struct MainWindow: View {
         .onGeometryChange(for: Double.self) { $0.size.width } action: { width = $0 }
         .onChange(of: crowded, initial: true) { _, crowded in
             if crowded, columns != .detailOnly {
-                withAnimation { columns = .detailOnly }
+                columns = .detailOnly
                 hidSidebar = true
             } else if !crowded, hidSidebar {
-                withAnimation { columns = .all }
+                columns = .all
                 hidSidebar = false
             }
         }
-        // Shown again by hand (toolbar button, ⌃⌘S): it stays.
-        .onChange(of: columns) { _, now in if now != .detailOnly { hidSidebar = false } }
+        // The sidebar shown again by hand (toolbar button, ⌃⌘S) where there is no room for both:
+        // the tester closes (⌥⌘T brings it back, and the sidebar steps aside again).
+        .onChange(of: columns) { _, now in
+            guard now != .detailOnly else { return }
+            hidSidebar = false
+            if crowded { rulesTester = false }
+        }
     }
 
     /// Files waiting or proposed; rules that can't work, with a warning sign so the number

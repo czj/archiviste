@@ -19,8 +19,11 @@ struct RulesPane: View {
     /// Minimum widths, which the main window's own minimum adds up: nothing gets clipped.
     static let listMinWidth = 200.0
     static let editorMinWidth = 330.0
+    /// The editor's width before the list starts giving up its own.
+    static let editorComfortableWidth = 440.0
     /// List, divider, editor.
     static let minWidth = listMinWidth + 1 + editorMinWidth
+    static let comfortableWidth = 260 + 1 + editorComfortableWidth
     static let testerMaxWidth = 410.0
     /// The tester's width as last seen, under this key: the main window makes room for it.
     static let testerWidthKey = "rulesTesterWidth"
@@ -67,12 +70,12 @@ struct RulesPane: View {
 
     /// The list's width, dragged from its edge and kept across launches: what it gets when there
     /// is room. A narrower window (or the tester opening) takes it back, down to its minimum,
-    /// before the editor goes under its own.
+    /// before the editor goes under a comfortable width.
     @AppStorage("rulesListWidth") private var listWidth = 310.0
     @State private var dragStartWidth: Double?
 
     private func maxListWidth(in room: Double) -> Double {
-        min(720, max(Self.listMinWidth, room - Self.editorMinWidth - 1))
+        min(720, max(Self.listMinWidth, room - Self.editorComfortableWidth - 1))
     }
 
     private func shownListWidth(in room: Double) -> Double {
