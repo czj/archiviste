@@ -16261,204 +16261,204 @@
         }
       }
     },
-    "Archiviste · right-click: menu · drop files here" : {
+    "Archiviste · drop files here" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · clic droit : menu · déposez des fichiers ici"
+            "value" : "Archiviste · déposez des fichiers ici"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · النقر بزر الماوس الأيمن: القائمة · أفلت الملفات هنا"
+            "value" : "Archiviste · أفلت الملفات هنا"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · clic secundari: menú · deixa anar fitxers aquí"
+            "value" : "Archiviste · deixa anar fitxers aquí"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · pravé kliknutí: nabídka · přetáhněte sem soubory"
+            "value" : "Archiviste · přetáhněte sem soubory"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · højreklik: menu · slip filer her"
+            "value" : "Archiviste · slip filer her"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · Rechtsklick: Menü · Dateien hierher ziehen"
+            "value" : "Archiviste · Dateien hierher ziehen"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · δεξί κλικ: μενού · αποθέστε αρχεία εδώ"
+            "value" : "Archiviste · αποθέστε αρχεία εδώ"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · clic secundario: menú · suelta archivos aquí"
+            "value" : "Archiviste · suelta archivos aquí"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · oikea klikkaus: valikko · pudota tiedostot tähän"
+            "value" : "Archiviste · pudota tiedostot tähän"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · לחיצה ימנית: תפריט · שחרור קבצים כאן"
+            "value" : "Archiviste · שחרור קבצים כאן"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · राइट-क्लिक: मेनू · फ़ाइलें यहाँ ड्रॉप करें"
+            "value" : "Archiviste · फ़ाइलें यहाँ ड्रॉप करें"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · desni klik: izbornik · ispustite datoteke ovdje"
+            "value" : "Archiviste · ispustite datoteke ovdje"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · jobb kattintás: menü · húzzon ide fájlokat"
+            "value" : "Archiviste · húzzon ide fájlokat"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · klik kanan: menu · letakkan file di sini"
+            "value" : "Archiviste · letakkan file di sini"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · clic destro: menu · trascina qui i file"
+            "value" : "Archiviste · trascina qui i file"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · 右クリック：メニュー · ここにファイルをドロップ"
+            "value" : "Archiviste · ここにファイルをドロップ"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · 오른쪽 클릭: 메뉴 · 여기에 파일 드롭"
+            "value" : "Archiviste · 여기에 파일 드롭"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · klik kanan: menu · lepaskan fail di sini"
+            "value" : "Archiviste · lepaskan fail di sini"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · høyreklikk: meny · slipp filer her"
+            "value" : "Archiviste · slipp filer her"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · rechtsklik: menu · sleep bestanden hierheen"
+            "value" : "Archiviste · sleep bestanden hierheen"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · kliknięcie prawym przyciskiem: menu · upuść tutaj pliki"
+            "value" : "Archiviste · upuść tutaj pliki"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · clique secundário: menu · solte arquivos aqui"
+            "value" : "Archiviste · solte arquivos aqui"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · clique secundário: menu · largue ficheiros aqui"
+            "value" : "Archiviste · largue ficheiros aqui"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · clic dreapta: meniu · trageți fișiere aici"
+            "value" : "Archiviste · trageți fișiere aici"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · правый клик: меню · перетащите файлы сюда"
+            "value" : "Archiviste · перетащите файлы сюда"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · kliknutie pravým tlačidlom: menu · sem presuňte súbory"
+            "value" : "Archiviste · sem presuňte súbory"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · högerklick: meny · släpp filer här"
+            "value" : "Archiviste · släpp filer här"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · คลิกขวา: เมนู · วางไฟล์ที่นี่"
+            "value" : "Archiviste · วางไฟล์ที่นี่"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · sağ tık: menü · dosyaları buraya bırakın"
+            "value" : "Archiviste · dosyaları buraya bırakın"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · правий клік: меню · перетягніть файли сюди"
+            "value" : "Archiviste · перетягніть файли сюди"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · bấm chuột phải: menu · thả tệp vào đây"
+            "value" : "Archiviste · thả tệp vào đây"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · 右键点按：菜单 · 将文件拖放到此处"
+            "value" : "Archiviste · 将文件拖放到此处"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archiviste · 按一下右鍵：選單 · 將檔案拖放至此"
+            "value" : "Archiviste · 將檔案拖放至此"
           }
         }
       }

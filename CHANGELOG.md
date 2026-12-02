@@ -22,6 +22,13 @@ Earlier versions are described on the [releases page](https://github.com/czj/arc
   the previous version is copied to `~/.config/archiviste/backups/`, once a day at most per
   file. The 30 most recent are kept; both can be changed in Settings › Backups and Cleanup.
 
+### Changes
+
+- **The menu bar icon opens its menu on a click**, as in Blablabla, instead of the window
+  ("Open Archiviste" is its first item, ⌘0). A new version found by the automatic check
+  shows first ("Install Archiviste 1.7.0…"), and each item has its icon. Files can still be
+  dropped on the icon.
+
 ## 1.6.0 — 2 December 2026
 
 ### New

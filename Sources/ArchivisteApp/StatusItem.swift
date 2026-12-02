@@ -2,9 +2,9 @@ import AppKit
 import Observation
 import UniformTypeIdentifiers
 
-/// The menu bar icon. A click opens the main window (there is no separate panel any more);
-/// a right-click (or ⌃-click) shows a short menu; files dropped on it are renamed.
-/// AppKit, because a SwiftUI MenuBarExtra can only show a menu or a panel on click.
+/// The menu bar icon. A click shows its menu, rebuilt each time it opens (a new version first,
+/// as in Blablabla); files dropped on it are renamed.
+/// AppKit, because a SwiftUI MenuBarExtra can't take dropped files.
 @MainActor
 final class StatusItem: NSObject, NSMenuDelegate {
     private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
@@ -18,10 +18,12 @@ final class StatusItem: NSObject, NSMenuDelegate {
         self.model = model
         super.init()
         guard let button = item.button else { return }
-        button.target = self
-        button.action = #selector(clicked)
-        button.sendAction(on: [.leftMouseUp, .rightMouseUp])
-        button.toolTip = String(localized: "Archiviste · right-click: menu · drop files here")
+        let menu = NSMenu()
+        menu.delegate = self
+        // An item with a target and an action is enabled unless the menu reads isEnabled.
+        menu.autoenablesItems = false
+        item.menu = menu
+        button.toolTip = String(localized: "Archiviste · drop files here")
         // Files dropped on the icon: the status item's window forwards drags to its delegate. A
         // view laid over the button would break ⌘-dragging the icon along the menu bar.
         button.window?.registerForDraggedTypes([.fileURL])
@@ -83,42 +85,43 @@ final class StatusItem: NSObject, NSMenuDelegate {
         }
     }
 
-    @objc private func clicked() {
-        let event = NSApp.currentEvent
-        if event?.type == .rightMouseUp || event?.modifierFlags.contains(.control) == true {
-            item.menu = menu()
-            item.button?.performClick(nil)  // shows the menu
-            item.menu = nil                 // so the next left click opens the window again
-        } else {
-            show(nil)
+    func menuNeedsUpdate(_ menu: NSMenu) {
+        menu.removeAllItems()
+        let updater = model.updater
+        // A version found by the automatic check comes first, where it is seen.
+        if updater.available != nil {
+            let install = entry(updater.menuTitle, "", symbol: "arrow.down.circle") { updater.checkFromMenu() }
+            install.isEnabled = updater.menuEnabled
+            menu.addItem(install)
+            menu.addItem(.separator())
         }
-    }
-
-    private func menu() -> NSMenu {
-        let menu = NSMenu()
-        menu.addItem(entry(String(localized: "Open Archiviste"), "0") { [weak self] in self?.show(nil) })
-        menu.addItem(entry(String(localized: "Tidy Up Now"), "") { [weak self] in
+        menu.addItem(entry(String(localized: "Open Archiviste"), "0", symbol: "macwindow") { [weak self] in self?.show(nil) })
+        menu.addItem(entry(String(localized: "Tidy Up Now"), "", symbol: "tray.and.arrow.down") { [weak self] in
             self?.model.tidyNow()
             self?.show(.activity)
         })
-        let pause = model.paused ? String(localized: "Resume") : String(localized: "Pause")
-        menu.addItem(entry(pause, "") { [weak self] in self?.model.paused.toggle() })
+        let pause = model.paused
+            ? entry(String(localized: "Resume"), "", symbol: "play.circle") { [weak self] in self?.model.paused = false }
+            : entry(String(localized: "Pause"), "", symbol: "pause.circle") { [weak self] in self?.model.paused = true }
+        menu.addItem(pause)
         menu.addItem(.separator())
-        menu.addItem(entry(String(localized: "Rules…"), "") { [weak self] in self?.show(.rules) })
-        menu.addItem(entry(String(localized: "Settings…"), ",") { [weak self] in self?.showSettings() })
+        menu.addItem(entry(String(localized: "Rules…"), "", symbol: "list.bullet") { [weak self] in self?.show(.rules) })
+        menu.addItem(entry(String(localized: "Settings…"), ",", symbol: "gearshape") { [weak self] in self?.showSettings() })
         menu.addItem(.separator())
-        menu.addItem(entry(String(localized: "About Archiviste"), "") { About.show() })
-        let update = entry(model.updater.menuTitle, "") { [weak self] in self?.model.updater.checkFromMenu() }
-        // An item with a target and an action is enabled unless the menu reads isEnabled.
-        menu.autoenablesItems = false
-        update.isEnabled = model.updater.menuEnabled
-        menu.addItem(update)
-        menu.addItem(entry(String(localized: "Archiviste Help"), "") { NSWorkspace.shared.open(About.readme) })
-        menu.addItem(entry(String(localized: "Quit Archiviste"), "q") {
+        menu.addItem(entry(String(localized: "About Archiviste"), "", symbol: "info.circle") { About.show() })
+        if updater.available == nil {
+            let check = entry(updater.menuTitle, "", symbol: "arrow.triangle.2.circlepath") { updater.checkFromMenu() }
+            check.isEnabled = updater.menuEnabled
+            menu.addItem(check)
+        }
+        menu.addItem(entry(String(localized: "Archiviste Help"), "", symbol: "questionmark.circle") {
+            NSWorkspace.shared.open(About.readme)
+        })
+        menu.addItem(.separator())
+        menu.addItem(entry(String(localized: "Quit Archiviste"), "q", symbol: "power") {
             AppDelegate.quitting = true
             NSApp.terminate(nil)
         })
-        return menu
     }
 
     private final class Action: NSObject {
@@ -126,10 +129,12 @@ final class StatusItem: NSObject, NSMenuDelegate {
         init(_ run: @escaping () -> Void) { self.run = run }
     }
 
-    private func entry(_ title: String, _ key: String, _ action: @escaping () -> Void) -> NSMenuItem {
+    private func entry(_ title: String, _ key: String, symbol: String,
+                       _ action: @escaping () -> Void) -> NSMenuItem {
         let item = NSMenuItem(title: title, action: #selector(runItem(_:)), keyEquivalent: key)
         item.target = self
         item.representedObject = Action(action)
+        item.image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)
         return item
     }
 
