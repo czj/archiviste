@@ -160,6 +160,59 @@ private func backups(_ dir: URL) -> [String] {
     #expect(try read(dir.appendingPathComponent("backups/config-2026-12-02.json")) == #"{"myNames": ["Alice"]}"#)
 }
 
+@Test func `saving keeps a key changed in the file since it was loaded`() throws {
+    let dir = try tempDir()
+    defer { try? FileManager.default.removeItem(at: dir) }
+    let url = dir.appendingPathComponent("config.json")
+    try write(#"{"myNames": ["Alice"], "backupMaxAgeDays": 90}"#, url)
+    let loaded = try UserConfig.load(from: url)
+    try write(#"{"myNames": ["Alice", "Bob"], "backupMaxAgeDays": 90}"#, url)  // a git pull at the link's target, unseen
+
+    var c = loaded
+    c.backupMaxAgeDays = 30
+    let saved = try c.save(to: url, since: loaded)
+    #expect(saved.myNames == ["Alice", "Bob"])  // not put back to ["Alice"]
+    #expect(saved.backupMaxAgeDays == 30)
+    #expect(try UserConfig.load(from: url) == saved)
+
+    // Set here to what the file already holds: nothing to write.
+    var d = saved
+    d.myNames = ["Alice", "Bob"]
+    #expect(try d.save(to: url, since: loaded) == saved)
+}
+
+@Test func `a link to nothing: error, the link stays`() throws {
+    let dir = try tempDir()
+    defer { try? FileManager.default.removeItem(at: dir) }
+    let missing = dir.appendingPathComponent("dotfiles/missing.json")
+    for name in ["config.json", "rules.json"] {
+        let url = dir.appendingPathComponent(name)
+        try FileManager.default.createSymbolicLink(at: url, withDestinationURL: missing)
+        if name == "config.json" {
+            #expect(throws: (any Error).self) { try UserConfig.load(from: url) }
+            var c = UserConfig()
+            c.myNames = ["Alice"]
+            #expect(throws: (any Error).self) { try c.save(to: url) }
+        } else {
+            #expect(throws: (any Error).self) { try Rules.load(from: url) }
+            #expect(throws: (any Error).self) { try Rules.save([Rule(filename: "x")], to: url, backups: 30) }
+        }
+        #expect(try FileManager.default.destinationOfSymbolicLink(atPath: url.path) == missing.path)
+    }
+    #expect(!FileManager.default.fileExists(atPath: missing.path))
+    #expect(backups(dir).isEmpty)
+}
+
+@Test func `migration: config.local.json moved away meanwhile counts as done`() throws {
+    let dir = try tempDir()
+    defer { try? FileManager.default.removeItem(at: dir) }
+    let gone = dir.appendingPathComponent("config.local.json"), to = dir.appendingPathComponent("moved.json")
+    try UserConfig.moveIfPresent(gone, to: to)  // the other process moved it first
+    try write("{}", gone)
+    try write("{}", to)
+    #expect(throws: (any Error).self) { try UserConfig.moveIfPresent(gone, to: to) }  // still there: a real error
+}
+
 @Test func `no file: defaults`() throws {
     let none = URL(fileURLWithPath: "/nonexistent/config.json")
     #expect(try UserConfig.load(from: none) == UserConfig())

@@ -255,8 +255,7 @@ public struct UserConfig: Codable, Equatable, Sendable {
     /// A JSON object file as a dictionary; [:] when missing. A file that exists but can't be
     /// read, or isn't a JSON object, throws (naming it), and is never overwritten.
     static func object(at url: URL) throws -> [String: Any] {
-        guard FileManager.default.fileExists(atPath: url.path) else { return [:] }
-        let data = try Data(contentsOf: url)
+        guard let data = try contents(of: url) else { return [:] }
         let obj: Any
         do { obj = try JSONSerialization.jsonObject(with: data) } catch {
             throw CocoaError(.fileReadCorruptFile, userInfo: [NSFilePathErrorKey: url.path, NSUnderlyingErrorKey: error])
@@ -300,23 +299,39 @@ public struct UserConfig: Codable, Equatable, Sendable {
             }
             try write(merged, to: url, backups: nil)
         }
-        try fm.moveItem(at: local, to: backups.appendingPathComponent("config.local-\(stamp).json"))
+        try moveIfPresent(local, to: backups.appendingPathComponent("config.local-\(stamp).json"))
         return true
     }
 
-    /// Writes the keys whose value differs from what the file holds now (so defaults never
-    /// written stay out, and a hand-written file keeps its unknown keys); nothing at all when
-    /// none does. The previous version goes to `backups/` first, if they are on.
-    public func save(to url: URL = fileURL, now: Date = Date()) throws {
+    /// Moves `from` to `to`; done already when `from` is gone (the app and the command
+    /// migrating at the same time: the other one moved it).
+    static func moveIfPresent(_ from: URL, to: URL) throws {
+        do { try FileManager.default.moveItem(at: from, to: to) } catch {
+            if !FileManager.default.fileExists(atPath: from.path), !isLink(from) { return }
+            throw error
+        }
+    }
+
+    /// Writes the keys whose value differs both from `base` (the settings as last loaded) and
+    /// from what the file holds now: a key changed in the file since `base` was read (by hand,
+    /// by a dotfiles manager) keeps the file's value. Without `base`, the file as it is now.
+    /// So defaults never written stay out, a hand-written file keeps its unknown keys, and
+    /// nothing at all is written when no key changed. The previous version goes to
+    /// `backups/` first, if they are on. Returns the settings the file now holds.
+    @discardableResult
+    public func save(to url: URL = fileURL, since base: UserConfig? = nil, now: Date = Date()) throws -> UserConfig {
         var file = try Self.object(at: url)
-        let current = try Self.dictionary(Self.decode(file))
+        let onDisk = try Self.decode(file)
+        let current = try Self.dictionary(onDisk), before = try base.map(Self.dictionary) ?? current
+        func same(_ a: Any?, _ b: Any) -> Bool { a.map { ($0 as AnyObject).isEqual(b) } ?? false }
         var changed = false
-        for (key, value) in try Self.dictionary(self) where !(current[key].map { ($0 as AnyObject).isEqual(value) } ?? false) {
+        for (key, value) in try Self.dictionary(self) where !same(before[key], value) && !same(current[key], value) {
             file[key] = value
             changed = true
         }
-        guard changed else { return }
+        guard changed else { return onDisk }
         try Self.write(file, to: url, backups: backupsKept, now: now)
+        return try Self.decode(file)
     }
 
     static func dictionary(_ c: UserConfig) throws -> [String: Any] {
@@ -333,13 +348,26 @@ public struct UserConfig: Codable, Equatable, Sendable {
     /// is written. With `backups`, the previous content is kept first (`Backups.keep`).
     static func writeJSON(_ data: Data, to url: URL, backups: Int? = nil, now: Date = Date()) throws {
         let fm = FileManager.default
-        let target = url.resolvingSymlinksInPath()
         let new = data + Data("\n".utf8)
-        let old = fm.fileExists(atPath: target.path) ? try Data(contentsOf: target) : nil
+        let old = try contents(of: url)  // throws for a link to nothing: never replaced by a file
+        let target = url.resolvingSymlinksInPath()
         guard old != new else { return }
         if let old, let backups { try Backups.keep(old, of: url, count: backups, now: now) }
         try fm.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
         try new.write(to: target, options: .atomic)
+    }
+
+    /// A file's content; nil when there is none. A link whose target is missing (a dotfiles
+    /// folder moved or not checked out yet) throws: reading it as missing would load the
+    /// defaults, and the next write would replace the link with a file.
+    static func contents(of url: URL) throws -> Data? {
+        if FileManager.default.fileExists(atPath: url.path) { return try Data(contentsOf: url) }
+        guard isLink(url) else { return nil }
+        throw CocoaError(.fileReadNoSuchFile, userInfo: [NSFilePathErrorKey: url.path])
+    }
+
+    static func isLink(_ url: URL) -> Bool {
+        (try? FileManager.default.destinationOfSymbolicLink(atPath: url.path)) != nil
     }
 
     public static func expand(_ path: String) -> URL {

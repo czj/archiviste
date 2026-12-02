@@ -118,6 +118,8 @@ final class AppModel {
     var rulesError: String?
     /// config.json exists but can't be read: shown, and nothing is written.
     var configError: String?
+    /// config.json as last read or written: what `settings` changed since (`UserConfig.save`).
+    @ObservationIgnored private var savedSettings = UserConfig()
     @ObservationIgnored private var configSource: DispatchSourceFileSystemObject?
     var lastHousekeeping: String?
 
@@ -954,11 +956,17 @@ final class AppModel {
     // MARK: Persistence
 
     /// Writes the settings that changed to config.json (its previous version to backups/ first).
-    /// The folder watcher then reloads it, finds the same settings, and writes nothing.
+    /// The folder watcher then reloads it, finds the same settings, and writes nothing. Only the
+    /// keys changed here since the last load are written: one changed in the file meanwhile (a
+    /// linked config.json edited at its target, which the watcher doesn't see) keeps its value,
+    /// and is then reloaded.
     private func saveConfig() {
         guard configError == nil else { return }
         do {
-            try settings.save()
+            savedSettings = try settings.save(since: savedSettings)
+            if savedSettings != settings {
+                DispatchQueue.main.async { [weak self] in self?.reloadConfig() }
+            }
         } catch {
             configError = String(localized: "Couldn’t save: \(error.localizedDescription)")
         }
@@ -987,6 +995,7 @@ final class AppModel {
         }
         do {
             let fresh = try UserConfig.load()
+            savedSettings = fresh
             configError = nil
             configReadable = true
             if fresh != settings { settings = fresh }  // its didSet follows a change of watched folders

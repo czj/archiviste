@@ -264,9 +264,10 @@ public enum Rules {
 
     struct File: Codable { var rules: [Rule] }
 
-    /// [] when the file is missing; a malformed file throws (and is never overwritten).
+    /// [] when the file is missing; a malformed or unreadable file, or a link to nothing,
+    /// throws (and is never overwritten).
     public static func load(from url: URL = fileURL) throws -> [Rule] {
-        guard let data = try? Data(contentsOf: url) else { return [] }
+        guard let data = try UserConfig.contents(of: url) else { return [] }
         return try JSONDecoder().decode(File.self, from: data).rules
     }
 
