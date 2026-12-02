@@ -41,9 +41,27 @@ enum AppSection: String, CaseIterable, Identifiable {
 /// The menu bar icon opens it, takes dropped files and has a short menu.
 struct MainWindow: View {
     @Environment(AppModel.self) private var model
+    @AppStorage("rulesTester") private var rulesTester = false
+    @State private var columns = NavigationSplitViewVisibility.all
+    /// The sidebar was hidden to make room for the rule tester: shown again when it goes.
+    @State private var hidSidebar = false
+    @State private var width = 0.0
+    /// As last seen: what it will take back when shown again.
+    @State private var sidebarWidth = 230.0
+    @AppStorage(RulesPane.testerWidthKey) private var testerWidth = 300.0
+
+    /// The Rules page at its narrowest, the tester at its widest: it fits without the sidebar.
+    static let minWidth = RulesPane.minWidth + RulesPane.testerMaxWidth
+
+    /// The Rules page with its tester, in a window too narrow for the sidebar as well: the
+    /// sidebar steps aside (four columns at their minimum would hide the editor under the tester).
+    private var crowded: Bool {
+        model.section == .rules && rulesTester && width > 0
+            && width < sidebarWidth + RulesPane.minWidth + testerWidth
+    }
 
     var body: some View {
-        NavigationSplitView {
+        NavigationSplitView(columnVisibility: $columns) {
             List(selection: Binding(get: { model.section }, set: { if let s = $0 { model.section = s } })) {
                 Section("Archiviste") {
                     ForEach(AppSection.allCases) { section in
@@ -66,6 +84,7 @@ struct MainWindow: View {
                 }
             }
             .navigationSplitViewColumnWidth(min: 210, ideal: 230, max: 280)
+            .onGeometryChange(for: Double.self) { $0.size.width } action: { if $0 > 0 { sidebarWidth = $0 } }
             .safeAreaInset(edge: .bottom, spacing: 0) { status }
         } detail: {
             Group {
@@ -87,7 +106,19 @@ struct MainWindow: View {
             guard (note.object as? NSWindow)?.isMainWindow == true else { return }
             Presence.applyDock(windowOpen: Presence.settingsIsOpen)
         }
-        .frame(minWidth: 940, minHeight: 540)
+        .frame(minWidth: Self.minWidth, minHeight: 540)
+        .onGeometryChange(for: Double.self) { $0.size.width } action: { width = $0 }
+        .onChange(of: crowded, initial: true) { _, crowded in
+            if crowded, columns != .detailOnly {
+                withAnimation { columns = .detailOnly }
+                hidSidebar = true
+            } else if !crowded, hidSidebar {
+                withAnimation { columns = .all }
+                hidSidebar = false
+            }
+        }
+        // Shown again by hand (toolbar button, ⌃⌘S): it stays.
+        .onChange(of: columns) { _, now in if now != .detailOnly { hidSidebar = false } }
     }
 
     /// Files waiting or proposed; rules that can't work, with a warning sign so the number

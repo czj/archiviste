@@ -16,15 +16,27 @@ struct RulesPane: View {
     @FocusState private var searching: Bool
     @State private var tester = Tester()
 
+    /// Minimum widths, which the main window's own minimum adds up: nothing gets clipped.
+    static let listMinWidth = 200.0
+    static let editorMinWidth = 330.0
+    /// List, divider, editor.
+    static let minWidth = listMinWidth + 1 + editorMinWidth
+    static let testerMaxWidth = 410.0
+    /// The tester's width as last seen, under this key: the main window makes room for it.
+    static let testerWidthKey = "rulesTesterWidth"
+
     var body: some View {
-        HStack(spacing: 0) {
-            sidebar.frame(width: listWidth)
-            Divider().overlay { resizeHandle }
-            detail.frame(maxWidth: .infinity, maxHeight: .infinity)
+        // The width offered, not the one taken: a list wider than the room would only report its own.
+        GeometryReader { space in
+            HStack(spacing: 0) {
+                sidebar.frame(width: shownListWidth(in: space.size.width))
+                Divider().overlay { resizeHandle(in: space.size.width) }
+                detail.frame(minWidth: Self.editorMinWidth, maxWidth: .infinity, maxHeight: .infinity)
+            }
         }
         .inspector(isPresented: $showTester) {
             TesterPanel(tester: tester, run: run)
-                .inspectorColumnWidth(min: 260, ideal: 320, max: 460)
+                .inspectorColumnWidth(min: 250, ideal: 300, max: Self.testerMaxWidth)
         }
         .navigationSubtitle("\(model.rules.count) rules · by name, then by content: the first match wins")
         .searchable(text: $query, placement: .toolbar, prompt: "Name, folder, phrase…")
@@ -53,20 +65,30 @@ struct RulesPane: View {
 
     // MARK: Sidebar
 
-    /// The list's width, dragged from its edge and kept across launches.
+    /// The list's width, dragged from its edge and kept across launches: what it gets when there
+    /// is room. A narrower window (or the tester opening) takes it back, down to its minimum,
+    /// before the editor goes under its own.
     @AppStorage("rulesListWidth") private var listWidth = 310.0
     @State private var dragStartWidth: Double?
 
-    private var resizeHandle: some View {
+    private func maxListWidth(in room: Double) -> Double {
+        min(720, max(Self.listMinWidth, room - Self.editorMinWidth - 1))
+    }
+
+    private func shownListWidth(in room: Double) -> Double {
+        min(max(listWidth, Self.listMinWidth), maxListWidth(in: room))
+    }
+
+    private func resizeHandle(in room: Double) -> some View {
         Color.clear
             .frame(width: 9)
             .contentShape(Rectangle())
             .pointerStyle(.columnResize)
             .gesture(DragGesture(minimumDistance: 1, coordinateSpace: .global)
                 .onChanged { drag in
-                    let start = dragStartWidth ?? listWidth
+                    let start = dragStartWidth ?? shownListWidth(in: room)
                     dragStartWidth = start
-                    listWidth = min(max(start + drag.translation.width, 240), 720)
+                    listWidth = min(max(start + drag.translation.width, Self.listMinWidth), maxListWidth(in: room))
                 }
                 .onEnded { _ in dragStartWidth = nil })
             .onTapGesture(count: 2) { listWidth = 310 }  // double-click: back to the default
@@ -455,6 +477,7 @@ private struct TesterPanel: View {
     @Environment(AppModel.self) private var model
     let tester: Tester
     let run: (URL) -> Void
+    @AppStorage(RulesPane.testerWidthKey) private var width = 300.0
 
     var body: some View {
         ScrollView {
@@ -466,6 +489,7 @@ private struct TesterPanel: View {
             }
             .padding(14)
         }
+        .onGeometryChange(for: Double.self) { $0.size.width.rounded() } action: { if $0 > 0 { width = $0 } }
     }
 
     private var dropZone: some View {

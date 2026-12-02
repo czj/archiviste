@@ -17,16 +17,18 @@ struct RuleNameEditor: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Text("The file name")
-                Spacer()
-                Picker("Mode", selection: Binding(get: { advanced }, set: switchMode)) {
-                    Text("Words").tag(false)
-                    Text("Regular expression").tag(true)
+            // Side by side when they fit; else the picker under the label, never the label
+            // squeezed into a tall column of letters that leaves a hole around the picker.
+            ViewThatFits(in: .horizontal) {
+                HStack {
+                    Text("The file name").fixedSize()
+                    Spacer()
+                    modePicker.fixedSize()
                 }
-                .pickerStyle(.segmented)
-                .labelsHidden()
-                .fixedSize()
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("The file name")
+                    modePicker
+                }
             }
             if advanced {
                 regexField
@@ -47,6 +49,15 @@ struct RuleNameEditor: View {
         } message: {
             Text("This expression says more than words in an order (alternatives, digits, character choices…): it can't be turned into words.")
         }
+    }
+
+    private var modePicker: some View {
+        Picker("Mode", selection: Binding(get: { advanced }, set: switchMode)) {
+            Text("Words").tag(false)
+            Text("Regular expression").tag(true)
+        }
+        .pickerStyle(.segmented)
+        .labelsHidden()
     }
 
     private func switchMode(_ toAdvanced: Bool) {
