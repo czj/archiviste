@@ -2,13 +2,21 @@
 
 Earlier versions are described on the [releases page](https://github.com/czj/archiviste/releases).
 
-## Unreleased
+## 1.6.0 — 2 December 2026
 
 ### New
 
 - **The app is available in 34 languages**, all those macOS offers, and follows the system
   language; English is now the default. The `archiviste` command answers in English. File
   names stay in French.
+
+### Fixes
+
+- **Settings › General**: the button that checks for updates said "Find" (or its
+  translation) instead of "Check for Updates".
+- **French**: Quick Look, Get Info, Login Items and "Open at Login" now use macOS's own
+  words (« Coup d'œil », « Lire les informations », « Ouverture et extensions »,
+  « Ouvrir avec la session »).
 
 ## 1.5.0 — 2 December 2026
 
