@@ -270,10 +270,11 @@ public enum Rules {
         return try JSONDecoder().decode(File.self, from: data).rules
     }
 
-    public static func save(_ rules: [Rule], to url: URL = fileURL) throws {
+    /// With `backups` (`UserConfig.backupsKept`), the previous version is kept in `backups/` first.
+    public static func save(_ rules: [Rule], to url: URL = fileURL, backups: Int? = nil, now: Date = Date()) throws {
         let enc = JSONEncoder()
         enc.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
-        try UserConfig.writeJSON(enc.encode(File(rules: rules)), to: url)
+        try UserConfig.writeJSON(enc.encode(File(rules: rules)), to: url, backups: backups, now: now)
     }
 
     /// The outcome of trying the rules on one file.

@@ -96,8 +96,7 @@ final class AppModel {
     var engineState: EngineState = .loading
     var items: [Item] = []
     var recent: [RecentEntry] = [] { didSet { save(recent, "recent") } }
-    /// ~/.config/archiviste/config.json and config.local.json; changes from the settings window
-    /// are written back to config.local.json.
+    /// ~/.config/archiviste/config.json; changes from the settings window are written back to it.
     var settings = UserConfig() {
         didSet {
             guard settings != oldValue else { return }
@@ -112,15 +111,13 @@ final class AppModel {
     private(set) var rules: [Rule] = [] {
         didSet {
             guard rules != oldValue, loaded, rulesError == nil else { return }
-            do { try Rules.save(rules) } catch { rulesError = String(localized: "Couldn’t save: \(error.localizedDescription)") }
+            do { try Rules.save(rules, backups: settings.backupsKept) } catch { rulesError = String(localized: "Couldn’t save: \(error.localizedDescription)") }
         }
     }
     /// rules.json exists but can't be read: shown, and nothing is written.
     var rulesError: String?
-    /// A config file exists but can't be read: shown, and nothing is written.
+    /// config.json exists but can't be read: shown, and nothing is written.
     var configError: String?
-    /// Settings this Mac overrides in config.local.json.
-    var localKeys: [String] = []
     @ObservationIgnored private var configSource: DispatchSourceFileSystemObject?
     var lastHousekeeping: String?
 
@@ -778,7 +775,7 @@ final class AppModel {
     /// added or switched back on starts afresh: its files already there stay as they are.
     private static let watchedUntilKey = "watchedUntil"
     @ObservationIgnored private var heartbeat: Task<Void, Never>?
-    /// config.json and config.local.json could be read (`configError` also tells a failed write).
+    /// config.json could be read (`configError` also tells a failed write).
     @ObservationIgnored private var configReadable = true
 
     /// A folder that could not be watched (its disk not mounted) keeps the date it was last
@@ -956,18 +953,19 @@ final class AppModel {
 
     // MARK: Persistence
 
-    /// The settings window only ever writes this Mac's overrides (config.local.json).
+    /// Writes the settings that changed to config.json (its previous version to backups/ first).
+    /// The folder watcher then reloads it, finds the same settings, and writes nothing.
     private func saveConfig() {
         guard configError == nil else { return }
         do {
-            try settings.saveLocal()
-            localKeys = UserConfig.localKeys()
+            try settings.save()
         } catch {
             configError = String(localized: "Couldn’t save: \(error.localizedDescription)")
         }
     }
 
-    /// Reload both files (at launch, and whenever one changes, e.g. after `chezmoi apply`).
+    /// Reload both files (at launch, and whenever one changes, e.g. after `chezmoi apply`). At
+    /// the first launch after 1.6, a config.local.json is merged into config.json (`UserConfig.load`).
     func reloadConfig() {
         loaded = false
         defer {
@@ -991,7 +989,6 @@ final class AppModel {
             let fresh = try UserConfig.load()
             configError = nil
             configReadable = true
-            localKeys = UserConfig.localKeys()
             if fresh != settings { settings = fresh }  // its didSet follows a change of watched folders
         } catch {
             configError = String(localized: "Unreadable configuration: \(error.localizedDescription)")
@@ -1000,7 +997,7 @@ final class AppModel {
     }
 
     /// Old rules.json files give rules their own year or month subfolder: it moves to the
-    /// destination folders (classeurs), written to rules.json and config.local.json. Once.
+    /// destination folders (classeurs), written to rules.json and config.json. Once.
     private func migrateSubfolders() {
         guard rulesError == nil, configError == nil else { return }
         var newRules = rules, newSettings = settings
@@ -1009,14 +1006,8 @@ final class AppModel {
         let copy = Rules.fileURL.deletingLastPathComponent().appendingPathComponent("rules.before-classeurs.json")
         if !FileManager.default.fileExists(atPath: copy.path) { try? FileManager.default.copyItem(at: Rules.fileURL, to: copy) }
         log.info("Rule subfolders moved to the binders")
-        settings = newSettings  // config.local.json first: no rule loses its subfolder meanwhile
+        settings = newSettings  // config.json first: no rule loses its subfolder meanwhile
         rules = newRules
-    }
-
-    /// Drop this Mac's overrides: back to config.json.
-    func resetLocalConfig() {
-        try? FileManager.default.removeItem(at: UserConfig.localFileURL)
-        reloadConfig()
     }
 
     private func watchConfig() {

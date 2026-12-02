@@ -1,11 +1,11 @@
 import Foundation
 
-/// Personal settings, shared by the app and the CLI, in `~/.config/archiviste/`
-/// (or `$XDG_CONFIG_HOME/archiviste/`), as two layers:
-///
-/// - `config.json`: hand-written, can live in a dotfiles repo; the app never writes it.
-/// - `config.local.json`: this Mac only; the settings window writes there just the
-///   keys that differ from `config.json`. Its keys win, one by one.
+/// Personal settings, shared by the app and the CLI, in one file:
+/// `~/.config/archiviste/config.json` (or `$XDG_CONFIG_HOME/archiviste/config.json`).
+/// The settings window writes it, and it can also be edited by hand or kept in a dotfiles
+/// repo: the app changes only the keys whose value changed, and keeps the others (unknown
+/// ones too) as written. Before each change, the previous version can go to `backups/`
+/// (see `Backups`). Up to 1.6, a `config.local.json` layer overrode it: merged in once.
 ///
 /// Every key is optional; paths may start with `~`.
 ///
@@ -82,6 +82,12 @@ public struct UserConfig: Codable, Equatable, Sendable {
     /// A labelled mail without a PDF: saved as a PDF of its text (true), or given the
     /// "Archiviste/À récupérer" label, as the invoice is on the sender's site (false).
     public var mailBodyAsPDF = false
+    /// Before the app changes config.json or rules.json, the previous version is copied to
+    /// `backups/`, at most once a day per file; the `configBackupsKept` newest stay.
+    public var configBackups = true
+    public var configBackupsKept = 30
+    /// How many daily backups to keep; nil when they are off.
+    public var backupsKept: Int? { configBackups ? max(1, configBackupsKept) : nil }
 
     public struct MailLabel: Codable, Equatable, Hashable, Sendable, Identifiable {
         public var label: String
@@ -197,6 +203,8 @@ public struct UserConfig: Codable, Equatable, Sendable {
         tagDocumentType = try c.decodeIfPresent(Bool.self, forKey: .tagDocumentType) ?? d.tagDocumentType
         mailLabels = try c.decodeIfPresent([MailLabel].self, forKey: .mailLabels) ?? d.mailLabels
         mailBodyAsPDF = try c.decodeIfPresent(Bool.self, forKey: .mailBodyAsPDF) ?? d.mailBodyAsPDF
+        configBackups = try c.decodeIfPresent(Bool.self, forKey: .configBackups) ?? d.configBackups
+        configBackupsKept = try c.decodeIfPresent(Int.self, forKey: .configBackupsKept) ?? d.configBackupsKept
     }
 
     public var backupURL: URL { Self.expand(backupDir) }
@@ -241,61 +249,97 @@ public struct UserConfig: Codable, Equatable, Sendable {
         }
     }
 
-    /// Shared settings (dotfiles).
+    /// The settings, read by the command and read and written by the app.
     public static var fileURL: URL { directory.appendingPathComponent("config.json") }
-    /// This Mac's overrides, written by the app.
-    public static var localFileURL: URL { directory.appendingPathComponent("config.local.json") }
 
-    /// A JSON object file as a dictionary; [:] when missing. Malformed files throw (and are never overwritten).
+    /// A JSON object file as a dictionary; [:] when missing. A file that exists but can't be
+    /// read, or isn't a JSON object, throws (naming it), and is never overwritten.
     static func object(at url: URL) throws -> [String: Any] {
-        guard let data = try? Data(contentsOf: url) else { return [:] }
-        guard let obj = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
-            throw CocoaError(.propertyListReadCorrupt, userInfo: [NSFilePathErrorKey: url.path])
+        guard FileManager.default.fileExists(atPath: url.path) else { return [:] }
+        let data = try Data(contentsOf: url)
+        let obj: Any
+        do { obj = try JSONSerialization.jsonObject(with: data) } catch {
+            throw CocoaError(.fileReadCorruptFile, userInfo: [NSFilePathErrorKey: url.path, NSUnderlyingErrorKey: error])
         }
-        return obj
+        guard let dict = obj as? [String: Any] else {
+            throw CocoaError(.fileReadCorruptFile, userInfo: [NSFilePathErrorKey: url.path])
+        }
+        return dict
     }
 
     static func decode(_ obj: [String: Any]) throws -> UserConfig {
         try JSONDecoder().decode(UserConfig.self, from: JSONSerialization.data(withJSONObject: obj))
     }
 
-    /// config.json, then config.local.json over it, key by key; defaults for the rest.
-    public static func load(shared: URL = fileURL, local: URL = localFileURL) throws -> UserConfig {
-        try decode(try object(at: shared).merging(try object(at: local)) { $1 })
+    /// config.json (defaults for the keys it lacks), after merging in a config.local.json
+    /// left by an older version.
+    public static func load(from url: URL = fileURL, now: Date = Date()) throws -> UserConfig {
+        try migrateLocalFile(into: url, now: now)
+        return try decode(object(at: url))
     }
 
-    /// Keys this Mac overrides (from config.local.json).
-    public static func localKeys(at url: URL = localFileURL) -> [String] {
-        ((try? object(at: url)) ?? [:]).keys.sorted()
+    /// Up to 1.6 the settings window wrote this Mac's overrides to config.local.json, whose
+    /// keys won one by one over config.json. Once: they are merged into config.json, then the
+    /// file goes to `backups/` (with config.json as it was, when it changes), whatever the
+    /// backup setting. Nothing changes if either file can't be read or the result can't be
+    /// decoded. Run again after a crash halfway, it gives the same result.
+    @discardableResult
+    static func migrateLocalFile(into url: URL, now: Date = Date()) throws -> Bool {
+        let fm = FileManager.default
+        let local = url.deletingLastPathComponent().appendingPathComponent("config.local.json")
+        guard fm.fileExists(atPath: local.path) else { return false }
+        let base = try object(at: url), overrides = try object(at: local)
+        let merged = base.merging(overrides) { $1 }
+        _ = try decode(merged)
+        let backups = Backups.folder(for: url)
+        try fm.createDirectory(at: backups, withIntermediateDirectories: true)
+        let stamp = Backups.stamp(now, time: true)
+        if !NSDictionary(dictionary: merged).isEqual(to: base) {
+            if fm.fileExists(atPath: url.path) {
+                try Data(contentsOf: url).write(to: backups.appendingPathComponent("config-\(stamp).json"), options: .atomic)
+            }
+            try write(merged, to: url, backups: nil)
+        }
+        try fm.moveItem(at: local, to: backups.appendingPathComponent("config.local-\(stamp).json"))
+        return true
     }
 
-    /// Write to config.local.json only what differs from config.json (removing the file if nothing does).
-    public func saveLocal(shared: URL = fileURL, local: URL = localFileURL) throws {
-        let base = try Self.object(at: shared)
-        let effectiveBase = try Self.dictionary(Self.decode(base))
-        var overrides: [String: Any] = [:]
-        for (key, value) in try Self.dictionary(self) where !(effectiveBase[key].map { ($0 as AnyObject).isEqual(value) } ?? false) {
-            overrides[key] = value
+    /// Writes the keys whose value differs from what the file holds now (so defaults never
+    /// written stay out, and a hand-written file keeps its unknown keys); nothing at all when
+    /// none does. The previous version goes to `backups/` first, if they are on.
+    public func save(to url: URL = fileURL, now: Date = Date()) throws {
+        var file = try Self.object(at: url)
+        let current = try Self.dictionary(Self.decode(file))
+        var changed = false
+        for (key, value) in try Self.dictionary(self) where !(current[key].map { ($0 as AnyObject).isEqual(value) } ?? false) {
+            file[key] = value
+            changed = true
         }
-        if overrides.isEmpty {
-            try? FileManager.default.removeItem(at: local)
-        } else {
-            try Self.write(overrides, to: local)
-        }
+        guard changed else { return }
+        try Self.write(file, to: url, backups: backupsKept, now: now)
     }
 
     static func dictionary(_ c: UserConfig) throws -> [String: Any] {
         try JSONSerialization.jsonObject(with: JSONEncoder().encode(c)) as? [String: Any] ?? [:]
     }
 
-    static func write(_ obj: [String: Any], to url: URL) throws {
-        try writeJSON(JSONSerialization.data(withJSONObject: obj, options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]), to: url)
+    static func write(_ obj: [String: Any], to url: URL, backups: Int?, now: Date = Date()) throws {
+        try writeJSON(JSONSerialization.data(withJSONObject: obj, options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]),
+                      to: url, backups: backups, now: now)
     }
 
-    /// A JSON file as people read and version it: one atomic write, ending with a newline.
-    static func writeJSON(_ data: Data, to url: URL) throws {
-        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-        try (data + Data("\n".utf8)).write(to: url, options: .atomic)
+    /// A JSON file as people read and version it: one atomic write, ending with a newline;
+    /// none when the content is the same. A link (a dotfiles manager's) stays a link: its target
+    /// is written. With `backups`, the previous content is kept first (`Backups.keep`).
+    static func writeJSON(_ data: Data, to url: URL, backups: Int? = nil, now: Date = Date()) throws {
+        let fm = FileManager.default
+        let target = url.resolvingSymlinksInPath()
+        let new = data + Data("\n".utf8)
+        let old = fm.fileExists(atPath: target.path) ? try Data(contentsOf: target) : nil
+        guard old != new else { return }
+        if let old, let backups { try Backups.keep(old, of: url, count: backups, now: now) }
+        try fm.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try new.write(to: target, options: .atomic)
     }
 
     public static func expand(_ path: String) -> URL {
@@ -309,5 +353,46 @@ public struct UserConfig: Codable, Equatable, Sendable {
 
     public static func abbreviate(_ path: String) -> String {
         ((path as NSString).expandingTildeInPath as NSString).abbreviatingWithTildeInPath
+    }
+}
+
+/// Earlier versions of config.json and rules.json, in `backups/` next to them:
+/// `config-2026-12-02.json`, at most one a day per file (the content before the day's first
+/// change). The copies made when config.local.json is merged in (`config.local-2026-12-02-153000.json`,
+/// `config-2026-12-02-153000.json`) are never pruned.
+public enum Backups {
+    public static var directory: URL { folder(for: UserConfig.fileURL) }
+
+    static func folder(for url: URL) -> URL {
+        url.deletingLastPathComponent().appendingPathComponent("backups")
+    }
+
+    /// Gregorian, local time, whatever calendar the Mac uses: names sort by date.
+    static func stamp(_ date: Date, time: Bool = false) -> String {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.calendar = Day.calendar
+        f.timeZone = .current
+        f.dateFormat = time ? "yyyy-MM-dd-HHmmss" : "yyyy-MM-dd"
+        return f.string(from: date)
+    }
+
+    /// `old` (the content of `url` before a write) as today's backup, unless today has one;
+    /// then only the `count` newest backups of that file stay.
+    static func keep(_ old: Data, of url: URL, count: Int, now: Date) throws {
+        let fm = FileManager.default
+        let dir = folder(for: url), name = url.deletingPathExtension().lastPathComponent
+        try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        let today = dir.appendingPathComponent("\(name)-\(stamp(now)).json")
+        if !fm.fileExists(atPath: today.path) { try old.write(to: today, options: .atomic) }
+        let daily = try fm.contentsOfDirectory(atPath: dir.path).filter { isDaily($0, of: name) }.sorted()
+        for file in daily.dropLast(max(1, count)) { try? fm.removeItem(at: dir.appendingPathComponent(file)) }
+    }
+
+    /// `<name>-YYYY-MM-DD.json`, nothing else.
+    static func isDaily(_ file: String, of name: String) -> Bool {
+        guard file.hasPrefix(name + "-"), file.hasSuffix(".json") else { return false }
+        let date = file.dropFirst(name.count + 1).dropLast(5)
+        return date.count == 10 && Day(iso: String(date)) != nil
     }
 }

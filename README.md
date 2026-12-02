@@ -211,8 +211,8 @@ are missing. They are saved in `~/.config/archiviste/rules.json`:
 An empty `folder` leaves the file in place, an empty `rename` keeps its name. `from`
 (origin) and `tags` (Finder tags) are only written when used. An older file may have a
 `subfolder` key (`year`, `yearMonth`): it is still read, and the app moves it once and for
-all to the folder's binder (`datedFolders` in `config.local.json`), without changing any
-file's destination. Unlike `config.json`, the app writes this file: if it is versioned with
+all to the folder's binder (`datedFolders` in `config.json`), without changing any
+file's destination. Like `config.json`, the app writes this file: if it is versioned with
 chezmoi, run `chezmoi re-add` after editing it in the app.
 
 ## The `archiviste` command
@@ -231,17 +231,26 @@ chezmoi, run `chezmoi re-add` after editing it in the app.
 Before each rename, the original is copied as `RENAME BACKUP <date> - <name>` into the
 backup folder, then deleted after 6 months.
 
-The app and the command read two files in `~/.config/archiviste/` (or
-`$XDG_CONFIG_HOME/archiviste/`):
+The settings live in one file, `~/.config/archiviste/config.json` (or
+`$XDG_CONFIG_HOME/archiviste/config.json`), next to `rules.json`. The Settings window
+writes it, the command reads it, and it can be edited by hand: the app reloads on its own
+when it changes. When it saves, the app only rewrites the keys whose value changed; the
+others, keys it doesn't know included, stay as written, and settings left at their default
+are not added. It can be versioned with your dotfiles (chezmoi, stow…): run
+`chezmoi re-add` after changing settings in the app. A link to it (stow) stays a link.
 
-- **`config.json`**: the shared configuration, written by hand, to version with your
-  dotfiles (chezmoi, stow…). The app never changes it, so a `chezmoi apply` overwrites
-  nothing.
-- **`config.local.json`**: what is specific to this Mac. The Settings window writes only
-  the settings that differ from `config.json` there. Not to be versioned.
+Before the app changes `config.json` or `rules.json`, the previous version is copied to
+`~/.config/archiviste/backups/` (`config-2026-12-02.json`, `rules-2026-12-02.json`), at
+most once a day per file; the 30 most recent are kept (Settings › Backups and Cleanup,
+`configBackups` and `configBackupsKept`).
 
-The keys of `config.local.json` override those of `config.json`, one by one. The app
-reloads on its own when either one changes. Every key is optional:
+Up to 1.6, a second file, `config.local.json`, held what the Settings window changed, and
+its keys won over those of `config.json`. The first launch of the app or of the command
+merges it into `config.json`, key by key, then moves it to `backups/`
+(`config.local-<date-time>.json`, next to `config-<date-time>.json`, the `config.json` it
+had before). If either file can't be read, nothing changes and the error is shown.
+
+Every key is optional:
 
 ```json
 {
@@ -268,6 +277,8 @@ reloads on its own when either one changes. Every key is optional:
 | `tagDocumentType` | `false` | Finder tag with the document type on the files the model names |
 | `mailLabels` | `[]` | Gmail labels read in Apple Mail: `label`, `folder` (where the PDFs go), `since` (`YYYY-MM-DD`), `enabled` |
 | `mailBodyAsPDF` | `false` | mail with no PDF: its text as a PDF, rather than the `Archiviste/À récupérer` label |
+| `configBackups` | `true` | before the app changes `config.json` or `rules.json`, a copy of the previous version in `backups/`, once a day at most |
+| `configBackupsKept` | `30` | how many of these daily copies are kept, per file |
 
 ## Name quality
 
