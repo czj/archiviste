@@ -2,7 +2,7 @@ import Foundation
 
 /// Published versions: how the app tells a newer one, and which download it trusts.
 public enum Release {
-    public static let repository = "czj/archiviste"
+    public static let repository = "levups/archiviste"
     public static let bundleID = "com.github.czj.archiviste"
     /// A build signed "Archiviste Dev" (scripts/build-app.sh) is "Archiviste Dev",
     /// `com.github.czj.archiviste.dev`: it lives beside the installed app, with its own
