@@ -1,7 +1,7 @@
 #!/bin/zsh
 # Installs Archiviste from its GitHub release: the app in /Applications, the command in ~/.local/bin.
 #
-#   curl -fsSL https://raw.githubusercontent.com/czj/archiviste/main/scripts/install.sh | zsh
+#   curl -fsSL https://raw.githubusercontent.com/levups/archiviste/main/scripts/install.sh | zsh
 #
 # A given version: ARCHIVISTE_VERSION=1.2.0 (default: the latest release). Running it again updates.
 # The app is signed with the Archiviste Release key (self-signed), not notarized: a file fetched by
@@ -10,7 +10,7 @@
 # signed ad hoc, only when asked for by number).
 set -euo pipefail
 
-REPO=czj/archiviste
+REPO=levups/archiviste
 # Same as ArchivisteCore/Release.swift (scripts/release.sh checks that they match).
 REQUIREMENT='identifier "com.github.czj.archiviste" and certificate root = H"dab2a6c1e10ea4f7b169bb54c60595183e37c439"'
 VERSION=${ARCHIVISTE_VERSION:-latest}

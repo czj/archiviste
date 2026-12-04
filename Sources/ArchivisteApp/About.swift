@@ -3,9 +3,9 @@ import AppKit
 /// The standard About panel (name, icon, version, copyright from Info.plist), plus what it
 /// does, the source code and the licence.
 enum About {
-    static let repository = URL(string: "https://github.com/czj/archiviste")!
-    static let readme = URL(string: "https://github.com/czj/archiviste#readme")!
-    static let issues = URL(string: "https://github.com/czj/archiviste/issues")!
+    static let repository = URL(string: "https://github.com/levups/archiviste")!
+    static let readme = URL(string: "https://github.com/levups/archiviste#readme")!
+    static let issues = URL(string: "https://github.com/levups/archiviste/issues")!
 
     static func show() {
         let style = NSMutableParagraphStyle()

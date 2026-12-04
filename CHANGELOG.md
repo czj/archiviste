@@ -1,6 +1,6 @@
 # Changelog
 
-Earlier versions are described on the [releases page](https://github.com/czj/archiviste/releases).
+Earlier versions are described on the [releases page](https://github.com/levups/archiviste/releases).
 
 ## 1.7.0 — 2 December 2026
 

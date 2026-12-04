@@ -17,9 +17,9 @@ take the date they were taken. Names and prompts are in French.
 
 ## Installation
 
-    curl -fsSL https://raw.githubusercontent.com/czj/archiviste/main/scripts/install.sh | zsh
+    curl -fsSL https://raw.githubusercontent.com/levups/archiviste/main/scripts/install.sh | zsh
 
-Installs the latest [release](https://github.com/czj/archiviste/releases/latest):
+Installs the latest [release](https://github.com/levups/archiviste/releases/latest):
 the app in `/Applications`, the `archiviste` command in `~/.local/bin`, then opens the app.
 Running the same command again updates it (`ARCHIVISTE_VERSION=1.2.0` for a given version).
 
